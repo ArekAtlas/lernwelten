@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/lernwelten/lib/lw-gate.js?v=2" data-mode="all"></script><script src="/lernwelten/warp-in.js?v=5"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listening Studio · Meine Lerngalaxie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: Freundliches Radiostudio – hell, warm, aufgeräumt; Werkzeug für die Lehrkraft.
+IDEA: Ein Podcast-Studio: Mischpult links (Einstellungen), „On Air“-Hörtext und fertiges Arbeitsblatt rechts.
+PICTURE: Schallwellen-Band im Kopf, Kopfhörer; das A4-Arbeitsblatt als Hauptbild der Ergebnisansicht.
+COLOUR and TYPE: Creme, Koralle als Akzent, Petrol als Zweitfarbe, dunkles Marineblau als Schrift; Fraunces + Nunito Sans.
+LAYOUT: Kopf, Einstellungen als Karte, darunter Treffer bzw. Studio (Audio links, Arbeitsblatt rechts), „Meine Sets“.
+*/
+:root{color-scheme:light;--bg:#fff8ef;--ink:#1d2440;--mut:#5f6478;--line:#efe2d0;--card:#fff;--coral:#ff6b5b;--coral2:#e4503f;--teal:#11a39c;--teal2:#0c7f79;--sun:#ffd166;--soft:#fff1e3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#ffe3cf 0%,#fff1e3 45%,#d9f4f1 100%);padding:22px 0 64px}
+.waves{position:absolute;inset:auto 0 0 0;height:56px;opacity:.5;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{font-weight:800;text-decoration:none;color:var(--ink)}
+.hero{position:relative;display:flex;align-items:center;gap:22px;margin-top:16px;flex-wrap:wrap}
+.hero svg.phones{width:86px;height:86px;flex:none}
+h1{font:700 clamp(32px,4.6vw,52px)/1.05 Fraunces,Georgia,serif;margin:0}
+h1 span{color:var(--coral)}
+.lede{margin:6px 0 0;color:var(--mut);font-size:17px;max-width:640px}
+.onair{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:4px 12px;margin-bottom:8px}
+.onair i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 15px "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 var(--line)}
+.btn:hover{border-color:#d9c5ab}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.p{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 3px 0 var(--coral2)}
+.btn.t{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 3px 0 var(--teal2)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+main{padding:24px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:0 14px 36px -24px rgba(29,36,64,.35)}
+h2{font:700 24px/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
+h3{font:800 16px "Nunito Sans",sans-serif;margin:0 0 8px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 18px}
+.f{grid-column:span 6}.f.w{grid-column:1/-1}.f.s{grid-column:span 4}.f.xs{grid-column:span 3}
+label.l{display:block;font-weight:800;margin-bottom:6px}
+label.l small{font-weight:600;color:var(--mut)}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:16px "Nunito Sans",sans-serif;padding:8px 12px}
+textarea{min-height:110px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(17,163,156,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 14px "Nunito Sans",sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips.lv button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
+.chips.ty button[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.actions .or{color:var(--mut);font-weight:700}
+.big{min-height:54px;font-size:17px;padding:0 22px}
+.cost{color:var(--mut);font-size:13px;margin-left:auto}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.rc{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.rc .src{font-size:12px;font-weight:800;color:var(--teal2);letter-spacing:.03em;text-transform:uppercase}
+.rc h4{margin:0;font:700 18px/1.25 Fraunces,Georgia,serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;font-weight:700;background:var(--soft);border-radius:999px;padding:2px 10px}
+.rc p{margin:0;color:var(--mut);font-size:14px}
+.rc .lic{font-size:12.5px}
+.rc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.ytopt{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.ytopt input{width:18px;height:18px;accent-color:#e03b2f;margin:0}
+.yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-top:8px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ythint{font-size:12.5px;margin:6px 0 0;opacity:.9}
+.paste{margin-top:10px;display:grid;gap:8px}
+.studio{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.side{position:sticky;top:14px;display:grid;gap:14px}
+.player{background:linear-gradient(160deg,#1d2440,#2c3765);color:#fff;border-radius:22px;padding:18px;border:0}
+.player h3{color:#fff}
+.eq{display:flex;align-items:flex-end;gap:3px;height:34px;margin:6px 0 12px}
+.eq i{flex:1;background:linear-gradient(180deg,var(--sun),var(--coral));border-radius:3px;height:20%;transition:height .15s}
+.player.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(3n){animation-delay:.15s}.eq i:nth-child(3n+1){animation-delay:.32s}.eq i:nth-child(4n){animation-delay:.5s}
+@keyframes eq{0%{height:15%}100%{height:100%}}
+.prow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pb{min-height:48px;min-width:48px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font:800 16px "Nunito Sans",sans-serif;cursor:pointer;padding:0 14px}
+.pb.main{background:var(--coral);min-width:120px}
+.player label{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:10px}
+.player select{min-height:38px;background:#2f3a68;color:#fff;border-color:#45518a;font-size:14px}
+.player input[type=range]{width:100%;accent-color:var(--sun)}
+.vrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.vrow b{font-size:14px}
+.mp3box{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:8px}
+.mp3box audio{width:100%}
+.mp3box small{opacity:.8;font-size:12.5px;line-height:1.4}
+.lines{max-height:340px;overflow:auto;display:grid;gap:6px;padding-right:4px}
+.ln{padding:8px 10px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45}
+.ln b{color:var(--teal2)}
+.ln.now{background:#ffe08a;box-shadow:0 0 0 2px var(--sun)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:800 15px "Nunito Sans",sans-serif;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.toolbar .sp{flex:1}
+.paper{background:#e9e3da;border-radius:22px;padding:clamp(10px,2vw,26px)}
+.sheet{background:#fff;color:#111;max-width:820px;margin:0 auto;padding:44px 52px;box-shadow:0 10px 30px rgba(0,0,0,.12);border-radius:4px;font:15px/1.5 "Nunito Sans",Arial,sans-serif}
+.sheet[contenteditable=true]{outline:3px dashed var(--teal);outline-offset:4px}
+.sheet h1{font:700 26px/1.2 Fraunces,Georgia,serif;margin:6px 0 4px;color:#111}
+.sheet .head{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:13px;margin-bottom:14px}
+.sheet .head span{border-bottom:1px solid #999;padding-bottom:2px}
+.sheet .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#444;margin-bottom:10px}
+.sheet .meta b{background:#11a39c;color:#fff;border-radius:6px;padding:1px 8px}
+.sheet .ws-img{margin:8px 0 10px}
+.sheet .ws-img img{display:block;width:100%;max-height:190px;object-fit:cover;border-radius:10px}
+.sheet .img-cr{font-size:10.5px;color:#777;margin:2px 0 6px;line-height:1.3}
+.tedit{max-width:760px!important;width:100%;text-align:left!important;max-height:88vh;overflow:auto}
+.tedit h3{margin:0 0 4px;font:700 22px Fraunces,Georgia,serif}
+.terow{display:grid;grid-template-columns:34px 190px 64px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff}
+.terow .no{font-weight:900;text-align:center}
+.terow select,.terow input,.teadd select{min-height:36px;font-size:13.5px;padding:2px 8px}
+.terow .sum{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.terow .bt{display:flex;gap:4px}.terow .bt button{min-height:34px;padding:0 9px}
+.terow.chg{border-color:var(--coral);background:#fff6f4}
+.tedit{position:relative}
+.tefoot{position:sticky;bottom:-30px;margin:14px -30px -26px;padding:12px 30px 16px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:2}
+.tecount{margin-left:auto;font-weight:800;font-size:16px;padding:8px 14px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tecount strong{font-size:22px;color:var(--teal2)}
+.tecount em{font-style:normal;font-weight:700;font-size:13px;color:var(--mut)}
+.tecount.chgd{background:#fff1c9;box-shadow:0 0 0 2px var(--sun)}
+.btn.teok{background:#2e9e5b;border-color:#2e9e5b;color:#fff;box-shadow:0 3px 0 #1f7a43;position:relative;overflow:hidden;animation:okPulse 1.8s ease-in-out infinite}
+.btn.teok::after,.terow.chg [data-a="re"]::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.4s ease-in-out infinite}
+.terow [data-a="re"]{position:relative;overflow:hidden}
+.terow [data-a="re"]:disabled{background:#e9e4dc;border-color:#e9e4dc;color:#9a958c;box-shadow:none;filter:grayscale(1);cursor:not-allowed;opacity:.8}
+.terow.chg [data-a="re"]{animation:rePulse 1.2s ease-in-out infinite}
+@keyframes okPulse{0%,100%{box-shadow:0 3px 0 #1f7a43,0 0 0 0 rgba(46,158,91,.55)}50%{box-shadow:0 3px 0 #1f7a43,0 0 0 9px rgba(46,158,91,0)}}
+@keyframes rePulse{0%,100%{box-shadow:0 3px 0 var(--coral2),0 0 0 0 rgba(255,107,91,.65)}50%{box-shadow:0 3px 0 var(--coral2),0 0 0 9px rgba(255,107,91,0)}}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.btn.teok,.terow.chg [data-a="re"],.btn.teok::after,.terow.chg [data-a="re"]::after{animation:none}}
+.tework{position:absolute;inset:0;z-index:5;background:rgba(255,255,255,.94);border-radius:22px;display:grid;place-content:center;justify-items:center;text-align:center;gap:4px;padding:20px}
+.tework[hidden]{display:none}
+.tework .eq{height:44px;width:180px;margin:0 auto 12px}
+.tedone{font-size:46px;animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.teadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.dlopt label{display:block;margin:6px 0}
+@media(max-width:700px){.terow{grid-template-columns:28px 1fr 56px;}.terow .sum{grid-column:1/-1}.terow .bt{grid-column:1/-1}}
+.imgbar .imgst{align-self:center;font-size:12.5px;color:#5f6478}
+.sheet .sit{background:#f6f2ec;border-left:4px solid #ff6b5b;padding:8px 12px;margin:10px 0 14px}
+.sheet .task{margin:18px 0;break-inside:avoid}
+.sheet .th{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:2px solid #111;padding-bottom:3px;margin-bottom:6px}
+.sheet .th b{font-size:16px}
+.sheet .pts{font-weight:800;white-space:nowrap}
+.sheet .ins{font-style:italic;margin:4px 0 8px}
+.sheet ol{margin:0;padding-left:22px}
+.sheet ol>li{margin:7px 0}
+.sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-top:3px}
+.sheet .box{display:inline-block;width:13px;height:13px;border:1.5px solid #333;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.sheet table{width:100%;border-collapse:collapse;margin-top:4px}
+.sheet td,.sheet th{border:1px solid #999;padding:6px 8px;vertical-align:top;text-align:left}
+.sheet th{background:#f1ede6;font-size:13px}
+.sheet td.c{text-align:center;width:46px}
+.sheet .gapline{display:inline-block;min-width:130px;border-bottom:1px solid #333;height:1em}
+.sheet .wl{border-bottom:1px solid #999;height:26px}
+.sheet .vocab{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:13.5px;background:#f6f2ec;padding:8px 12px;border-radius:6px}
+.sheet .ans{color:#0c7f79;font-weight:800}
+.sheet .why{color:#555;font-size:13px}
+.sheet .scale td,.sheet .scale th{text-align:center;font-size:13px;padding:4px}
+.sheet .tr p{margin:0 0 8px}
+.sheet .tr b{color:#0c7f79}
+.sheet .foot{margin-top:22px;font-size:12px;color:#666;border-top:1px solid #ddd;padding-top:6px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.si{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px}
+.si b{font:700 17px Fraunces,Georgia,serif}
+.si small{color:var(--mut)}
+.si .row{display:flex;gap:6px;flex-wrap:wrap}
+.empty{color:var(--mut)}
+.busy{position:fixed;inset:0;z-index:60;background:rgba(255,248,239,.86);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px}
+.busy .bx{background:#fff;border-radius:22px;padding:26px 30px;box-shadow:0 20px 50px rgba(29,36,64,.25);text-align:center;max-width:420px}
+.busy .eq{height:44px;width:180px;margin:0 auto 12px}
+.busy .eq i{animation:eq .8s ease-in-out infinite alternate}
+.busy b{display:block;font:700 20px Fraunces,Georgia,serif}
+.busy small{color:var(--mut)}
+.guide b{display:inline;font:inherit;font-weight:800}
+.guide .gt{display:block;font:700 24px/1.2 Fraunces,Georgia,serif}
+.guide li>b:first-child{display:block;font:700 18px/1.3 Fraunces,Georgia,serif;margin-bottom:2px}
+.guide li small{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;z-index:70;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.err{background:#fff0ee;border:1px solid #ffc9c2;color:#9b2a1d;border-radius:14px;padding:12px 14px;margin-top:12px}
+.secn{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:34px 0 10px}
+@media(max-width:980px){.studio{grid-template-columns:minmax(0,1fr)}.side{position:static}.f,.f.s{grid-column:1/-1}.f.xs{grid-column:span 6}}
+@media(max-width:600px){.sheet{padding:26px 18px}.sheet .head{grid-template-columns:1fr}.sheet .opts{grid-template-columns:1fr}.cost{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.onair i,.player.playing .eq i,.busy .eq i{animation:none}}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{position:static;width:100%}
+  #printArea .sheet{box-shadow:none;max-width:none;padding:0;margin:0}
+  #printArea .pg{break-after:page}
+  #printArea .pg:last-child{break-after:auto}
+  html,body{background:#fff}
+  @page{size:A4;margin:16mm 16mm}
+}
+.chips.mode button[aria-pressed=true]{background:#2a4d7a;border-color:#2a4d7a}
+.ownbox{margin-top:16px;padding:16px;border:2px dashed var(--line);border-radius:18px;background:#fffaf3}
+.ownbox h3{margin-bottom:4px}
+.srcpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.srcpick button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px;border-radius:18px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.srcpick button:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 10px 22px -16px rgba(29,36,64,.5)}
+.srcpick b{font-size:28px;line-height:1}
+.srcpick strong{font:700 17px/1.25 Fraunces,Georgia,serif}
+.srcpick small{color:var(--mut);font-size:13px}
+.srcpick button[aria-pressed=true]{border-color:var(--teal);background:#e9f8f6;box-shadow:0 0 0 3px rgba(17,163,156,.18)}
+.step{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);animation:stepIn .35s ease}
+.step h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:700 20px Fraunces,Georgia,serif}
+.step h3 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:800 15px "Nunito Sans",sans-serif}
+.step .nx{margin-top:14px}
+.step .actions{margin-top:0;padding-top:0;border-top:0}
+.step .ownbox{margin-top:0}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.srcpick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mp3prog{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px}
+.mp3prog progress{width:100%;height:10px;margin-top:6px;accent-color:var(--teal2)}
+.mp3opt{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:14px;font-weight:700}
+.mp3opt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.ln .ts,.sheet .ts{font-variant-numeric:tabular-nums;color:var(--teal2);font-weight:800;font-size:12px;margin-right:4px}
+#srcAudio{width:100%;margin-top:8px}
+.exbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:#eef3fa;border:1px solid #cdd9ea;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.exbar b{align-self:center;color:#1f3f66}
+.exbar label{display:flex;flex-direction:column;font-size:12.5px;font-weight:800;color:#3b4a63;gap:3px}
+.exbar label.grow{flex:1;min-width:220px}
+.exbar select,.exbar input{min-height:38px;font-size:14px;padding:4px 10px}
+/* Klausur-Layout (Prüfungsformat) */
+.sheet.exam{font:14.5px/1.5 Arial,Helvetica,sans-serif;color:#111;padding:40px 48px}
+.sheet .ex-t{text-align:center;font:400 29px/1.2 Arial,Helvetica,sans-serif;margin:0;padding-bottom:10px;border-bottom:2px solid #2e6da4}
+.sheet .ex-st{text-align:center;font:700 18px/1.3 Arial,Helvetica,sans-serif;margin:12px 0 8px}
+.sheet .ex-img{display:block;width:100%;max-height:190px;object-fit:cover;margin:4px 0 6px}
+.sheet .ex-link{font-size:13.5px;margin:4px 0 10px;word-break:break-all}
+.sheet .ex-link a{color:#1155cc}
+.sheet .ex-nm{display:flex;align-items:center;gap:12px;margin:12px 0 14px}
+.sheet .ex-bar{flex:1;display:grid;grid-template-columns:2.2fr 1.3fr 1fr;gap:14px;background:#eaf0f6;padding:9px 12px;font-size:13px}
+.sheet .ex-qr{width:66px;height:66px;flex:none}
+.sheet .ex-bar span{display:flex;align-items:flex-end;gap:6px;white-space:nowrap}
+.sheet .ex-bar i{flex:1;border-bottom:1px solid #333;height:1em;min-width:30px}
+.sheet .ex-h{font:700 16px Arial,Helvetica,sans-serif;margin:16px 0 4px}
+.sheet .ex-h2{font:700 21px Arial,Helvetica,sans-serif;margin:18px 0 6px}
+.sheet .ex-p{margin:0 0 8px}
+.sheet .ex-tot{font-weight:700;margin:12px 0 4px}
+.sheet .ex-it{margin:14px 0 6px;break-inside:avoid}
+.sheet .ex-ih{font-weight:700;margin:0}
+.sheet .ex-in{font-style:italic;font-size:13px;margin:1px 0 4px;color:#222}
+.sheet .ex-q{margin:2px 0 4px}
+.sheet .ex-op{list-style:none;margin:2px 0 0;padding:0 0 0 22px}
+.sheet .ex-op li{margin:2px 0;font-family:"Courier New",Consolas,monospace;font-size:14px;letter-spacing:-.2px}
+.sheet .ex-gap{line-height:2.1}
+.sheet .ex-gl{display:inline-block;min-width:150px;border-bottom:1px solid #222;height:1.1em;vertical-align:-2px}
+.sheet table.ex-nt{width:100%;border-collapse:collapse;margin:6px 0 2px}
+.sheet table.ex-nt td{border:1px solid #333;height:46px;padding:6px 8px;vertical-align:middle}
+.sheet table.ex-nt td.lb{width:34%;background:#eaf0f6;font-weight:700;font-size:13.5px}
+.sheet .ex-mk{margin-top:10px;font-size:13.5px}
+.sheet table.ex-key{width:100%;border-collapse:collapse;font-size:13px}
+.sheet table.ex-key th{background:#1f4e79;color:#fff;text-align:left;padding:7px 8px;border:1px solid #1f4e79}
+.sheet table.ex-key td{border:1px solid #555;padding:6px 8px;vertical-align:middle}
+.sheet table.ex-key tr:nth-child(odd) td{background:#dce6f1}
+.sheet table.ex-key td.no{text-align:center;width:42px}
+.sheet table.ex-key td.tp{width:32%}
+.sheet .ex-pts{color:#555;font-size:12.5px;white-space:nowrap}
+.sheet .ex-ln{border-bottom:1px solid #222;height:26px}
+.sheet .ex-tfc{margin:4px 0 2px}
+.sheet table.ex-tf{width:100%;border-collapse:collapse;margin:4px 0}
+.sheet table.ex-tf td{padding:5px 6px;vertical-align:top}
+.sheet table.ex-tf td.tf{white-space:nowrap;width:110px;text-align:right}
+.sheet table.ex-ord{border-collapse:collapse;margin:6px 0}
+.sheet table.ex-ord td{padding:5px 8px;vertical-align:middle}
+.sheet table.ex-ord td.bx{width:30px;height:30px;border:1.5px solid #222;padding:0}
+.sheet .ex-flow{margin:6px 0 2px 10px}
+.sheet .ex-fb{border:1.5px solid #2e6da4;background:#f3f7fb;border-radius:6px;padding:7px 10px;max-width:520px;line-height:2}
+.sheet .ex-fa{max-width:520px;text-align:center;font-size:18px;line-height:1.2;color:#2e6da4}
+.sheet .ex-hl{list-style:none;padding:0 0 0 6px;margin:4px 0}
+.sheet .ex-hl li{margin:2px 0}
+.sheet table.ex-pt{border-collapse:collapse;margin:6px 0}
+.sheet table.ex-pt td{border:1px solid #333;padding:6px 10px}
+.sheet table.ex-pt td.lt{width:46px}
+.sheet .ex-med{background:#f3f7fb;border-left:4px solid #2e6da4;padding:6px 10px;margin:4px 0}
+@media print{.sheet.exam{padding:0}.sheet .ex-it{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q 50 10 100 50 T 200 50 T 300 50 T 400 50 T 500 50 T 600 50 T 700 50 T 800 50 T 900 50 T 1000 50 T 1100 50 T 1200 50" fill="none" stroke="#ff6b5b" stroke-width="3"/><path d="M0 60 Q 75 25 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60" fill="none" stroke="#11a39c" stroke-width="3"/></svg>
+  <div class="wrap">
+    <div class="top"><a class="back" href="/lernwelten/#englisch">← Meine Lerngalaxie</a></div>
+    <div class="hero">
+      <svg class="phones" viewBox="0 0 96 96" aria-hidden="true"><path d="M16 56V46a32 32 0 0 1 64 0v10" fill="none" stroke="#1d2440" stroke-width="7" stroke-linecap="round"/><rect x="8" y="52" width="20" height="30" rx="9" fill="#ff6b5b"/><rect x="68" y="52" width="20" height="30" rx="9" fill="#ff6b5b"/><rect x="13" y="58" width="6" height="18" rx="3" fill="#ffd166"/><rect x="77" y="58" width="6" height="18" rx="3" fill="#ffd166"/></svg>
+      <div>
+        <div class="onair"><i></i>ON AIR</div>
+        <h1>Listening <span>Studio</span></h1>
+        <p class="lede">Hörverstehen in wenigen Minuten: eigene MP3 oder Aufnahme nutzen, echte Aufnahme finden oder eigenen Hörtext erstellen lassen – mit fertigem Arbeitsblatt oder Klausur, Punkten, Lösung und Notenschlüssel.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="formCard" aria-labelledby="fh">
+    <h2 id="fh">Was möchtest du machen?</h2>
+    <p class="hint">Wähle zuerst, woher der Hörtext kommt – danach erscheinen Schritt für Schritt nur die Einstellungen, die dafür nötig sind.</p>
+    <div class="srcpick" id="srcPick">
+      <button type="button" data-src="mp3"><b>🎵</b><strong>Eigene MP3 hochladen</strong><small>Audiodatei → Transkript → Aufgaben</small></button>
+      <button type="button" data-src="own"><b>📎</b><strong>Eigene Aufnahme + Tapescript</strong><small>Link (z. B. YouTube) und Transkript einfügen</small></button>
+      <button type="button" data-src="find"><b>🔎</b><strong>Echte Aufnahme suchen</strong><small>BBC, VOA, British Council & Co. – optional YouTube</small></button>
+      <button type="button" data-src="make"><b>✨</b><strong>Eigenen Hörtext erstellen</strong><small>Die KI schreibt einen neuen Hörtext</small></button>
+    </div>
+
+    <div class="step" data-step="class" hidden>
+      <h3><span class="n"></span>Klasse & Niveau</h3>
+      <div class="grid">
+        <div class="f w" data-for="find make"><label class="l" for="topic">Thema</label><input type="text" id="topic" placeholder="z. B. Job interview at a car dealership · Plastic waste · Planning a class trip to London" maxlength="300"></div>
+        <div class="f"><label class="l" for="aud">Klasse / Zielgruppe</label>
+        <select id="aud">
+          <option value="bs">Berufsschule (Fachklasse)</option>
+          <option value="bfs">Berufsfachschule / Ausbildungsvorbereitung</option>
+          <option value="fos">Fachoberschule / Höhere Berufsfachschule</option>
+          <option value="gk">Gymnasiale Oberstufe – Grundkurs</option>
+          <option value="lk">Gymnasiale Oberstufe – Leistungskurs</option>
+        </select></div>
+        <div class="f"><label class="l" for="field">Fachrichtung / Klasse <small>(optional)</small></label><input type="text" id="field" placeholder="z. B. GI24a, Kfz-Mechatronik, Holzbau, Informatik" maxlength="120"></div>
+        <div class="f w"><label class="l">Niveau</label><div class="chips lv" id="lv"></div></div>
+        <div class="f w"><label class="l">Reihenfolge der Fragen</label><div class="chips" id="ord"></div><p class="hint" id="ordHint" style="margin:6px 0 0"></p></div>
+      </div>
+      <button class="btn sm nx" type="button">Weiter ›</button>
+    </div>
+
+    <div class="step" data-step="audio" data-for="find make" hidden>
+      <h3><span class="n"></span>Hörtext</h3>
+      <div class="grid">
+        <div class="f w"><label class="l">Länge des Hörtexts</label><div class="chips" id="len"></div></div>
+        <div class="f" data-for="make"><label class="l">Sprecher</label><div class="chips" id="spk"></div></div>
+        <div class="f" data-for="make"><label class="l">Akzent</label><div class="chips" id="acc"></div></div>
+        <div class="f w" data-for="make"><label class="l" for="notes">Wünsche an die KI <small>(optional)</small></label><input type="text" id="notes" placeholder="z. B. mit Zahlen und Uhrzeiten · eine Person ist unfreundlich · Fachwörter aus der Kfz-Technik" maxlength="300"></div>
+        <div class="f w" data-for="find"><label class="ytopt" title="Die Suche schlägt zusätzlich passende YouTube-Videos vor – mit passendem Ausschnitt"><input type="checkbox" id="ytOpt"> ▶️ YouTube mit durchsuchen</label></div>
+      </div>
+      <button class="btn sm nx" type="button">Weiter ›</button>
+    </div>
+
+    <div class="step" data-step="tasks" hidden>
+      <h3><span class="n"></span>Aufgaben</h3>
+      <div class="grid">
+        <div class="f w"><label class="l">Format</label><div class="chips mode" id="mode"></div><p class="hint" id="modeHint" style="margin:6px 0 0"></p></div>
+        <div class="f w" id="exFmtF"><label class="l">Aufgabenformate der Klausur <small>(Reihenfolge wie angeklickt – die KI wechselt sie in dieser Reihenfolge ab)</small></label><div class="chips ty" id="exFmt"></div></div>
+        <div class="f w" id="typesF"><label class="l">Aufgabentypen <small>(Reihenfolge wie angeklickt)</small></label><div class="chips ty" id="types"></div></div>
+        <div class="f xs"><label class="l" for="total">Gesamtpunkte</label><input type="number" id="total" min="5" max="100" value="20"></div>
+      </div>
+      <button class="btn sm nx" type="button">Weiter ›</button>
+    </div>
+
+    <div class="step" data-step="go" hidden>
+      <h3><span class="n"></span><span id="goTitle">Los geht's</span></h3>
+      <div data-for="find" class="actions"><button class="btn t big" id="findBtn">🔎 Echte Aufnahme suchen</button><span class="cost">Nutzt die KI in deinem Apps Script (wenige Cent).</span></div>
+      <div data-for="make" class="actions"><button class="btn p big" id="makeBtn">✨ Eigenen Hörtext + Arbeitsblatt erstellen</button><span class="cost">Nutzt die KI in deinem Apps Script (wenige Cent).</span></div>
+      <div data-for="own">
+      <div class="ownbox" id="ownBox">
+      <h3>📎 Eigene Aufnahme verwenden</h3>
+      <p class="hint">z. B. ein YouTube-Video, ein Podcast oder eine BBC-Folge. Den Link drucken wir als QR-Code aufs Blatt. Das Transkript bekommst du bei YouTube unter „…mehr“ → „Transkript anzeigen“ (Zeitstempel dürfen mit rein).</p>
+      <div class="grid">
+        <div class="f"><label class="l" for="ownLink">Link zur Aufnahme</label><input type="text" id="ownLink" placeholder="https://www.youtube.com/watch?v=…"></div>
+        <div class="f"><label class="l" for="ownTitle">Titel <small>(optional)</small></label><input type="text" id="ownTitle" placeholder="z. B. William Shakespeare – Life, Work and Times"></div>
+        <div class="f w"><label class="l" for="ownTx">Transkript</label><textarea id="ownTx" style="min-height:160px" placeholder="Transkript hier einfügen …"></textarea></div>
+      </div>
+      <button class="btn p" id="ownGo" style="margin-top:10px">✨ Aufgaben aus diesem Transkript erstellen</button>
+    </div>
+      </div>
+      <div data-for="mp3">
+      <div class="ownbox" id="mp3Box">
+      <h3>🎵 Eigene MP3 verwenden</h3>
+      <p class="hint">Die MP3 wird direkt in deinem Browser in Text umgewandelt (kostenlos, die Datei verlässt dafür deinen Rechner nicht). Beim ersten Mal lädt der Browser einmalig ein Spracherkennungs-Modell (ca. 80 MB, „genau“: ca. 250 MB) – danach geht es schneller. Am besten am PC/Laptop.</p>
+      <div class="grid">
+        <div class="f"><label class="l" for="mp3File">MP3- oder Audiodatei</label><input type="file" id="mp3File" accept="audio/*,.mp3,.m4a,.wav,.ogg"></div>
+        <div class="f"><label class="l" for="mp3Title">Titel <small>(optional)</small></label><input type="text" id="mp3Title" placeholder="z. B. Nuclear Power – How Does It Work?"></div>
+      </div>
+      <div class="mp3opt">
+        <span>Erkennung:</span><label><input type="radio" name="asrM" value="Xenova/whisper-base.en" checked> ⚡ schnell</label><label><input type="radio" name="asrM" value="Xenova/whisper-small.en"> 🎯 genau (langsamer)</label>
+        <label style="margin-left:auto"><input type="checkbox" id="mp3Drive" checked> ☁️ in mein Google Drive hochladen (für Link + QR-Code)</label>
+      </div>
+      <button class="btn p" id="mp3Go" style="margin-top:10px">🎧 In Text umwandeln</button>
+      <div class="mp3prog" id="mp3Prog" hidden><span id="mp3Msg"></span><progress id="mp3Bar" max="100" value="0"></progress></div>
+      <div id="mp3TxBox" hidden style="margin-top:12px">
+        <label class="l" for="mp3Tx">Transkript <small>(bitte kurz prüfen und Fehler korrigieren – Zeitstempel wie [1:23] bleiben für den Erwartungshorizont erhalten)</small></label>
+        <textarea id="mp3Tx" style="min-height:220px"></textarea>
+        <button class="btn p" id="mp3Make" style="margin-top:10px">✨ Aufgaben aus diesem Transkript erstellen</button>
+      </div>
+    </div>
+      </div>
+    </div>
+    <div class="err" id="formErr" hidden></div>
+  </section>
+
+  <section id="foundSec" hidden>
+    <div class="secn"><h2>Gefundene Aufnahmen</h2><span class="hint" style="margin:0">Anhören und herunterladen direkt beim Anbieter. Mit „Arbeitsblatt dazu“ erstellst du die Aufgaben aus dem Transkript.</span></div>
+    <div class="res" id="res"></div>
+  </section>
+
+  <section id="studio" hidden>
+    <div class="secn"><h2 id="stTitle">Dein Hörverstehen</h2><div class="toolbar" style="margin:0"><button class="btn sm" id="saveBtn">💾 Speichern</button><button class="btn sm" id="newScript">🔄 Neuer Hörtext</button><button class="btn sm" id="newTasks">✏️ Aufgaben bearbeiten</button></div></div>
+    <div class="studio">
+      <aside class="side">
+        <div class="card player" id="player">
+          <h3>🎧 Hörtext abspielen</h3>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="prow"><button class="pb main" id="play">▶ Abspielen</button><button class="pb" id="stop" title="Stopp">⏹</button><span id="ptime" style="margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums"></span></div>
+          <div id="srcBox" hidden><p style="margin:10px 0 0;font-size:14px;opacity:.9">Original-Aufnahme beim Anbieter:</p><a class="btn sm" id="srcLink" target="_blank" rel="noopener" style="margin-top:4px">↗ Zur Aufnahme</a><div id="ytBox"></div><audio id="srcAudio" controls hidden></audio><div id="drvBox"></div></div>
+          <div id="ttsBox">
+            <label for="rate">Tempo <span id="rateV"></span></label><input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="1">
+            <div id="voices"></div>
+            <div class="mp3box">
+              <button class="btn sm" id="mp3Btn" style="background:#fff">🎙️ MP3 mit natürlichen Stimmen erzeugen</button>
+              <audio id="mp3" controls hidden></audio>
+              <a class="btn sm" id="mp3Dl" hidden download="hoertext.mp3">⬇ MP3 herunterladen</a>
+              <small id="mp3Hint">„Abspielen“ nutzt die Stimmen deines Geräts (ohne Datei). Für eine MP3-Datei mit natürlichen Stimmen braucht dein Apps Script einmalig einen Google-Sprachschlüssel.</small>
+              <button class="btn sm" id="ttsGuide" style="background:#ffd166;border-color:#ffd166;color:#1d2440;box-shadow:0 3px 0 #e0b040">🛠️ Natürliche Stimmen einrichten – so geht's</button>
+            </div>
+          </div>
+        </div>
+        <div class="card"><h3>📜 Hörtext</h3><div class="lines" id="lines"></div><button class="btn sm" id="editScript" style="margin-top:10px">✏️ Hörtext bearbeiten</button></div>
+      </aside>
+      <div>
+        <div class="tabs" role="tablist"><button role="tab" data-v="ws" aria-selected="true">📝 Arbeitsblatt</button><button role="tab" data-v="key" aria-selected="false">✅ Lösung & Notenschlüssel</button><button role="tab" data-v="tr" aria-selected="false">📜 Transkript</button></div>
+        <div class="exbar" id="exBar" hidden>
+          <b>🎓 Klausur-Kopf</b>
+          <label>Version <select id="exVer"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+          <label class="grow">Link / QR-Code <input type="text" id="exLink" placeholder="Link zur Aufnahme (wird als Link + QR-Code gedruckt)"></label>
+        </div>
+        <div class="exbar imgbar" id="imgBar"><b>🖼️ Bild zum Thema</b><button class="btn sm" id="imgNext">🔄 Anderes Bild</button><button class="btn sm" id="exImgBtn">📁 Eigenes Bild</button><button class="btn sm" id="exImgDel" hidden>✕ Bild entfernen</button><span class="imgst" id="imgSt"></span>
+          <input type="file" id="exImg" accept="image/*" hidden></div>
+        <div class="toolbar"><button class="btn sm" id="editWs" aria-pressed="false">✏️ Direkt bearbeiten</button><span class="sp"></span><button class="btn sm p" id="dlBtn">⬇️ Herunterladen (PDF / Word)</button><button class="btn sm t" id="printBtn">🖨️ Drucken</button></div>
+        <div class="paper"><div class="sheet" id="sheet"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="secn"><h2>Meine Sets</h2><span class="hint" style="margin:0">Gespeichert in diesem Browser.</span></div>
+    <div class="sets" id="sets"></div>
+  </section>
+</main>
+<div id="printArea" aria-hidden="true"></div>
+
+
+<script src="/lernwelten/lib/tools-config.js"></script>
+<script src="/lernwelten/lib/qr.js"></script>
+<script src="/lernwelten/lib/lw-kit.js?v=20261214e"></script><script>LW.spell.mount({def:"en"});</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast("⚠️ Speicher voll – bitte alte Sets löschen."); } };
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
+
+/* ---------- Formular ---------- */
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const LENS = [[1, "1 min"], [2, "2 min"], [3, "3 min"], [4, "4 min"], [5, "5 min"], [7, "7 min"]];
+const SPK = [[1, "1 · Monolog"], [2, "2 · Dialog"], [3, "3 · Diskussion"], ["any", "🎲 egal"]];
+const ACC = [["gb", "🇬🇧 British"], ["us", "🇺🇸 American"], ["mixed", "🌍 gemischt (GB + US)"], ["any", "🎲 egal"]];
+const TYPES = [["mc", "Multiple Choice"], ["tfng", "True / False / Not given"], ["tf", "True / False"], ["gap", "Lückentext"], ["match", "Zuordnen"], ["short", "Kurze Antworten"], ["notes", "Notizen-Tabelle"]];
+const AUD = { bs: "German vocational school students (Berufsschule, apprentices aged 17–25)", bfs: "German full-time vocational school students aged 16–19 (Berufsfachschule)", fos: "German upper secondary vocational students aged 17–20 (Fachoberschule / Höhere Berufsfachschule)", gk: "German upper secondary students aged 17–19 (gymnasiale Oberstufe, basic course)", lk: "German upper secondary students aged 17–19 (gymnasiale Oberstufe, advanced course)" };
+const F = Object.assign({ topic: "", aud: "bs", field: "", level: "B1", minutes: 3, speakers: 2, accent: "gb", types: ["mc", "tfng", "gap", "short"], total: 20, notes: "", mode: "ws" }, load("ls-form", {}));
+function chips(id, list, get, set, multi) {
+  const el = $(id);
+  el.innerHTML = list.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join("");
+  const paint = () => [...el.children].forEach(b => { const v = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; b.setAttribute("aria-pressed", multi ? get().includes(v) : get() === v); });
+  el.onclick = e => { const b = e.target.closest("button"); if (!b) return; const v = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
+    if (multi) { const cur = get().slice(); const i = cur.indexOf(v); if (i >= 0) { if (cur.length > 1) cur.splice(i, 1); } else cur.push(v); set(cur); } else set(v); paint(); saveForm(); };
+  paint();
+}
+function saveForm() { store("ls-form", F); }
+chips("lv", LEVELS.map(l => [l, l]), () => F.level, v => F.level = v);
+const ORDS = [["gap", "⏱️ Chronologisch mit Zeit zum Antworten"], ["chrono", "➡️ Chronologisch"], ["mixed", "🔀 Chronologisch mit 1–2 Ausreißern"]];
+const ORDH = { gap: "Fragen genau in der Reihenfolge des Hörtexts – mit genug Abstand zwischen den Antwortstellen, damit die Lernenden mitschreiben können.", chrono: "Fragen genau in der Reihenfolge des Hörtexts.", mixed: "Überwiegend in der Reihenfolge des Hörtexts, aber 1–2 Fragen springen bewusst (z. B. zu einer früheren Stelle oder zum ganzen Text) – in der Lösung markiert." };
+if (!F.order) F.order = "gap";
+const paintOrd = () => { $("ordHint").textContent = ORDH[F.order] || ""; };
+chips("ord", ORDS, () => F.order, v => { F.order = v; paintOrd(); }); paintOrd();
+chips("len", LENS, () => F.minutes, v => F.minutes = v);
+chips("spk", SPK, () => F.speakers, v => F.speakers = v);
+chips("acc", ACC, () => F.accent, v => F.accent = v);
+chips("types", TYPES, () => F.types, v => F.types = v, true);
+/* ---------- Schritt für Schritt ---------- */
+const STEPS = [...document.querySelectorAll("#formCard .step")];
+let SRC = "", REACHED = 0;
+const fits = el => { const f = el.dataset.for; return !f || f.split(" ").includes(SRC); };
+function paintSteps() {
+  document.querySelectorAll("#srcPick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.src === SRC));
+  document.querySelectorAll("#formCard [data-for]").forEach(el => { if (!el.classList.contains("step")) el.hidden = !fits(el); });
+  const act = STEPS.filter(fits); let n = 0;
+  STEPS.forEach(st => { const i = act.indexOf(st); st.hidden = !SRC || i < 0 || i > REACHED; if (i >= 0) st.querySelector(".n").textContent = ++n; const nx = st.querySelector(".nx"); if (nx) nx.hidden = i < REACHED || i === act.length - 1; });
+  const gt = { mp3: "MP3 hochladen", own: "Aufnahme & Tapescript einfügen", find: "Aufnahme suchen", make: "Hörtext erstellen" }[SRC]; if (gt) $("goTitle").textContent = gt;
+}
+function nextStep(from) {
+  const act = STEPS.filter(fits), i = act.indexOf(from);
+  if (from.dataset.step === "class" && (SRC === "find" || SRC === "make") && !F.topic.trim()) { formErr("Bitte zuerst ein Thema eintragen."); $("topic").focus(); return; }
+  formErr(""); if (i >= REACHED) { REACHED = i + 1; paintSteps(); const nx = act[REACHED]; if (nx) setTimeout(() => nx.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+}
+$("srcPick").onclick = e => { const b = e.target.closest("button[data-src]"); if (!b) return; const first = !SRC; SRC = b.dataset.src; formErr(""); if (first) REACHED = 0; else REACHED = Math.min(REACHED, STEPS.filter(fits).length - 1); paintSteps(); if (first) setTimeout(() => STEPS[0].scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
+STEPS.forEach(st => { const nx = st.querySelector(".nx"); if (nx) nx.onclick = () => nextStep(st); });
+$("lv").addEventListener("click", e => { if (e.target.closest("button")) { const st = STEPS[0]; if (SRC !== "find" && SRC !== "make" || F.topic.trim()) nextStep(st); } });
+paintSteps();
+const EXFMT = [["mc", "Multiple Choice A–D"], ["gap", "Lückentext (Wörter aus dem Audio)"], ["num", "Zahlen & Fakten"], ["tfj", "True/False + Begründung"], ["tfu", "True/False unterstreichen"], ["notes", "Notizen-Tabelle"], ["list", "Aufzählung ergänzen"], ["open", "Offene Notizaufgabe"], ["order", "Reihenfolge ordnen"], ["flow", "Flussdiagramm ergänzen"], ["head", "Überschriften zuordnen"], ["gist", "Absicht / Haltung des Sprechers"], ["med", "Mediation auf Deutsch"]];
+if (!Array.isArray(F.exfmt) || !F.exfmt.length) F.exfmt = ["mc", "gap", "tfj", "notes", "list"];
+chips("exFmt", EXFMT, () => F.exfmt, v => F.exfmt = v, true);
+const MODES = [["ws", "📝 Übungsblatt"], ["exam", "🎓 Klausur (Prüfungsformat)"]];
+function paintMode() {
+  $("typesF").hidden = F.mode === "exam"; $("exFmtF").hidden = F.mode !== "exam";
+  $("modeHint").innerHTML = F.mode === "exam" ? "Klausur wie im Abitur-Format: nummerierte Aufgaben in den unten gewählten Formaten (im Wechsel, in der Reihenfolge des Hörtexts), Punkte pro Aufgabe, Namenszeile, „Before you listen“, Link + QR-Code zur Aufnahme, automatisch ein passendes Bild und Version A/B – dazu ein Erwartungshorizont mit Lösung, Bewertungshinweisen und Transkriptstelle." : "Übungsblatt mit Vor- und Nachbereitung, Vokabelhilfe und frei wählbaren Aufgabentypen.";
+  $("makeBtn").textContent = F.mode === "exam" ? "✨ Eigenen Hörtext + Klausur erstellen" : "✨ Eigenen Hörtext + Arbeitsblatt erstellen";
+  const tl = F.mode === "exam" ? "Klausur" : "Arbeitsblatt"; $("ownGo").textContent = "✨ " + tl + " aus diesem Transkript erstellen"; $("mp3Make").textContent = "✨ " + tl + " aus diesem Transkript erstellen";
+}
+chips("mode", MODES, () => F.mode, v => { F.mode = v; if (v === "exam" && F.total === 20) { F.total = 24; $("total").value = 24; } paintMode(); });
+paintMode();
+
+$("ownGo").onclick = async () => {
+  formErr("");
+  const tx = $("ownTx").value.replace(/^\s*\d{1,2}:\d{2}(:\d{2})?\s*$/gm, "").replace(/^\s*\d{1,2}:\d{2}(:\d{2})?\s+/gm, "").trim();
+  if (tx.split(/\s+/).length < 60) { formErr("Bitte das Transkript einfügen (mindestens ein paar Absätze)."); $("ownTx").focus(); return; }
+  const link = safeUrl($("ownLink").value.trim()), title = $("ownTitle").value.trim() || F.topic || "Listening comprehension";
+  const set = { id: "s" + Date.now().toString(36), at: Date.now(), title, situation: "", intro_de: "", level: F.level, minutes: F.minutes, speakers: [],
+    script: parseTimed($("ownTx").value) || splitTranscript(tx.replace(/\n{2,}/g, "\n")), source: link !== "#" ? { name: "eigene Aufnahme", url: link, title } : { name: "eigene Aufnahme", url: "", title }, link: link !== "#" ? link : "", form: Object.assign({}, F) };
+  await makeTasks(set);
+};
+["topic", "aud", "field", "total", "notes"].forEach(k => { const el = $(k); el.value = F[k]; el.addEventListener("input", () => { F[k] = k === "total" ? +el.value : el.value; saveForm(); }); });
+const audience = () => AUD[F.aud] || AUD.bs;
+const isOS = () => F.aud === "gk" || F.aud === "lk";
+function formErr(t) { $("formErr").hidden = !t; $("formErr").textContent = t || ""; }
+
+/* ---------- Warten ---------- */
+let busyEl = null;
+function busy(title, sub) {
+  if (!title) { if (busyEl) busyEl.remove(); busyEl = null; return; }
+  if (!busyEl) { busyEl = document.createElement("div"); busyEl.className = "busy"; document.body.append(busyEl); }
+  busyEl.innerHTML = `<div class="bx"><div class="eq">${"<i></i>".repeat(14)}</div><b>${esc(title)}</b><small>${esc(sub || "")}</small></div>`;
+}
+async function call(action, payload, ms) {
+  if (!LW.toolsReady()) throw new Error("Das Apps Script ist noch nicht eingerichtet.");
+  return LW.tools(action, payload, ms || 150000);
+}
+
+/* ---------- D) Eigene MP3: Umwandlung im Browser (Whisper) + optional Google Drive ---------- */
+const ASR_SRC = `import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js";
+env.allowLocalModels = false;
+let asr = null, cur = "";
+self.onmessage = async (e) => {
+  const { audio, model } = e.data;
+  try {
+    if (!asr || cur !== model) {
+      asr = await pipeline("automatic-speech-recognition", model, { dtype: "q8", device: "wasm", progress_callback: (p) => self.postMessage({ type: "load", p }) });
+      cur = model;
+    }
+    self.postMessage({ type: "run" });
+    const out = await asr(audio, { chunk_length_s: 30, stride_length_s: 5, return_timestamps: true });
+    self.postMessage({ type: "done", out });
+  } catch (err) { self.postMessage({ type: "error", msg: String((err && err.message) || err) }); }
+};`;
+let asrW = null; const MP3MEM = {};
+function asrWorker() { if (!asrW) asrW = new Worker(URL.createObjectURL(new Blob([ASR_SRC], { type: "text/javascript" })), { type: "module" }); return asrW; }
+async function decode16k(file) {
+  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC({ sampleRate: 16000 });
+  try { const a = await ctx.decodeAudioData(await file.arrayBuffer());
+    if (a.numberOfChannels < 2) return a.getChannelData(0).slice();
+    const l = a.getChannelData(0), r = a.getChannelData(1), m = new Float32Array(l.length); for (let i = 0; i < l.length; i++) m[i] = (l[i] + r[i]) / 2; return m;
+  } finally { try { ctx.close(); } catch (e) {} }
+}
+function mp3Prog(msg, pct) { $("mp3Prog").hidden = !msg; $("mp3Msg").textContent = msg || ""; const b = $("mp3Bar"); if (pct == null) b.removeAttribute("value"); else b.value = pct; }
+function transcribe(file, model) {
+  return new Promise(async (res, rej) => {
+    let audio; try { mp3Prog("Audio wird vorbereitet …", null); audio = await decode16k(file); } catch (e) { return rej(new Error("Die Audiodatei konnte nicht gelesen werden.")); }
+    const dur = audio.length / 16000, files = {}; let t0 = 0, tick = null;
+    const w = asrWorker();
+    w.onmessage = e => { const d = e.data;
+      if (d.type === "load" && d.p) { if (d.p.status === "progress" && d.p.total) { files[d.p.file] = [d.p.loaded, d.p.total]; const v = Object.values(files), lo = v.reduce((a, x) => a + x[0], 0), to = v.reduce((a, x) => a + x[1], 0); mp3Prog(`Spracherkennung wird geladen … ${Math.round(lo / 1048576)} / ${Math.round(to / 1048576)} MB (nur beim ersten Mal)`, to ? Math.round(lo / to * 100) : null); } }
+      else if (d.type === "run") { t0 = Date.now(); const est = Math.max(20, dur * (/small/.test(model) ? 0.9 : 0.35)); tick = setInterval(() => { const s = (Date.now() - t0) / 1000; mp3Prog(`Audio (${mmss(Math.round(dur))} min) wird in Text umgewandelt … ${Math.round(s)} s`, Math.min(97, Math.round(s / est * 100))); }, 500); }
+      else if (d.type === "done") { clearInterval(tick); mp3Prog(""); res(d.out); }
+      else if (d.type === "error") { clearInterval(tick); mp3Prog(""); asrW = null; w.terminate(); rej(new Error(d.msg)); } };
+    w.onerror = e => { clearInterval(tick); mp3Prog(""); asrW = null; rej(new Error("Die Spracherkennung konnte nicht starten" + (e && e.message ? ": " + e.message : "") + ".")); };
+    w.postMessage({ audio, model }, [audio.buffer]);
+  });
+}
+async function driveUpload(file) {
+  if (file.size > 20 * 1048576) throw new Error("Datei zu groß für Google Drive (max. 20 MB).");
+  const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => rej(new Error("Datei nicht lesbar")); r.readAsDataURL(file); });
+  const j = await LW.toolsRaw("listenupload", { name: file.name, mime: file.type || "audio/mpeg", data: b64 }, 240000);
+  return j;
+}
+let MP3UP = null;
+
+$("mp3Go").onclick = async () => {
+  formErr(""); const file = $("mp3File").files[0];
+  if (!file) { formErr("Bitte zuerst eine MP3- oder Audiodatei auswählen."); return; }
+  const model = (document.querySelector('input[name="asrM"]:checked') || {}).value || "Xenova/whisper-base.en";
+  $("mp3Go").disabled = true; $("mp3TxBox").hidden = true;
+  MP3UP = null;
+  if ($("mp3Drive").checked) MP3UP = { file: file.name, p: driveUpload(file).catch(e => ({ ok: false, error: e.message })) };
+  try {
+    const out = await transcribe(file, model);
+    const segs = (out.chunks || []).map(c => ({ ts: Math.round((c.timestamp && c.timestamp[0]) || 0), text: c.text }));
+    const lines = segs.length ? mergeSegs(segs) : [{ speaker: "", text: String(out.text || "").trim(), ts: 0 }];
+    $("mp3Tx").value = lines.map(t => "[" + mmss(t.ts || 0) + "] " + t.text).join("\n\n");
+    $("mp3TxBox").hidden = false; $("mp3Tx").focus();
+    MP3MEM.cur = { url: URL.createObjectURL(file), name: file.name };
+    toast("✅ Fertig umgewandelt – bitte kurz prüfen");
+  } catch (e) { formErr("Umwandlung fehlgeschlagen: " + e.message + " – Tipp: Chrome oder Edge am PC verwenden, oder das Transkript unter „📎 Eigene Aufnahme“ einfügen."); }
+  $("mp3Go").disabled = false;
+};
+$("mp3Make").onclick = async () => {
+  formErr(""); const raw = $("mp3Tx").value;
+  const script = parseTimed(raw) || splitTranscript(raw);
+  if (script.map(t => t.text).join(" ").split(/\s+/).length < 40) { formErr("Das Transkript ist zu kurz."); return; }
+  const title = $("mp3Title").value.trim() || ($("mp3File").files[0] ? $("mp3File").files[0].name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ") : "") || F.topic || "Listening comprehension";
+  let link = "", driveId = "";
+  if (MP3UP) { busy("MP3 wird in Google Drive gespeichert …", "für Link + QR-Code auf dem Blatt"); const j = await MP3UP.p; busy();
+    if (j && j.ok && j.id) { driveId = j.id; link = "https://drive.google.com/file/d/" + j.id + "/view"; if (j.shared === false) toast("⚠️ In Drive gespeichert, aber Freigabe per Link ist in deinem Konto gesperrt."); }
+    else toast("⚠️ Google Drive: " + ((j && j.error) === "unknown action" ? "Apps Script ist noch nicht aktualisiert" : (j && j.error) || "Hochladen fehlgeschlagen") + " – Arbeitsblatt ohne QR-Code."); }
+  const set = { id: "s" + Date.now().toString(36), at: Date.now(), title, situation: "", intro_de: "", level: F.level, minutes: F.minutes, speakers: [], script,
+    source: { name: "eigene MP3", url: link, title, mp3: true, drive: driveId }, link, form: Object.assign({}, F) };
+  if (MP3MEM.cur) MP3MEM[set.id] = MP3MEM.cur.url;
+  await makeTasks(set);
+};
+
+/* ---------- YouTube (nur abspielen/verlinken, kein Download) ---------- */
+function ytId(u) { const m = String(u || "").match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ""; }
+function secs(t) { if (t == null || t === "") return 0; if (typeof t === "number") return Math.max(0, Math.round(t)); const p = String(t).trim().split(":").map(Number); return p.some(isNaN) ? 0 : p.reduce((a, b) => a * 60 + b, 0); }
+const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const ytUrl = (id, st) => "https://www.youtube.com/watch?v=" + id + (st ? "&t=" + st + "s" : "");
+const ytT = u => { const m = String(u || "").match(/[?&#]t=(\d+)/); return m ? +m[1] : 0; };
+const ytEmbed = (id, st, en) => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0${st ? "&start=" + st : ""}${en > st ? "&end=" + en : ""}" title="YouTube-Video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+$("ytOpt").checked = !!F.yt;
+$("ytOpt").onchange = () => { F.yt = $("ytOpt").checked; saveForm(); };
+
+/* ---------- A) Echte Aufnahme suchen ---------- */
+$("findBtn").onclick = async () => {
+  formErr(""); if (!F.topic.trim()) { formErr("Bitte zuerst ein Thema eintragen."); $("topic").focus(); return; }
+  busy("Suche passende Aufnahmen …", F.yt ? "Die KI durchsucht BBC Learning English, VOA, British Council & Co. und YouTube (ca. 40–90 Sekunden)" : "Die KI durchsucht BBC Learning English, VOA, British Council & Co. (ca. 30–60 Sekunden)");
+  try {
+    const j = await call("audiofind", { topic: F.topic, level: F.level, minutes: F.minutes, audience: audience() + (F.field ? ", " + F.field : ""), youtube: !!F.yt });
+    showFound(j.results || []);
+  } catch (e) { formErr(e.message === "unknown action" ? "Dein Apps Script ist noch nicht aktualisiert – siehe „So geht's“ (Schritt 1)." : /web_search|web search/i.test(e.message) ? "Die Websuche ist in deiner Claude Console noch nicht freigeschaltet (Settings → Privacy → Web search). Eigener Hörtext funktioniert trotzdem." : "Suche fehlgeschlagen: " + e.message); }
+  busy();
+};
+function showFound(list) {
+  $("foundSec").hidden = false;
+  list.forEach(r => { r._id = ytId(r.url); r._st = secs(r.start); r._en = secs(r.end); if (r._en && r._en <= r._st) r._en = 0; });
+  $("res").innerHTML = list.length ? list.map((r, i) => `<article class="rc">
+    <span class="src">${esc(r.source || "")}</span><h4>${esc(r.title || "Aufnahme")}</h4>
+    <div class="tags">${r._id ? `<span>▶️ YouTube${r.channel ? " · " + esc(r.channel) : ""}</span>` : ""}${r._id && (r._st || r._en) ? `<span>✂️ Ausschnitt ${mmss(r._st)}–${r._en ? mmss(r._en) : "Ende"}</span>` : ""}${r.minutes ? `<span>⏱ ca. ${esc(r.minutes)} min</span>` : ""}${r.level ? `<span>${esc(r.level)}</span>` : ""}<span>${r.transcript ? "📜 mit Transkript" : "ohne Transkript"}</span></div>
+    <p>${esc(r.summary_de || "")}</p>${r.license_de ? `<p class="lic">ℹ️ ${esc(r.license_de)}</p>` : ""}
+    <div class="row">${r._id ? `<button class="btn sm t" data-yt="${i}">▶️ Hier abspielen</button><a class="btn sm" href="${esc(ytUrl(r._id, r._st))}" target="_blank" rel="noopener">↗ Auf YouTube</a>` : `<a class="btn sm t" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">↗ Anhören / öffnen</a>`}${r.mp3 ? `<a class="btn sm" href="${esc(safeUrl(r.mp3))}" target="_blank" rel="noopener">⬇ MP3</a>` : ""}<button class="btn sm p" data-ws="${i}">📝 Arbeitsblatt dazu</button></div>
+    <div id="ytp${i}" hidden></div><div class="paste" id="paste${i}" hidden><label class="l" for="tx${i}">Transkript einfügen <small>${r._id ? `(bei YouTube unter „…mehr“ → „Transkript anzeigen“ kopieren${r._st || r._en ? ` – nur den Teil ${mmss(r._st)}–${r._en ? mmss(r._en) : "Ende"}` : ""})` : "(auf der Seite des Anbieters markieren, kopieren, hier einfügen)"}</small></label><textarea id="tx${i}" placeholder="Transkript hier einfügen …"></textarea><button class="btn p" data-go="${i}">✨ Arbeitsblatt erstellen</button></div>
+  </article>`).join("") : `<p class="empty">Leider nichts Passendes gefunden. Versuch ein allgemeineres Thema – oder lass einen eigenen Hörtext erstellen.</p>`;
+  $("res").onclick = async e => {
+    const y = e.target.closest("[data-yt]"); if (y) { const r = list[+y.dataset.yt], box = $("ytp" + y.dataset.yt); if (!box.innerHTML) box.innerHTML = ytEmbed(r._id, r._st, r._en); box.hidden = !box.hidden; y.textContent = box.hidden ? "▶️ Hier abspielen" : "✕ Player schließen"; return; }
+    const w = e.target.closest("[data-ws]"); if (w) { const p = $("paste" + w.dataset.ws); p.hidden = !p.hidden; if (!p.hidden) $("tx" + w.dataset.ws).focus(); return; }
+    const g = e.target.closest("[data-go]"); if (!g) return; const i = +g.dataset.go, r = list[i], tx = $("tx" + i).value.trim();
+    const txc = tx.replace(/^\s*\d{1,2}:\d{2}(:\d{2})?\s*$/gm, "").replace(/^\s*\d{1,2}:\d{2}(:\d{2})?\s+/gm, "").trim();
+    if (txc.split(/\s+/).length < 40) return toast("Bitte das Transkript einfügen (mindestens ein paar Sätze).");
+    const set = { id: "s" + Date.now().toString(36), at: Date.now(), title: r.title || F.topic, situation: "", intro_de: r.summary_de || "", level: F.level, minutes: r.minutes || F.minutes,
+      speakers: [], script: parseTimed(tx) || splitTranscript(txc.replace(/\n{2,}/g, "\n")), source: { name: r._id ? (r.channel ? "YouTube · " + r.channel : "YouTube") : (r.source || ""), url: r._id ? ytUrl(r._id, r._st) : safeUrl(r.url), title: r.title || "", start: r._st || 0, end: r._en || 0 }, form: Object.assign({}, F) };
+    if (r._id) set.link = set.source.url;
+    await makeTasks(set);
+  };
+  $("foundSec").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? String(u) : "#";
+function splitTranscript(t) {
+  const out = []; t.split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(line => {
+    const tm = line.match(/^\[(\d{1,2}(?::\d{2}){1,2})\]\s*(.*)$/); let ts;
+    if (tm) { ts = secs(tm[1]); line = tm[2]; if (!line) return; out.push({ speaker: "", text: line, ts }); return; }
+    const m = line.match(/^([A-Z][A-Za-z .'-]{1,24}):\s+(.+)$/); if (m) out.push({ speaker: m[1].trim(), text: m[2] }); else if (out.length && !out[out.length - 1].speaker) out[out.length - 1].text += " " + line; else out.push({ speaker: "", text: line });
+  }); return out;
+}
+
+/* ---------- C) Eigener Hörtext ---------- */
+$("makeBtn").onclick = async () => {
+  formErr(""); if (!F.topic.trim()) { formErr("Bitte zuerst ein Thema eintragen."); $("topic").focus(); return; }
+  await makeScript();
+};
+async function makeScript(keepId) {
+  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const sp = F.speakers === "any" ? rnd([1, 2, 2, 3]) : F.speakers, ac = F.accent === "any" ? rnd(["gb", "us", "mixed"]) : F.accent;
+  busy("Hörtext wird geschrieben …", `${F.level} · ca. ${F.minutes} min · ${sp === 1 ? "Monolog" : sp + " Sprecher"} (ca. 20–40 Sekunden)`);
+  try {
+    const j = await call("listenscript", { topic: F.topic, level: F.level, minutes: F.minutes, speakers: sp, accent: ac, audience: audience(), field: F.field, notes: F.notes });
+    const set = Object.assign({ id: keepId || "s" + Date.now().toString(36), at: Date.now(), form: Object.assign({}, F, { speakers: sp, accent: ac }) }, j.set);
+    await makeTasks(set);
+  } catch (e) { busy(); formErr(e.message === "unknown action" ? "Dein Apps Script ist noch nicht aktualisiert – siehe „So geht's“ (Schritt 1)." : "Das hat nicht geklappt: " + e.message); }
+}
+async function makeTasks(set) {
+  const f = set.form || F;
+  const exam = f.mode === "exam";
+  busy(exam ? "Klausur wird erstellt …" : "Arbeitsblatt wird erstellt …", exam ? "Aufgaben im Prüfungsformat, Punkte und Erwartungshorizont (ca. 30–60 Sekunden)" : "Aufgaben, Punkte, Lösungen und Vokabelhilfe (ca. 20–40 Sekunden)");
+  try {
+    if (exam) {
+      const j = await call("listentasks", { exam: true, order: f.order || F.order, formats: (f.exfmt && f.exfmt.length ? f.exfmt : F.exfmt), transcript: plain(set), title: set.title, level: f.level, total: f.total, audience: (AUD[f.aud] || AUD.bs), field: f.field }, 180000);
+      set.mode = "exam"; set.exam = { title: j.title || set.title, before: j.before || "", items: j.items || [], marking: j.marking || "" }; set.total = j.total;
+      if (!set.img && !set.imgOff) { busy("Passendes Bild wird gesucht …", "kostenlos über Wikimedia Commons"); await autoImg(set, j.img_query); }
+      if (!set.link && set.source && set.source.url && set.source.url !== "#") set.link = set.source.url;
+      CUR = set; edited = null; openStudio(); busy(); return;
+    }
+    set.mode = "ws";
+    const j = await call("listentasks", { order: f.order || F.order, transcript: plain(set), title: set.title, level: f.level, total: f.total, types: f.types, audience: (AUD[f.aud] || AUD.bs), field: f.field });
+    Object.assign(set, { pre: j.pre, vocab: j.vocab || [], tasks: j.tasks || [], post: j.post, total: j.total });
+    if (!set.img && !set.imgOff) { busy("Passendes Bild wird gesucht …", "kostenlos über Wikimedia Commons"); await autoImg(set, j.img_query); }
+    prepareMatch(set); CUR = set; edited = null; openStudio();
+  } catch (e) { formErr(e.message === "unknown action" ? "Dein Apps Script ist noch nicht aktualisiert – siehe „So geht's“ (Schritt 1)." : "Das Arbeitsblatt konnte nicht erstellt werden: " + e.message); if (set.script && set.script.length) { CUR = set; openStudio(); } }
+  busy();
+}
+const tsTag = t => t.ts != null && t.ts !== "" ? "[" + mmss(+t.ts) + "] " : "";
+const plain = s => (s.script || []).map(t => tsTag(t) + (t.speaker ? t.speaker + ": " : "") + t.text).join("\n");
+/* YouTube-/Whisper-Transkripte mit Zeitstempeln → Absätze mit Startzeit */
+function mergeSegs(segs) {
+  const out = []; let cur = null;
+  segs.forEach(g => { const tx = String(g.text || "").replace(/\s+/g, " ").trim(); if (!tx) return;
+    if (cur && !(/[.!?]["'’”)\]]?$/.test(cur.text) && cur.text.length >= 160) && cur.text.length < 420) cur.text += " " + tx;
+    else { cur = { speaker: "", text: tx, ts: g.ts != null ? g.ts : (cur ? cur.ts : 0) }; out.push(cur); } });
+  return out;
+}
+function parseTimed(tx) {
+  const segs = []; let ts = null, any = false;
+  String(tx).split(/\n/).map(x => x.trim()).filter(Boolean).forEach(l => {
+    let m = l.match(/^\[?(\d{1,2}(?::\d{2}){1,2})\]?$/); if (m) { ts = secs(m[1]); any = true; return; }
+    m = l.match(/^\[?(\d{1,2}(?::\d{2}){1,2})\]?\s+(.+)$/); if (m) { segs.push({ ts: secs(m[1]), text: m[2] }); any = true; ts = null; return; }
+    segs.push({ ts, text: l }); ts = null; });
+  return any ? mergeSegs(segs) : null;
+}
+function prepareMatch(set) {
+  (set.tasks || []).forEach(t => { if (t.type !== "match" || !t.items) return; const n = t.items.length, p = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } if (n > 1 && p.every((v, i) => v === i)) [p[0], p[1]] = [p[1], p[0]]; t.order = p; });
+}
+
+/* ---------- Studio ---------- */
+let CUR = null, VIEW = "ws", edited = null;
+function openStudio() {
+  $("studio").hidden = false; $("stTitle").textContent = CUR.title || "Dein Hörverstehen";
+  $("srcBox").hidden = !(CUR.source && CUR.source.url); if (CUR.source && CUR.source.url) $("srcLink").href = CUR.source.url;
+  { const id = CUR.source ? ytId(CUR.source.url) : "", st = id ? (CUR.source.start || ytT(CUR.source.url)) : 0, en = id ? (CUR.source.end || 0) : 0;
+    $("ytBox").innerHTML = id ? ytEmbed(id, st, en) + (st || en ? `<p class="ythint">✂️ Spielt nur den Ausschnitt ${mmss(st)}–${en ? mmss(en) : "Ende"}. Nur hören statt sehen: Beamer kurz ausschalten.</p>` : `<p class="ythint">Nur hören statt sehen: Beamer kurz ausschalten.</p>`) : ""; }
+  { const loc = CUR.source && CUR.source.mp3 ? MP3MEM[CUR.id] : "", a = $("srcAudio"), dr = CUR.source && CUR.source.drive;
+    if (loc) { a.src = loc; a.hidden = false; } else { a.removeAttribute("src"); a.hidden = true; }
+    if (CUR.source && CUR.source.mp3) $("srcBox").hidden = !(loc || dr);
+    $("drvBox").innerHTML = !loc && dr ? `<div class="yt" style="aspect-ratio:auto;height:90px;background:#fff"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(dr)}/preview" allow="autoplay"></iframe></div>` : "";
+    if (CUR.source && CUR.source.mp3) $("srcLink").hidden = !CUR.source.url; else $("srcLink").hidden = false; }
+  $("ttsBox").hidden = !!CUR.source; $("newScript").hidden = !!CUR.source;
+  $("exBar").hidden = CUR.mode !== "exam";
+  if (CUR.mode === "exam") { $("exVer").value = CUR.version || ""; $("exLink").value = CUR.link || ""; }
+  $("exImgDel").hidden = !CUR.img; $("imgSt").textContent = CUR.img ? (CUR.imgCredit ? "Foto von Wikimedia Commons (frei nutzbar, Quelle steht unter dem Bild)" : "eigenes Bild") : "";
+  resetMp3(); drawLines(); drawVoices(); drawSheet(); stopSpeak();
+  $("studio").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function drawLines() { $("lines").innerHTML = (CUR.script || []).map((t, i) => `<div class="ln" data-i="${i}">${t.ts != null && t.ts !== "" ? `<span class="ts">${mmss(+t.ts)}</span>` : ""}${t.speaker ? `<b>${esc(t.speaker)}:</b> ` : ""}${esc(t.text)}</div>`).join(""); }
+$("editScript").onclick = () => {
+  const box = $("lines"); if (box.querySelector("textarea")) return;
+  box.innerHTML = `<textarea id="scriptEd" style="min-height:300px">${esc(plain(CUR))}</textarea><div class="prow" style="margin-top:8px"><button class="btn sm p" id="seOk">✓ Übernehmen & Aufgaben neu</button><button class="btn sm" id="seCancel">Abbrechen</button></div>`;
+  $("seCancel").onclick = drawLines;
+  $("seOk").onclick = async () => { CUR.script = splitTranscript($("scriptEd").value); drawLines(); await makeTasks(CUR); };
+};
+document.querySelector(".tabs").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b) return; captureEdit(); VIEW = b.dataset.v; [...b.parentElement.children].forEach(x => x.setAttribute("aria-selected", x === b)); drawSheet(); };
+$("newScript").onclick = () => { if (!CUR) return; captureEdit(); Object.assign(F, CUR.form || {}); makeScript(); };
+$("newTasks").onclick = () => { if (!CUR) return; captureEdit(); openTaskEditor(); };
+/* ---------- Aufgaben einzeln bearbeiten ---------- */
+const itemsOf = s => s.mode === "exam" ? ((s.exam || {}).items || []) : (s.tasks || []);
+const TLIST = s => s.mode === "exam" ? EXFMT : TYPES;
+function itemSum(t) {
+  if (CUR.mode === "exam") return [t.heading, t.q || t.s || t.text || t.prompt || t.task_de || (t.rows || []).map(r => r.label).join(", ") || (t.statements || []).map(x => x.s).join(" / ") || (t.steps || []).map(x => x.text).join(" / ") || (t.boxes || []).map(x => x.text).join(" → ") || (t.headings || []).join(" / ")].filter(Boolean).join(" – ");
+  const it = (t.items || [])[0] || {}; return (t.title || TNAME[t.type] || "") + " – " + (it.q || it.s || it.text || it.left || it.label || "");
+}
+function itemCtx(t, i) { return (i + 1) + ". [" + t.type + "] " + itemSum(t) + (t.tp ? " (transcript point: " + t.tp + ")" : ""); }
+function afterItemsChange() {
+  if (CUR.mode !== "exam") CUR.total = (CUR.tasks || []).reduce((a, t) => a + tpts(t), 0);
+  edited = null; drawSheet();
+}
+async function regenItem(idx, type, points, insert) {
+  const list = itemsOf(CUR), f = CUR.form || F;
+  const ctx = list.map(itemCtx).filter((_, i) => insert || i !== idx);
+  const j = await call("listenitem", { exam: CUR.mode === "exam", type, points, pos: idx + 1, order: f.order || F.order, context: ctx, prev: insert ? "" : itemSum(list[idx] || {}),
+    transcript: plain(CUR), level: CUR.level || f.level, audience: (AUD[f.aud] || AUD.bs), field: f.field }, 150000);
+  const it = j.item || {}; if (it.type === "match") { const n = (it.items || []).length, o = [...Array(n).keys()].reverse(); if (n > 2) [o[0], o[1]] = [o[1], o[0]]; it.order = o; }
+  if (insert) list.splice(idx, 0, it); else list[idx] = it;
+}
+function openTaskEditor() {
+  const d = document.createElement("div"); d.className = "busy"; document.body.append(d);
+  const draw = () => {
+    const list = itemsOf(CUR), TL = TLIST(CUR), opt = sel => TL.map(([v, t]) => `<option value="${v}" ${v === sel ? "selected" : ""}>${esc(t)}</option>`).join("");
+    const total = list.reduce((a, t) => a + tpts(t), 0);
+    d.innerHTML = `<div class="bx tedit"><h3>✏️ Aufgaben bearbeiten</h3><p class="hint" style="margin:0 0 8px">Einzelne Aufgaben austauschen, entfernen oder hinzufügen – der Rest des Blatts bleibt, wie er ist. Typ oder Punkte ändern und „✓ Fertig“ klicken – geänderte Aufgaben werden dann übernommen. „🔄 Neu“ wird aktiv, sobald du an einer Aufgabe etwas änderst, und erstellt sie sofort neu.</p>
+      ${list.map((t, i) => `<div class="terow" data-i="${i}"><span class="no">${i + 1}.</span><select data-k="type">${opt(t.type)}</select><input type="number" data-k="pts" min="1" max="20" value="${tpts(t)}" title="Punkte"><span class="sum">${esc(itemSum(t))}</span>
+        <span class="bt"><button class="btn sm p" data-a="re" disabled title="Erst Typ oder Punkte ändern – dann diese Aufgabe neu erstellen">🔄 Neu</button><button class="btn sm" data-a="up" title="nach oben" ${i ? "" : "disabled"}>↑</button><button class="btn sm" data-a="dn" title="nach unten" ${i < list.length - 1 ? "" : "disabled"}>↓</button><button class="btn sm" data-a="del" title="Aufgabe entfernen">🗑</button></span></div>`).join("")}
+      <div class="teadd"><b>➕ Neue Aufgabe:</b><select id="teType">${opt(TL[0][0])}</select><label style="display:flex;gap:6px;align-items:center;font-weight:700">Punkte <input type="number" id="tePts" min="1" max="20" value="${CUR.mode === "exam" ? 2 : 4}" style="width:70px"></label>
+        <label style="display:flex;gap:6px;align-items:center;font-weight:700">an Stelle <select id="tePos">${list.map((_, i) => `<option value="${i}">${i + 1}</option>`).join("")}<option value="${list.length}" selected>${list.length + 1} (am Ende)</option></select></label><button class="btn sm p" id="teAdd">Hinzufügen</button></div>
+      <div class="tefoot"><button class="btn sm" id="teAll">🔄 Alle Aufgaben neu erstellen</button><span class="tecount" id="teCount"></span><button class="btn teok" id="teOk">✓ Fertig</button></div>
+      <div class="tework" id="teWork" hidden></div></div>`;
+    sumUp();
+  };
+  const EQ = `<div class="eq">${"<i></i>".repeat(14)}</div>`;
+  const showWork = (title, sub) => { const bx = d.querySelector(".bx"); bx.scrollTop = 0; bx.style.overflow = "hidden"; const w = d.querySelector("#teWork"); w.hidden = false; w.innerHTML = `${EQ}<b>${esc(title)}</b><small>${esc(sub || "")}</small>`; };
+  const showDone = async () => { const bx = d.querySelector(".bx"); bx.scrollTop = 0; bx.style.overflow = "hidden"; const w = d.querySelector("#teWork"); w.hidden = false; w.innerHTML = `<div class="tedone">✅</div><b>Abgeschlossen</b><small>Das Blatt ist aktualisiert.</small>`; await new Promise(r => setTimeout(r, 1100)); };
+  const errTxt = e => "Das hat nicht geklappt: " + (e.message === "unknown action" ? "Apps Script / KI-Baustein noch nicht aktuell" : e.message);
+  const work = async (msg, fn) => { showWork(msg, "ca. 10–30 Sekunden");
+    try { await fn(); afterItemsChange(); draw(); await showDone(); } catch (e) { toast(errTxt(e)); } draw(); };
+  /* Live-Zähler: Punkte aus den Eingabefeldern (auch noch nicht übernommene Änderungen) */
+  function sumUp() {
+    const list = itemsOf(CUR), inp = [...d.querySelectorAll('.terow [data-k="pts"]')];
+    const now = inp.reduce((a, x) => a + (Math.max(0, Math.round(+x.value || 0))), 0), before = list.reduce((a, t) => a + tpts(t), 0);
+    const el = d.querySelector("#teCount"); if (!el) return;
+    el.innerHTML = `Gesamt: <strong>${now}</strong> Punkte${now !== before ? ` <em>(vorher ${before})</em>` : ""}`; el.classList.toggle("chgd", now !== before);
+  }
+  d.addEventListener("input", e => { if (e.target.matches('[data-k="pts"]')) { markRow(e.target.closest(".terow")); sumUp(); } });
+  draw();
+  const markRow = r => { const t = itemsOf(CUR)[+r.dataset.i]; if (!t) return;
+    const ch = r.querySelector('[data-k="type"]').value !== t.type || Math.round(+r.querySelector('[data-k="pts"]').value || 0) !== tpts(t);
+    r.classList.toggle("chg", ch); const b = r.querySelector('[data-a="re"]'); b.disabled = !ch; b.title = ch ? "Jetzt klicken: Aufgabe mit neuem Typ / neuen Punkten erstellen" : "Erst Typ oder Punkte ändern – dann diese Aufgabe neu erstellen"; };
+  d.addEventListener("change", e => { const r = e.target.closest(".terow"); if (r) markRow(r); });
+  d.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "teOk") {
+      const list = itemsOf(CUR), jobs = [];
+      d.querySelectorAll(".terow").forEach(r => { const i = +r.dataset.i, t = list[i], type = r.querySelector('[data-k="type"]').value, pts = Math.max(1, Math.round(+r.querySelector('[data-k="pts"]').value || tpts(t)));
+        if (type !== t.type) jobs.push({ i, type, pts, re: true }); else if (pts !== tpts(t)) jobs.push({ i, pts }); });
+      if (!jobs.length) { d.remove(); return; }
+      const reN = jobs.filter(j => j.re).length; let k = 0;
+      showWork("In Bearbeitung …", reN ? `${reN} Aufgabe${reN > 1 ? "n werden" : " wird"} mit neuem Typ erstellt` : "Punkte werden übernommen");
+      try {
+        for (const j of jobs) {
+          if (j.re) { k++; showWork("In Bearbeitung …", `Aufgabe ${j.i + 1} wird neu erstellt (${k} von ${reN})`); await regenItem(j.i, j.type, j.pts, false); }
+          else list[j.i].points = j.pts;
+        }
+        afterItemsChange(); await showDone(); d.remove(); toast("✅ Aufgaben aktualisiert");
+      } catch (e) { afterItemsChange(); toast(errTxt(e)); draw(); }
+      return;
+    }
+    if (b.id === "teAll") { if (!confirm("Wirklich ALLE Aufgaben neu erstellen? Deine Änderungen an den Aufgaben gehen dabei verloren.")) return; d.remove(); edited = null; makeTasks(CUR); return; }
+    if (b.id === "teAdd") { const pos = +d.querySelector("#tePos").value, type = d.querySelector("#teType").value, pts = +d.querySelector("#tePts").value || 2;
+      return work("➕ Neue Aufgabe wird erstellt …", () => regenItem(pos, type, pts, true)); }
+    const r = b.closest(".terow"); if (!r) return; const i = +r.dataset.i, list = itemsOf(CUR);
+    if (b.dataset.a === "del") { if (!confirm(`Aufgabe ${i + 1} wirklich entfernen?`)) return; list.splice(i, 1); afterItemsChange(); draw(); return; }
+    if (b.dataset.a === "up" || b.dataset.a === "dn") { const j = b.dataset.a === "up" ? i - 1 : i + 1; [list[i], list[j]] = [list[j], list[i]]; afterItemsChange(); draw(); return; }
+    if (b.dataset.a === "re") { const type = r.querySelector('[data-k="type"]').value, pts = +r.querySelector('[data-k="pts"]').value || tpts(list[i]) || 2;
+      return work(`🔄 Aufgabe ${i + 1} wird neu erstellt …`, () => regenItem(i, type, pts, false)); }
+  });
+}
+$("saveBtn").onclick = () => { if (!CUR) return; captureEdit(); const all = load("ls-sets", []).filter(x => x.id !== CUR.id); CUR.at = Date.now(); CUR.edited = edited; all.unshift(CUR); store("ls-sets", all.slice(0, 60)); drawSets(); toast("💾 Gespeichert unter „Meine Sets“"); };
+$("editWs").onclick = () => { const on = $("sheet").contentEditable !== "true"; if (!on) captureEdit(); $("sheet").contentEditable = on ? "true" : "false"; $("editWs").setAttribute("aria-pressed", on); $("editWs").textContent = on ? "✓ Bearbeiten beenden" : "✏️ Direkt bearbeiten"; if (on) $("sheet").focus(); };
+function captureEdit() { if ($("sheet").contentEditable === "true" || (edited && edited[VIEW] !== undefined)) { edited = edited || {}; edited[VIEW] = $("sheet").innerHTML; } if ($("sheet").contentEditable === "true") { $("sheet").contentEditable = "false"; $("editWs").setAttribute("aria-pressed", false); $("editWs").textContent = "✏️ Direkt bearbeiten"; } }
+
+/* ---------- Arbeitsblatt-HTML ---------- */
+const L = "ABCDEFGH";
+const tpts = t => Math.max(0, Math.round(+t.points || 0));
+const TNAME = { mc: "Multiple choice", tf: "True or false?", tfng: "True, false or not given?", gap: "Complete the sentences", match: "Match", short: "Answer the questions", notes: "Take notes" };
+function headHtml(s, label) {
+  const f = s.form || F;
+  return `<div class="head"><span>Name:</span><span>Class: ${esc(f.field || "")}</span><span>Date:</span></div>
+    <div class="meta"><b>${esc(s.level || f.level)}</b><span>Listening comprehension</span>${label ? `<span>· ${label}</span>` : ""}<span style="margin-left:auto;font-weight:800">${label ? "" : `Total: ____ / ${s.total || f.total} P.`}</span></div>
+    <h1>${esc(s.title || "")}</h1>`;
+}
+function wsHtml(s) {
+  let h = headHtml(s, "");
+  if (s.img) h += `<div class="ws-img"><img src="${esc(s.img)}" alt="">${s.imgCredit ? `<div class="img-cr">${esc(s.imgCredit)}</div>` : ""}</div>`;
+  if (s.situation) h += `<div class="sit">${esc(s.situation)}</div>`;
+  if (s.source) h += `<p style="font-size:13px;color:#555;margin:0 0 8px">Recording: ${esc(s.source.title)} (${esc(s.source.name)})</p>`;
+  h += `<p style="margin:6px 0 0"><b>You will hear the recording twice.</b> First read the tasks carefully.</p>`;
+  if (s.pre) h += `<div class="task"><div class="th"><b>Before you listen</b></div><p style="margin:4px 0">${esc(s.pre)}</p></div>`;
+  if (s.vocab && s.vocab.length) h += `<div class="task"><div class="th"><b>Useful words</b></div><div class="vocab">${s.vocab.map(v => `<span><b>${esc(v.en)}</b> – ${esc(v.de)}</span>`).join("")}</div></div>`;
+  (s.tasks || []).forEach((t, n) => {
+    h += `<div class="task"><div class="th"><b>${n + 1}. ${esc(t.title || TNAME[t.type] || "")}</b><span class="pts">___ / ${tpts(t)} P.</span></div>${t.instructions ? `<p class="ins">${esc(t.instructions)}</p>` : ""}`;
+    const it = t.items || [];
+    if (t.type === "mc") h += `<ol>${it.map(q => `<li>${esc(q.q)}<div class="opts">${(q.options || []).map((o, i) => `<span><span class="box"></span>${L[i]}) ${esc(o)}</span>`).join("")}</div></li>`).join("")}</ol>`;
+    else if (t.type === "tf" || t.type === "tfng") h += `<table><tr><th style="width:34px">#</th><th>Statement</th><th class="c">T</th><th class="c">F</th>${t.type === "tfng" ? `<th class="c">NG</th>` : ""}</tr>${it.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(q.s)}</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td>${t.type === "tfng" ? `<td class="c"><span class="box"></span></td>` : ""}</tr>`).join("")}</table>`;
+    else if (t.type === "gap") h += `<ol>${it.map(q => `<li>${esc(q.text).replace(/_{2,}/, '<span class="gapline"></span>')}</li>`).join("")}</ol>`;
+    else if (t.type === "match") { const o = t.order || it.map((_, i) => i); h += `<table><tr><th>Who / what?</th><th class="c">Letter</th><th>Statements</th></tr>${it.map((q, i) => `<tr><td>${i + 1}. ${esc(q.left)}</td><td class="c"></td><td>${L[i]}) ${esc(it[o[i]].right)}</td></tr>`).join("")}</table>`; }
+    else if (t.type === "short") h += `<ol>${it.map(q => `<li>${esc(q.q)}${q.points > 1 ? ` <span style="color:#666">(${q.points} P.)</span>` : ""}<div class="wl"></div></li>`).join("")}</ol>`;
+    else if (t.type === "notes") h += `<table><tr><th style="width:45%">Information</th><th>Your notes</th></tr>${it.map(q => `<tr><td>${esc(q.label)}</td><td style="height:34px"></td></tr>`).join("")}</table>`;
+    h += `</div>`;
+  });
+  if (s.post) h += `<div class="task"><div class="th"><b>After listening</b></div><p style="margin:4px 0">${esc(s.post)}</p></div>`;
+  return h + `<div class="foot">Meine Lerngalaxie · Listening Studio</div>`;
+}
+function scaleHtml(total) {
+  const half = x => Math.ceil(x * 2) / 2, fmt = x => String(x).replace(".", ",");
+  if (isOS()) {
+    const T = [[15, 95], [14, 90], [13, 85], [12, 80], [11, 75], [10, 70], [9, 65], [8, 60], [7, 55], [6, 50], [5, 45], [4, 39], [3, 33], [2, 27], [1, 20], [0, 0]];
+    let prev = total; const rows = T.map(([np, pc], i) => { const lo = half(total * pc / 100), hi = i ? prev - 0.5 : total; prev = lo; return [np, lo, hi]; });
+    return `<table class="scale"><tr><th>Notenpunkte</th>${rows.map(r => `<th>${r[0]}</th>`).join("")}</tr><tr><td>Punkte</td>${rows.map(r => `<td>${fmt(r[1])}${r[2] > r[1] ? "–" + fmt(r[2]) : ""}</td>`).join("")}</tr></table><p style="font-size:12px;color:#666">Schlüssel nach den üblichen Prozentgrenzen der gymnasialen Oberstufe (5 NP ab 45 %).</p>`;
+  }
+  const T = [["1 sehr gut", 92], ["2 gut", 81], ["3 befriedigend", 67], ["4 ausreichend", 50], ["5 mangelhaft", 30], ["6 ungenügend", 0]];
+  let prev = total; const rows = T.map(([n, pc], i) => { const lo = half(total * pc / 100), hi = i ? prev - 0.5 : total; prev = lo; return [n, lo, hi]; });
+  return `<table class="scale"><tr><th>Note</th><th>Punkte</th><th>Prozent</th></tr>${rows.map((r, i) => `<tr><td>${r[0]}</td><td>${fmt(r[1])} – ${fmt(r[2])}</td><td>ab ${T[i][1]} %</td></tr>`).join("")}</table><p style="font-size:12px;color:#666">Schlüssel nach IHK-Prozentgrenzen (ausreichend ab 50 %). Bei Bedarf im Bearbeiten-Modus anpassen.</p>`;
+}
+function keyHtml(s) {
+  const total = (s.tasks || []).reduce((a, t) => a + tpts(t), 0) || s.total;
+  let h = headHtml(s, "Lösung / Erwartungshorizont");
+  (s.tasks || []).forEach((t, n) => {
+    const it = t.items || [], per = it.length ? tpts(t) / it.length : 0, perTxt = Number.isInteger(per) ? `je ${per} P.` : "";
+    h += `<div class="task"><div class="th"><b>${n + 1}. ${esc(t.title || TNAME[t.type] || "")}</b><span class="pts">${tpts(t)} P. ${perTxt ? `<span style="font-weight:600;color:#666">(${perTxt})</span>` : ""}</span></div><ol>`;
+    if (t.type === "mc") h += it.map(q => `<li><span class="ans">${L[q.answer] || "?"}) ${esc((q.options || [])[q.answer])}</span></li>`).join("");
+    else if (t.type === "tf" || t.type === "tfng") h += it.map(q => `<li><span class="ans">${esc({ T: "True", F: "False", NG: "Not given" }[q.answer] || q.answer)}</span>${q.why ? ` <span class="why">– ${esc(q.why)}</span>` : ""}</li>`).join("");
+    else if (t.type === "gap") h += it.map(q => `<li><span class="ans">${esc(q.answer)}</span></li>`).join("");
+    else if (t.type === "match") { const o = t.order || it.map((_, i) => i); h += it.map((q, i) => `<li>${esc(q.left)} → <span class="ans">${L[o.indexOf(i)]}</span></li>`).join(""); }
+    else if (t.type === "short") h += it.map(q => `<li>${esc(q.q)}<br><span class="ans">${esc(q.answer)}</span>${q.points > 1 ? ` <span class="why">(${q.points} P.)</span>` : ""}</li>`).join("");
+    else if (t.type === "notes") h += it.map(q => `<li>${esc(q.label)}: <span class="ans">${esc(q.answer)}</span></li>`).join("");
+    h += `</ol></div>`;
+  });
+  h += `<div class="task"><div class="th"><b>Notenschlüssel</b><span class="pts">${total} P.</span></div>${scaleHtml(total)}</div>`;
+  if (s.intro_de) h += `<p style="font-size:13px;color:#555">Hinweis für die Lehrkraft: ${esc(s.intro_de)}</p>`;
+  return h + `<div class="foot">Meine Lerngalaxie · Listening Studio</div>`;
+}
+function trHtml(s) {
+  return headHtml(s, "Transkript") + `<div class="tr">${(s.script || []).map(t => `<p>${t.ts != null && t.ts !== "" ? `<span class="ts">[${mmss(+t.ts)}]</span>` : ""}${t.speaker ? `<b>${esc(t.speaker)}:</b> ` : ""}${esc(t.text)}</p>`).join("")}</div>` +
+    (s.source ? `<p style="font-size:12px;color:#666">Quelle: ${esc(s.source.name)} – ${esc(s.source.url)}</p>` : "") + `<div class="foot">Meine Lerngalaxie · Listening Studio</div>`;
+}
+/* ---------- Klausur im Prüfungsformat ---------- */
+function qrSvg(link) {
+  try { const qr = new window.RoomQRCode(-1, 1); qr.addData(link); qr.make(); const n = qr.getModuleCount(), size = n + 4; let p = "";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) p += `M${x + 2},${y + 2}h1v1h-1z`;
+    return `<svg class="ex-qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${size}v${size}H0z"/><path fill="#000" d="${p}"/></svg>`; } catch (e) { return ""; }
+}
+const exSub = s => `Listening Comprehension ${esc(s.level || (s.form || F).level)}${s.version ? " – Version " + esc(s.version) : ""}`;
+const exFoot = s => `${(s.exam && s.exam.title) || s.title || ""} Listening Comprehension ${s.level || (s.form || F).level}`;
+const GAP = '<span class="ex-gl"></span>';
+const ptsTxt = p => `(${p} point${p === 1 ? "" : "s"})`;
+const LN = n => `<div class="ex-ln"></div>`.repeat(Math.max(1, Math.min(10, +n || 2)));
+const gapTx = x => esc(x || "").replace(/_{2,}/g, GAP);
+function exBody(t) {
+  switch (t.type) {
+    case "mc": case "gist": return `<p class="ex-q">${esc(t.q)}</p><ul class="ex-op">${(t.options || []).map((o, i) => `<li>☐ ${L[i]} ${esc(o)}</li>`).join("")}</ul>`;
+    case "gap": case "num": return `<p class="ex-q ex-gap">${gapTx(t.text)}</p>`;
+    case "tfj": return `<p class="ex-q">${esc(t.s)}</p><p class="ex-tfc">☐ True &nbsp;&nbsp; ☐ False</p>${LN(1)}`;
+    case "tfu": return `<table class="ex-tf">${(t.statements || []).map((x, i) => `<tr><td>${"abcdefgh"[i]}) ${esc(x.s)}</td><td class="tf">True / False</td></tr>`).join("")}</table>`;
+    case "list": { const n = (t.answers || []).length || 3; return `<p class="ex-q">${esc(t.prompt || "")}</p><p class="ex-q ex-gap">${Array.from({ length: n }, (_, i) => `${i + 1}. ${GAP}`).join(" &nbsp; ")}</p>`; }
+    case "open": return `<p class="ex-q">${esc(t.prompt || "")}</p>${LN(t.lines || 3)}`;
+    case "order": return `<table class="ex-ord">${(t.steps || []).map(x => `<tr><td class="bx"></td><td>${esc(x.text)}</td></tr>`).join("")}</table>`;
+    case "flow": return `<div class="ex-flow">${(t.boxes || []).map((x, i, a) => `<div class="ex-fb">${gapTx(x.text)}</div>${i < a.length - 1 ? '<div class="ex-fa">▼</div>' : ""}`).join("")}</div>`;
+    case "head": return `<ul class="ex-hl">${(t.headings || []).map((x, i) => `<li><b>${L[i]}</b> &nbsp;${esc(x)}</li>`).join("")}</ul><table class="ex-pt">${(t.parts || []).map(x => `<tr><td>${esc(x.label)}</td><td class="lt"></td></tr>`).join("")}</table>`;
+    case "med": return `<div class="ex-med">${esc(t.situation_de || "")}</div><p class="ex-q"><b>${esc(t.task_de || "")}</b></p>${LN(t.lines || 6)}`;
+    default: return `<table class="ex-nt">${(t.rows || []).map(r => `<tr><td class="lb">${esc(r.label)}</td><td></td></tr>`).join("")}</table>`;
+  }
+}
+function exAns(t) {
+  const TF = a => /^t/i.test(a) ? "True" : "False";
+  switch (t.type) {
+    case "mc": case "gist": return t.key || (L[t.answer] || "?") + ". " + ((t.options || [])[t.answer] || "");
+    case "gap": case "num": case "list": return t.key || (t.answers || []).join("; ");
+    case "tfj": return t.key || TF(t.answer) + " – " + (t.why || "");
+    case "tfu": return (t.statements || []).map((x, i) => `${"abcdefgh"[i]}) ${TF(x.answer)}`).join(", ") + (t.key && !/^[a-h]\)/.test(t.key) ? " · " + t.key : "");
+    case "order": return "Correct numbers (top to bottom): " + (t.steps || []).map(x => x.pos).join(" – ") + (t.key ? " · " + t.key : "");
+    case "flow": return t.key || (t.boxes || []).filter(x => x.answer).map(x => x.answer).join("; ");
+    case "head": return (t.parts || []).map(x => `${x.label.replace(/\s*\(.*$/, "")} → ${L[x.answer] || "?"}`).join("; ") + (t.key ? " · " + t.key : "");
+    default: return t.key || (t.rows || []).map(r => r.answer).join("; ");
+  }
+}
+function examHtml(s) {
+  const e = s.exam || {}, items = e.items || [], total = items.reduce((a, t) => a + tpts(t), 0) || s.total;
+  let h = `<h1 class="ex-t">${esc(e.title || s.title)}</h1><div class="ex-st">${exSub(s)}</div>`;
+  if (s.img) h += `<img class="ex-img" src="${esc(s.img)}" alt="">${s.imgCredit ? `<div class="img-cr">${esc(s.imgCredit)}</div>` : ""}`;
+  if (s.link) h += `<div class="ex-link"><a href="${esc(s.link)}">${esc(s.link)}</a></div>`;
+  h += `<div class="ex-nm"><div class="ex-bar"><span>Name:<i></i></span><span>Course:<i></i></span><span>Date:<i></i></span></div>${s.link ? qrSvg(s.link) : ""}</div>`;
+  h += `<div class="ex-h">Before You Listen</div>` + String(e.before || "").split(/\n\s*\n|\n/).filter(Boolean).map(p => `<p class="ex-p">${esc(p)}</p>`).join("");
+  h += `<p class="ex-tot">Total: _____ / ${total} points.</p><div class="ex-h2">Tasks</div>`;
+  items.forEach((t, n) => {
+    const p = tpts(t);
+    h += `<div class="ex-it"><p class="ex-ih">${n + 1}. ${esc(t.heading || ({ mc: "Tick the correct answer.", gist: "Tick the correct answer.", gap: "Fill in the missing words.", num: "Fill in the missing information.", notes: "Complete the notes.", list: "Complete the notes.", open: "Take notes. Write short phrases.", med: "Mediation" }[t.type] || ""))}</p>`;
+    h += `<p class="ex-in">${esc(t.instruction || "")} ${ptsTxt(p)}</p>`;
+    h += exBody(t);
+    h += `</div>`;
+  });
+  if (e.marking) h += `<p class="ex-mk">${esc(e.marking)}${/total/i.test(e.marking) ? "" : ` Total: ${total} points.`}</p>`;
+  return h;
+}
+function examKeyHtml(s) {
+  const e = s.exam || {}, items = e.items || [], total = items.reduce((a, t) => a + tpts(t), 0) || s.total;
+  const ans = exAns;
+  return `<h1 class="ex-t" style="font-size:24px">${esc(e.title || s.title)}</h1><div class="ex-st">${exSub(s)} · Answer key</div>
+    <table class="ex-key"><tr><th>No.</th><th>Answer and marking guidance</th><th>Transcript point</th></tr>
+    ${items.map((t, n) => `<tr><td class="no">${n + 1}</td><td>${esc(ans(t))} <span class="ex-pts">(${tpts(t)} P.)</span></td><td class="tp">${esc(t.tp || "")}</td></tr>`).join("")}</table>
+    ${e.marking ? `<p class="ex-mk">${esc(e.marking)}</p>` : ""}
+    <div class="task" style="margin-top:22px"><div class="th"><b>Notenschlüssel</b><span class="pts">${total} P.</span></div>${scaleHtml(total)}</div>`;
+}
+const PART = { ws: s => s.mode === "exam" ? examHtml(s) : wsHtml(s), key: s => s.mode === "exam" ? examKeyHtml(s) : keyHtml(s), tr: trHtml };
+function part(v) { return edited && edited[v] ? edited[v] : PART[v](CUR); }
+function drawSheet() { $("sheet").innerHTML = CUR ? part(VIEW) : ""; $("sheet").classList.toggle("exam", !!(CUR && CUR.mode === "exam" && VIEW !== "tr")); }
+$("exVer").onchange = () => { if (!CUR) return; CUR.version = $("exVer").value; if (edited) edited = null; drawSheet(); };
+$("exLink").onchange = () => { if (!CUR) return; const u = safeUrl($("exLink").value.trim()); CUR.link = u === "#" ? "" : u; if (edited) edited = null; drawSheet(); };
+$("exImgBtn").onclick = () => $("exImg").click();
+$("exImgDel").onclick = () => { if (!CUR || !confirm("Bild entfernen?")) return; CUR.img = ""; CUR.imgCredit = ""; CUR.imgOff = true; $("exImgDel").hidden = true; $("imgSt").textContent = ""; edited = null; drawSheet(); };
+/* Passendes Bild automatisch: Wikimedia Commons (kostenlos, freie Lizenzen, ohne Schlüssel) */
+const stripHtml = h => { const d = document.createElement("div"); d.innerHTML = String(h || ""); return d.textContent.replace(/\s+/g, " ").trim(); };
+async function commonsImages(q) {
+  const u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch=" +
+    encodeURIComponent("filetype:bitmap " + q) + "&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1400";
+  const r = await fetch(u); const j = await r.json(); const pages = Object.values((j.query && j.query.pages) || {}).sort((a, b) => a.index - b.index);
+  return pages.map(pg => { const ii = (pg.imageinfo || [])[0]; if (!ii) return null; const m = ii.extmetadata || {};
+      if (!/jpeg|png/.test(ii.mime) || ii.width < 900 || ii.width < ii.height * 1.15) return null;
+      if (/\b(map|logo|flag|diagram|chart|coat of arms|icon|scheme|graph|karte|plan)\b/i.test(pg.title)) return null;
+      const lic = stripHtml(m.LicenseShortName && m.LicenseShortName.value), art = stripHtml(m.Artist && m.Artist.value).slice(0, 80);
+      if (!lic) return null;
+      return { url: ii.thumburl || ii.url, credit: "Foto: " + (art || "unbekannt") + " · " + lic + " · Wikimedia Commons" }; }).filter(Boolean);
+}
+/* Bild als flaches Banner (4:1) zuschneiden → höchstens ca. 1/6 der Seite */
+function banner(src) {
+  return new Promise(res => { const im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = () => { try { const W = 1400, H = 350, c = document.createElement("canvas"); c.width = W; c.height = H; const r = Math.max(W / im.width, H / im.height), w = im.width * r, h = im.height * r;
+      c.getContext("2d").drawImage(im, (W - w) / 2, (H - h) * 0.4, w, h); res(c.toDataURL("image/jpeg", .8)); } catch (e) { res(src); } };
+    im.onerror = () => res(src); im.src = src; });
+}
+async function autoImg(set, q) {
+  if (!set || set.imgOff) return;
+  const qs = [q, set.title, (set.form || F).topic].map(x => String(x || "").replace(/[^\w\s-]/g, " ").trim()).filter(Boolean);
+  for (const x of qs) { try { const list = await commonsImages(x); if (list.length) { set.imgList = list.slice(0, 12); set.imgIdx = 0; set.img = await banner(list[0].url); set.imgCredit = list[0].credit; set.imgQ = x; return true; } } catch (e) {} }
+  return false;
+}
+$("imgNext").onclick = async () => {
+  if (!CUR) return;
+  if (!CUR.imgList || !CUR.imgList.length) { CUR.imgOff = false; $("imgSt").textContent = "Suche Bild …"; const ok = await autoImg(CUR, CUR.imgQ); if (!ok) { $("imgSt").textContent = "Kein passendes Bild gefunden – eigenes Bild wählen?"; return; } }
+  else { CUR.imgIdx = ((CUR.imgIdx || 0) + 1) % CUR.imgList.length; const it = CUR.imgList[CUR.imgIdx]; $("imgSt").textContent = "Lade Bild …"; CUR.img = await banner(it.url); CUR.imgCredit = it.credit; }
+  CUR.imgOff = false; edited = null; $("exImgDel").hidden = false; $("imgSt").textContent = "Bild " + ((CUR.imgIdx || 0) + 1) + " von " + CUR.imgList.length + " · Wikimedia Commons (frei nutzbar)"; drawSheet();
+};
+$("exImg").onchange = () => {
+  const f = $("exImg").files[0]; if (!f || !CUR) return; const r = new FileReader();
+  r.onload = async () => {
+    CUR.img = await banner(r.result); CUR.imgCredit = ""; CUR.imgOff = false; $("exImgDel").hidden = false; $("imgSt").textContent = "eigenes Bild"; edited = null; drawSheet(); toast("🖼️ Bild eingefügt"); };
+  r.readAsDataURL(f); $("exImg").value = "";
+};
+
+/* ---------- Drucken & Word ---------- */
+function askParts(done) {
+  const d = document.createElement("div"); d.className = "busy";
+  d.innerHTML = `<div class="bx" style="text-align:left"><b style="margin-bottom:10px">Was soll mit?</b>
+    <label style="display:block;margin:6px 0"><input type="checkbox" value="ws" checked> 📝 Arbeitsblatt</label>
+    <label style="display:block;margin:6px 0"><input type="checkbox" value="key" checked> ✅ Lösung & Notenschlüssel</label>
+    <label style="display:block;margin:6px 0"><input type="checkbox" value="tr"> 📜 Transkript</label>
+    <div class="prow" style="margin-top:14px;gap:8px;display:flex"><button class="btn p" id="pOk">Weiter</button><button class="btn" id="pNo">Abbrechen</button></div></div>`;
+  document.body.append(d);
+  d.querySelector("#pNo").onclick = () => d.remove();
+  d.querySelector("#pOk").onclick = () => { const v = [...d.querySelectorAll("input:checked")].map(x => x.value); d.remove(); if (v.length) done(v); };
+}
+$("printBtn").onclick = () => { if (!CUR) return; captureEdit(); askParts(v => {
+  const ex = CUR.mode === "exam";
+  $("printArea").innerHTML = v.map(p => `<div class="pg"><div class="sheet${ex && p !== "tr" ? " exam" : ""}">${part(p)}</div></div>`).join("");
+  let st = document.getElementById("pgFoot"); if (!st) { st = document.createElement("style"); st.id = "pgFoot"; document.head.append(st); }
+  const q = x => '"' + String(x).replace(/["\\]/g, "") + '"';
+  st.textContent = ex ? `@page{size:A4;margin:16mm 16mm 18mm;@bottom-center{content:${q(exFoot(CUR))};font:9pt Arial,sans-serif;color:#666}@bottom-right{content:"Page " counter(page);font:10pt Arial,sans-serif}}` : "";
+  setTimeout(() => window.print(), 60); }); };
+function doWord(v) {
+  const css = [...document.styleSheets].map(ss => { try { return [...ss.cssRules].map(r => r.cssText).filter(t => t.startsWith(".sheet")).join("\n"); } catch (e) { return ""; } }).join("\n");
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;font-size:11pt}${css}.sheet{box-shadow:none;padding:0}</style></head><body>${v.map((p, i) => `<div class="sheet${CUR.mode === "exam" && p !== "tr" ? " exam" : ""}">${part(p)}</div>${i < v.length - 1 ? '<br style="page-break-before:always">' : ""}`).join("")}</body></html>`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + html], { type: "application/msword" }));
+  a.download = fileBase() + ".doc"; document.body.append(a); a.click(); a.remove();
+  toast("📄 Word-Datei wird heruntergeladen"); }
+/* ---------- Echte Word-Datei (.docx) mit stabilem Layout ---------- */
+let docxLoad = null;
+const loadDocx = () => docxLoad || (docxLoad = (async () => {
+  const add = src => new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error("Word-Baustein konnte nicht geladen werden")); document.head.append(sc); });
+  const B = "https://cdn.jsdelivr.net/npm/docx@9.16.2/dist/";
+  if (!window.docx) await add(B + "index.iife.js");
+  if (!window.docxMath) await add(B + "math.iife.js");
+  if (!window.docxHtml) await add(B + "html.iife.js");
+})().catch(e => { docxLoad = null; throw e; }));
+const WORD_CSS = `body{font-family:Arial;font-size:11pt;color:#111}
+h1{font-family:Georgia;font-size:20pt;font-weight:bold;margin:4pt 0 4pt;color:#111}
+p{margin:0 0 4pt}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #999;padding:4px 6px;vertical-align:top;text-align:left;font-size:10.5pt}
+th{background:#f1ede6}
+td.c{text-align:center}
+table.wplain td{border:none;padding:2px 4px}
+table.wh td{border:none;border-bottom:1px solid #999;font-size:10pt}
+table.wth td{border:none;border-bottom:2px solid #111;padding:2px 0;font-size:12.5pt;font-weight:bold}
+table.wth td.r{text-align:right;font-size:10.5pt}
+table.wopt td{border:none;padding:1px 6px 1px 0;font-size:10.5pt}
+table.wvoc td{border:none;background:#f6f2ec;font-size:10pt;padding:2px 8px}
+table.wnm td{border:none;vertical-align:middle}
+table.wbar td{border:none;background:#eaf0f6;font-size:10pt;padding:6px 8px}
+p.wmeta{font-size:10pt;color:#444}
+table.wlines td{border:none;border-bottom:1px solid #999;padding:0;font-size:14pt}
+p.wsp{font-size:5pt;margin:0}
+p.wq{margin:4pt 0 1pt}
+p.wbox{border:1px solid #2e6da4;background:#f3f7fb;padding:4pt 8pt;margin:0}
+p.warr{text-align:center;color:#2e6da4;margin:0}
+p.wsit{border-left:3px solid #ff6b5b;background:#f6f2ec;padding:4pt 8pt}
+p.wmed{border-left:3px solid #2e6da4;background:#f3f7fb;padding:4pt 8pt}
+.ins,.ex-in{font-style:italic}
+.ans{color:#0c7f79;font-weight:bold}
+.why{color:#555}
+.img-cr{font-size:8pt;color:#777}
+.ex-t{text-align:center;font-size:22pt;border-bottom:2px solid #2e6da4;padding-bottom:4pt;margin:0 0 6pt}
+.ex-st{text-align:center;font-size:13pt;font-weight:bold;margin:4pt 0 6pt}
+.ex-h{font-size:12pt;font-weight:bold;margin:10pt 0 2pt}
+.ex-h2{font-size:15pt;font-weight:bold;margin:12pt 0 4pt}
+.ex-ih{font-weight:bold;margin:10pt 0 0}
+.ex-tot,.ex-mk{font-weight:bold}
+.ex-link{font-size:10pt}
+.foot{font-size:9pt;color:#666;border-top:1px solid #ddd;margin-top:14pt}
+.ts{color:#0c7f79;font-weight:bold}`;
+const GAPTXT = "____________________";
+function svgToPng(svg, px) {
+  return new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = c.height = px; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, px, px); g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0, px, px); res(c.toDataURL("image/png")); }; im.onerror = () => res("");
+    const s = svg.cloneNode(true); s.setAttribute("width", px); s.setAttribute("height", px); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(s)); });
+}
+async function wordify(root) {
+  const $$ = sel => [...root.querySelectorAll(sel)], el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const cells = (arr, cls, widths) => { const t = el("table", cls), tr = t.insertRow(); arr.forEach((h, i) => { const td = tr.insertCell(); td.innerHTML = h; if (widths) td.style.width = widths[i]; }); return t; };
+  $$(".gapline,.ex-gl").forEach(x => x.replaceWith(GAPTXT));
+  $$(".box").forEach(x => x.replaceWith("☐ "));
+  /* Schreiblinien: aufeinanderfolgende Linien zu einer Tabelle zusammenfassen (Word würde gleiche Absatzrahmen verschmelzen) */
+  $$(".wl,.ex-ln").forEach(x => { if (!x.parentNode || x.dataset.done) return; const run = [x]; let n = x.nextElementSibling; while (n && n.matches(".wl,.ex-ln")) { run.push(n); n = n.nextElementSibling; }
+    const t = el("table", "wlines"); run.forEach(r => { r.dataset.done = 1; const td = t.insertRow().insertCell(); td.innerHTML = "&nbsp;"; td.style.cssText = "border-top:0 none;border-left:0 none;border-right:0 none;border-bottom:1px solid #888;height:24px;padding:0"; }); x.replaceWith(t); run.slice(1).forEach(r => r.remove()); });
+  $$(".head").forEach(x => x.replaceWith(cells([...x.children].map(s => s.innerHTML + (/:\s*$/.test(s.textContent) ? " " + GAPTXT.slice(0, 12) : "")), "wh")));
+  $$(".meta").forEach(x => x.replaceWith(el("p", "wmeta", [...x.children].map(c => c.innerHTML).filter(t => t.trim()).join(" · "))));
+  $$(".task").forEach(x => x.prepend(el("p", "wsp", "&nbsp;")));
+  /* Listen mit Tabellen darin (z. B. Multiple Choice) als nummerierte Absätze – sonst verrutscht in Word die Einrückung */
+  $$("ol").forEach(o => { if (!o.querySelector(".opts,table")) return; const f = document.createDocumentFragment(); [...o.children].forEach((li, i) => { const opts = li.querySelector(".opts"); if (opts) opts.remove(); f.append(el("p", "wq", (i + 1) + ".&nbsp; " + li.innerHTML)); if (opts) f.append(opts); }); o.replaceWith(f); });
+  $$(".ex-hl").forEach(x => { const f = document.createDocumentFragment(); [...x.children].forEach(li => f.append(el("p", "", li.innerHTML))); x.replaceWith(f); });
+  $$(".th").forEach(x => { const k = [...x.children]; const t = cells([k[0] ? k[0].innerHTML : "", k[1] ? k[1].innerHTML : ""], "wth", ["75%", "25%"]); t.rows[0].cells[1].className = "r"; x.replaceWith(t); });
+  $$(".opts").forEach(x => { const sp = [...x.children]; const t = el("table", "wopt"); for (let i = 0; i < sp.length; i += 2) { const tr = t.insertRow(); [sp[i], sp[i + 1]].forEach(s => { const td = tr.insertCell(); td.style.width = "50%"; td.innerHTML = s ? s.innerHTML : ""; }); } x.replaceWith(t); });
+  $$(".vocab").forEach(x => { const sp = [...x.children]; const t = el("table", "wvoc"); for (let i = 0; i < sp.length; i += 2) { const tr = t.insertRow(); [sp[i], sp[i + 1]].forEach(s => { const td = tr.insertCell(); td.style.width = "50%"; td.innerHTML = s ? s.innerHTML : ""; }); } x.replaceWith(t); });
+  $$(".ex-op").forEach(x => { const f = document.createDocumentFragment(); [...x.children].forEach(li => { const p = el("p", "", "&nbsp;&nbsp;&nbsp;" + li.innerHTML); f.append(p); }); x.replaceWith(f); });
+  for (const x of $$(".ex-nm")) {
+    const bar = x.querySelector(".ex-bar"), labels = bar ? [...bar.children].map(s => s.textContent.trim()) : ["Name:", "Course:", "Date:"];
+    const inner = cells(labels.map(l => l + " " + GAPTXT.slice(0, l.startsWith("Name") ? 18 : 9)), "wbar", ["42%", "30%", "28%"]);
+    const svg = x.querySelector("svg"), png = svg ? await svgToPng(svg, 264) : "";
+    const t = el("table", "wnm"), tr = t.insertRow(), a = tr.insertCell(); a.append(inner); a.style.width = png ? "86%" : "100%";
+    if (png) { const b = tr.insertCell(); b.style.width = "14%"; b.innerHTML = `<img src="${png}" width="66" height="66" alt="QR-Code">`; }
+    x.replaceWith(t);
+  }
+  $$(".ex-flow").forEach(x => { const f = document.createDocumentFragment(); [...x.children].forEach(c => f.append(c.classList.contains("ex-fb") ? el("p", "wbox", c.innerHTML) : el("p", "warr", "▼"))); x.replaceWith(f); });
+  $$(".sit").forEach(x => x.replaceWith(el("p", "wsit", x.innerHTML)));
+  $$(".ex-med").forEach(x => x.replaceWith(el("p", "wmed", x.innerHTML)));
+  $$(".ws-img").forEach(x => { const im = x.querySelector("img"), cr = x.querySelector(".img-cr"); const f = document.createDocumentFragment(); if (im) f.append(im); if (cr) f.append(el("p", "img-cr", cr.innerHTML)); x.replaceWith(f); });
+  for (const im of $$("img")) {
+    if (/^https?:/.test(im.getAttribute("src") || "")) im.src = await banner(im.getAttribute("src"));
+    if (!im.getAttribute("width")) { im.setAttribute("width", "674"); im.setAttribute("height", "169"); }
+  }
+  /* Spaltenbreiten */
+  const W = { "tf": "18%", "bx": "6%", "lt": "12%", "no": "7%", "tp": "32%", "lb": "34%", "c": "9%" };
+  $$("table").forEach(t => { const rows = [...t.rows]; if (!rows.length) return; const n = Math.max(...rows.map(r => r.cells.length)), wd = Array(n).fill("");
+    rows.forEach(r => [...r.cells].forEach((c, j) => { for (const k in W) if (c.classList.contains(k)) wd[j] = W[k]; }));
+    if (wd.some(Boolean)) rows.forEach(r => [...r.cells].forEach((c, j) => { if (wd[j]) c.style.width = wd[j]; })); });
+  $$("div.img-cr").forEach(x => x.replaceWith(el("p", "img-cr", x.innerHTML)));
+  $$("[style*='page-break-before']").forEach(x => x.style.pageBreakBefore = "always");
+  return root.innerHTML;
+}
+async function doDocx(v) {
+  busy("Word-Datei wird erstellt …", "einen Moment");
+  try {
+    await loadDocx();
+    const root = document.createElement("div");
+    root.innerHTML = v.map((p, i) => `<div ${i ? 'style="page-break-before:always"' : ""}>${part(p)}</div>`).join("");
+    const html = await wordify(root);
+    const { Document, Packer } = window.docx;
+    const content = window.docxHtml.htmlToContent(html, { stylesheet: WORD_CSS, maxImageWidth: 674 });
+    const doc = new Document({ creator: "Meine Lerngalaxie", title: CUR.title || "Listening comprehension",
+      styles: { default: { document: { run: { font: "Arial", size: 22 } } } },
+      sections: [{ properties: { page: { margin: { top: 900, bottom: 900, left: 900, right: 900 } } }, children: content }] });
+    const blob = await Packer.toBlob(doc);
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileBase() + ".docx"; document.body.append(a); a.click(); a.remove();
+    toast("📄 Word-Datei wird heruntergeladen");
+  } catch (e) { toast("Word-Datei klappt gerade nicht (" + e.message + ") – PDF geht immer."); }
+  busy();
+}
+const fileBase = () => (CUR.title || "Hoerverstehen").replace(/[^\wäöüÄÖÜß -]+/g, "").trim().replace(/\s+/g, "_");
+let h2pLoad = null;
+const loadH2P = () => h2pLoad || (h2pLoad = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"; sc.onload = res; sc.onerror = () => { h2pLoad = null; rej(new Error("PDF-Baustein konnte nicht geladen werden")); }; document.head.append(sc); }));
+async function doPdf(v) {
+  busy("PDF wird erstellt …", "einen Moment");
+  try {
+    await loadH2P();
+    const ex = CUR.mode === "exam", box = document.createElement("div");
+    box.style.cssText = "position:fixed;left:0;top:0;width:703px;z-index:-1;background:#fff"; const sy = window.scrollY; window.scrollTo(0, 0);
+    box.innerHTML = `<style>.pdfx .sheet{box-shadow:none!important;padding:0!important;width:703px;max-width:none;border-radius:0}.pdfx .sheet .foot{display:none}</style><div class="pdfx">${v.map((p, i) => `<div class="sheet${ex && p !== "tr" ? " exam" : ""}" ${i ? 'style="page-break-before:always"' : ""}>${part(p)}</div>`).join("")}</div>`;
+    document.body.append(box);
+    box.querySelectorAll("svg.ex-qr").forEach(sv => { sv.setAttribute("width", "264"); sv.setAttribute("height", "264"); const im = new Image(); im.width = 66; im.height = 66; im.className = "ex-qr"; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(sv)); sv.replaceWith(im); });
+    await Promise.all([...box.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    await window.html2pdf().set({ margin: [12, 12, 14, 12], filename: fileBase() + ".pdf", image: { type: "jpeg", quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }, pagebreak: { mode: ["css", "legacy"], avoid: [".ex-it", ".task", "tr", ".ws-img", ".ex-img", "li"] } }).from(box.firstElementChild.nextElementSibling || box).save();
+    box.remove(); window.scrollTo(0, sy); toast("📕 PDF wird heruntergeladen");
+  } catch (e) { toast("PDF klappt gerade nicht (" + e.message + ") – nimm „🖨️ Drucken“ → „Als PDF speichern“."); }
+  busy();
+}
+$("dlBtn").onclick = () => { if (!CUR) return; captureEdit();
+  const d = document.createElement("div"); d.className = "busy";
+  d.innerHTML = `<div class="bx dlopt" style="text-align:left"><b style="display:block;margin-bottom:8px;font-size:18px">⬇️ Herunterladen</b>
+    <div style="font-weight:800;margin-top:6px">Was soll mit?</div>
+    <label><input type="checkbox" value="ws" checked> 📝 ${CUR.mode === "exam" ? "Klausur" : "Arbeitsblatt"}</label><label><input type="checkbox" value="key" checked> ✅ Lösung & Notenschlüssel</label><label><input type="checkbox" value="tr"> 📜 Transkript</label>
+    <div style="font-weight:800;margin-top:10px">Als …</div>
+    <label><input type="radio" name="dlf" value="pdf" checked> 📕 PDF</label><label><input type="radio" name="dlf" value="doc"> 📄 Word (zum Weiterbearbeiten)</label>
+    <div class="prow" style="margin-top:14px;gap:8px;display:flex"><button class="btn p" id="dOk">⬇️ Herunterladen</button><button class="btn" id="dNo">Abbrechen</button></div></div>`;
+  document.body.append(d);
+  d.querySelector("#dNo").onclick = () => d.remove();
+  d.querySelector("#dOk").onclick = () => { const v = [...d.querySelectorAll("input[type=checkbox]:checked")].map(x => x.value), f = d.querySelector("input[name=dlf]:checked").value; d.remove(); if (!v.length) return; if (f === "pdf") doPdf(v); else doDocx(v); };
+};
+
+/* ---------- Vorlesen mit Gerätestimmen ---------- */
+const synth = window.speechSynthesis;
+let VOX = [], speaking = false, lineIdx = 0, voiceSel = {}, t0 = 0, tick = null;
+const FEM = /female|woman|samantha|karen|serena|kate|moira|tessa|fiona|victoria|susan|zira|hazel|libby|sonia|aria|jenny|emma|amy|joanna|salli|kimberly|ava|allison|martha|shelley|sandy|flo|catherine|nicky/i;
+function loadVoices() { VOX = synth ? synth.getVoices().filter(v => /^en[-_]/i.test(v.lang)) : []; if (CUR) drawVoices(); }
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+function spkList() { const names = []; (CUR.script || []).forEach(t => { if (!names.includes(t.speaker)) names.push(t.speaker); }); return names; }
+function genderOf(name) { const s = (CUR.speakers || []).find(x => x.name === name); return s ? s.gender : "female"; }
+function accentPref() { const a = (CUR.form || F).accent; return a === "us" ? "en-US" : "en-GB"; }
+const GV = { "en-GB": { female: ["en-GB-Neural2-A", "en-GB-Neural2-C", "en-GB-Neural2-F"], male: ["en-GB-Neural2-B", "en-GB-Neural2-D"] }, "en-US": { female: ["en-US-Neural2-F", "en-US-Neural2-C", "en-US-Neural2-H"], male: ["en-US-Neural2-D", "en-US-Neural2-J", "en-US-Neural2-I"] } };
+function drawVoices() {
+  if (!CUR || CUR.source) return;
+  const names = spkList(), mixed = (CUR.form || F).accent === "mixed";
+  const used = { female: 0, male: 0 };
+  names.forEach((n, i) => {
+    const g = genderOf(n) === "male" ? "male" : "female", acc = mixed ? (i % 2 ? "en-US" : "en-GB") : accentPref();
+    if (!voiceSel[n] || !VOX.some(v => v.name === voiceSel[n].dev)) {
+      const pool = VOX.filter(v => v.lang.replace("_", "-").startsWith(acc)).concat(VOX.filter(v => !v.lang.replace("_", "-").startsWith(acc)));
+      const match = pool.filter(v => (FEM.test(v.name) ? "female" : "male") === g);
+      const dev = (match[used[g]] || match[0] || pool[i % Math.max(1, pool.length)] || {}).name || "";
+      voiceSel[n] = Object.assign(voiceSel[n] || {}, { dev });
+    }
+    if (!voiceSel[n].g) voiceSel[n].g = GV[acc][g][used[g] % GV[acc][g].length];
+    used[g]++;
+  });
+  $("voices").innerHTML = names.length ? `<label>Stimmen</label>` + names.map(n => `<div class="vrow"><b>${esc(n || "Stimme")}</b><select data-n="${esc(n)}">${VOX.map(v => `<option value="${esc(v.name)}" ${voiceSel[n].dev === v.name ? "selected" : ""}>${esc(v.name.replace(/Microsoft |Google /, ""))} (${esc(v.lang)})</option>`).join("") || "<option>Standardstimme</option>"}</select></div>`).join("") : "";
+  $("voices").onchange = e => { const s = e.target.closest("select"); if (s) voiceSel[s.dataset.n].dev = s.value; };
+  const lv = (CUR.level || "B1"), base = { A1: .8, A2: .87, B1: .93, B2: 1, C1: 1.04, C2: 1.08 }[lv] || 1;
+  if (!$("rate").dataset.touched) $("rate").value = base;
+  $("rateV").textContent = "×" + (+$("rate").value).toFixed(2).replace(".", ",");
+}
+$("rate").oninput = () => { $("rate").dataset.touched = 1; $("rateV").textContent = "×" + (+$("rate").value).toFixed(2).replace(".", ","); };
+function speakLine() {
+  const s = CUR.script || [];
+  [...$("lines").children].forEach((el, i) => el.classList.toggle("now", i === lineIdx));
+  const cur = $("lines").children[lineIdx]; if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
+  if (!speaking || lineIdx >= s.length) { stopSpeak(true); return; }
+  const t = s[lineIdx], u = new SpeechSynthesisUtterance(t.text), v = VOX.find(x => x.name === (voiceSel[t.speaker] || {}).dev);
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = accentPref();
+  u.rate = +$("rate").value;
+  u.onend = () => { if (!speaking) return; lineIdx++; setTimeout(speakLine, 450); };
+  u.onerror = () => { if (!speaking) return; lineIdx++; setTimeout(speakLine, 200); };
+  synth.speak(u);
+}
+function stopSpeak(done) {
+  speaking = false; if (synth) synth.cancel(); clearInterval(tick); $("player").classList.remove("playing"); $("play").textContent = "▶ Abspielen";
+  if (done !== true) { lineIdx = 0; [...$("lines").children].forEach(el => el.classList.remove("now")); $("ptime").textContent = ""; }
+  else { [...$("lines").children].forEach(el => el.classList.remove("now")); lineIdx = 0; }
+}
+$("play").onclick = () => {
+  if (!CUR) return;
+  if (CUR.source && !$("srcAudio").hidden) { const a = $("srcAudio"); if (a.paused) a.play(); else a.pause(); return; }
+  if (CUR.source) { if (CUR.source.url) window.open(CUR.source.url, "_blank", "noopener"); return; }
+  if (!synth) return toast("Dieser Browser kann nicht vorlesen.");
+  if (speaking) { speaking = false; synth.cancel(); clearInterval(tick); $("player").classList.remove("playing"); $("play").textContent = "▶ Weiter"; return; }
+  speaking = true; $("player").classList.add("playing"); $("play").textContent = "⏸ Pause";
+  t0 = Date.now(); clearInterval(tick); tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("ptime").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }, 500);
+  speakLine();
+};
+$("stop").onclick = () => stopSpeak();
+$("lines").onclick = e => { const l = e.target.closest(".ln"); if (!l || !CUR || CUR.source || !synth) return; synth.cancel(); lineIdx = +l.dataset.i; if (!speaking) $("play").click(); else setTimeout(speakLine, 50); };
+
+/* ---------- MP3 über Google-Stimmen ---------- */
+function resetMp3() { $("mp3").hidden = true; $("mp3Dl").hidden = true; $("mp3").removeAttribute("src"); $("mp3Btn").disabled = false; }
+$("mp3Btn").onclick = async () => {
+  if (!CUR) return; stopSpeak();
+  const voices = {}; spkList().forEach(n => voices[n] = (voiceSel[n] || {}).g || "en-GB-Neural2-A");
+  $("mp3Btn").disabled = true; busy("MP3 wird erzeugt …", "Natürliche Stimmen von Google (ca. 10–30 Sekunden)");
+  try {
+    const j = await call("tts", { script: CUR.script, voices, rate: +$("rate").value }, 180000);
+    const bin = atob(j.mp3), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([arr], { type: "audio/mpeg" }));
+    $("mp3").src = url; $("mp3").hidden = false; $("mp3Dl").href = url; $("mp3Dl").download = (CUR.title || "hoertext").replace(/[^\wäöüÄÖÜß -]+/g, "").trim().replace(/\s+/g, "_") + ".mp3"; $("mp3Dl").hidden = false;
+    $("mp3Hint").textContent = "Fertig! Zum Abspielen im Unterricht einfach herunterladen.";
+  } catch (e) {
+    if (e.message === "notts") { $("mp3Hint").textContent = "Die natürlichen Stimmen sind noch nicht eingerichtet. Das dauert einmalig ca. 10 Minuten – bis dahin liest „Abspielen“ mit den Stimmen deines Geräts vor."; busy(); $("mp3Btn").disabled = false; ttsGuide(); return; }
+    $("mp3Hint").textContent = /API key not valid|API_KEY_INVALID/i.test(e.message) ? "Der Google-Schlüssel ist ungültig. Bitte in den Script-Eigenschaften prüfen (GOOGLE_TTS_KEY)." : /has not been used|is disabled|SERVICE_DISABLED/i.test(e.message) ? "Die Text-to-Speech-API ist in deinem Google-Cloud-Projekt noch nicht aktiviert (Schritt 2 der Anleitung)." : /billing/i.test(e.message) ? "Google verlangt noch ein Rechnungskonto für das Projekt (Schritt 2 der Anleitung)." : "MP3 fehlgeschlagen: " + e.message;
+  }
+  busy(); $("mp3Btn").disabled = false;
+};
+
+/* ---------- Anleitung: natürliche Stimmen ---------- */
+function ttsGuide() {
+  const d = document.createElement("div"); d.className = "busy guide"; d.style.alignItems = "start"; d.style.overflow = "auto";
+  d.innerHTML = `<div class="bx" style="text-align:left;max-width:640px;margin:4vh auto">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><span class="gt">🎙️ Natürliche Stimmen einrichten</span><button class="btn sm" data-x aria-label="Schließen">✕</button></div>
+    <p style="color:var(--mut);margin:6px 0 14px">Einmalig, ca. 5–10 Minuten. Danach erzeugt „MP3 erzeugen“ eine Datei mit echten, natürlich klingenden Stimmen. Du ergänzt nur deine bestehende Lerngalaxie – nimm überall <b>dasselbe Google-Konto</b> wie für dein Apps Script.</p>
+    <ol style="padding-left:20px;display:grid;gap:12px;margin:0">
+      <li><b>Sprachausgabe bei Google einschalten</b><a class="btn sm" href="https://console.cloud.google.com/apis/library/texttospeech.googleapis.com" target="_blank" rel="noopener" style="margin-top:4px">↗ Cloud Text-to-Speech öffnen</a><small>Auf <b>„Aktivieren“</b> klicken. Google verlangt dafür einmalig ein Rechnungskonto (Kreditkarte) – für Schul-Mengen bleibst du im kostenlosen Kontingent. Tipp: unter „Abrechnung → Budgets &amp; Benachrichtigungen“ ein Budget von 1 € anlegen, dann bekommst du sofort eine Mail, falls doch etwas anfallen sollte.<br>Fragt Google nach einem Projekt, nimm einfach das vorgeschlagene (z. B. „My First Project“) – es ist egal, welches, Hauptsache in Schritt 2 ist dasselbe ausgewählt.</small></li>
+      <li><b>Schlüssel erstellen</b><a class="btn sm" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="margin-top:4px">↗ Anmeldedaten öffnen</a><small>„+ Anmeldedaten erstellen“ → <b>„API-Schlüssel“</b> → Schlüssel kopieren. Empfohlen: beim Schlüssel „Bearbeiten“ → „API-Einschränkungen“ → „Schlüssel einschränken“ → nur „Cloud Text-to-Speech API“ anhaken → Speichern.</small></li>
+      <li><b>Schlüssel in deine Lerngalaxie eintragen</b><a class="btn sm" href="https://script.google.com/home" target="_blank" rel="noopener" style="margin-top:4px">↗ Apps Script öffnen</a><small>Dein Projekt <b>„Meine Lerngalaxie“</b> öffnen → links das Zahnrad <b>„Projekteinstellungen“</b> → ganz unten <b>„Script-Eigenschaft hinzufügen“</b> → Name: <code style="background:#fff1e3;padding:1px 6px;border-radius:6px;font-weight:800">GOOGLE_TTS_KEY</code> <button class="btn sm" data-copy style="min-height:28px;padding:0 8px;font-size:12px">kopieren</button> → Wert: dein Schlüssel → „Script-Eigenschaften speichern“. <b>Keine neue Bereitstellung nötig.</b></small></li>
+      <li><b>Fertig – ausprobieren</b><small>Hier auf „🎙️ MP3 mit natürlichen Stimmen erzeugen“ tippen. Die Stimmen für jede Sprechrolle werden automatisch passend (britisch/amerikanisch, Frau/Mann) gewählt.</small></li>
+    </ol>
+    <p style="margin:14px 0 0;font-size:14px;color:var(--mut);background:#f3fbfa;border-radius:12px;padding:10px 12px">💡 <b>Für Kolleginnen und Kollegen mit eigener Lerngalaxie:</b> Jede Lerngalaxie hat ihr eigenes Apps Script – wer MP3s möchte, trägt dort einmal seinen eigenen Schlüssel ein (diese 3 Schritte). Ohne Schlüssel funktioniert alles andere trotzdem; vorgelesen wird dann mit den Stimmen des Geräts.</p>
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-x>Alles klar</button></div></div>`;
+  document.body.append(d);
+  d.addEventListener("click", e => {
+    if (e.target === d || e.target.closest("[data-x]")) d.remove();
+    const c = e.target.closest("[data-copy]"); if (c) { try { navigator.clipboard.writeText("GOOGLE_TTS_KEY").then(() => { c.textContent = "kopiert ✓"; }, () => {}); } catch (err) {} }
+  });
+}
+$("ttsGuide").onclick = ttsGuide;
+
+/* ---------- Meine Sets ---------- */
+let delArm = null;
+function drawSets() {
+  const all = load("ls-sets", []);
+  $("sets").innerHTML = all.length ? all.map(s => `<div class="si"><b>${esc(s.title)}</b><small>${esc(s.level)} · ${esc((s.form && s.form.field) || "")} ${s.mode === "exam" ? "· 🎓 Klausur" : ""} ${s.source ? "· 🎧 " + esc(s.source.name) : "· ✨ eigener Hörtext"} · ${new Date(s.at).toLocaleDateString("de-DE")}</small>
+    <div class="row"><button class="btn sm t" data-open="${s.id}">Öffnen</button><button class="btn sm" data-del="${s.id}">${delArm === s.id ? "Wirklich löschen?" : "🗑 Löschen"}</button></div></div>`).join("") : `<p class="empty">Noch nichts gespeichert. Erstelle oben dein erstes Hörverstehen und tippe auf „💾 Speichern“.</p>`;
+}
+$("sets").onclick = e => {
+  const o = e.target.closest("[data-open]"); if (o) { const s = load("ls-sets", []).find(x => x.id === o.dataset.open); if (s) { CUR = s; edited = s.edited || null; VIEW = "ws"; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === "ws")); openStudio(); } return; }
+  const d = e.target.closest("[data-del]"); if (!d) return;
+  if (delArm !== d.dataset.del) { delArm = d.dataset.del; drawSets(); setTimeout(() => { if (delArm === d.dataset.del) { delArm = null; drawSets(); } }, 4000); return; }
+  store("ls-sets", load("ls-sets", []).filter(x => x.id !== d.dataset.del)); delArm = null; drawSets(); toast("🗑 Gelöscht");
+};
+drawSets();
+
+/* ---------- Hilfe ---------- */
+const HELP = `<h3>So entsteht ein Hörverstehen</h3>
+<ol><li><b>Auswahl:</b> Oben wählen, woher der Hörtext kommt – eigene MP3, eigene Aufnahme mit Tapescript, echte Aufnahme suchen oder eigenen Hörtext erstellen. Danach erscheinen Schritt für Schritt nur die passenden Einstellungen (Klasse & Niveau, Reihenfolge der Fragen, ggf. Thema, Länge, Sprecher, Akzent, dann Format, Aufgabenformate und Punkte).</li>
+<li><b>Echte Aufnahme suchen:</b> Die KI sucht passende, frei verfügbare Aufnahmen (z. B. BBC Learning English, VOA, British Council). Anhören/Herunterladen beim Anbieter, dann „📝 Arbeitsblatt dazu“ → Transkript von der Seite kopieren und einfügen.</li>
+<li><b>▶️ YouTube mit durchsuchen:</b> Haken neben „Echte Aufnahme suchen“ setzen. Dann schlägt die KI auch passende YouTube-Videos vor (bevorzugt Lern-Kanäle) – bei längeren Videos mit passendem Ausschnitt. Abgespielt wird direkt im Studio über den YouTube-Player, der Link bzw. QR-Code auf dem Blatt startet genau beim Ausschnitt. Ein Herunterladen der Tonspur gibt es bewusst nicht (YouTube erlaubt das nicht) – für reines Hörverstehen einfach den Beamer ausschalten.</li>
+<li><b>🎵 Eigene MP3 hochladen:</b> Datei wählen → „In Text umwandeln“. Die Umwandlung läuft kostenlos direkt im Browser (beim ersten Mal wird einmalig ein Spracherkennungs-Modell geladen). Transkript kurz prüfen → „Aufgaben erstellen“. Mit Haken bei „Google Drive“ landet die MP3 in deinem Drive-Ordner „Lerngalaxie – Listening Studio Audio“ – dann gibt es Link + QR-Code auf dem Blatt (kostenlos, nutzt deinen normalen Drive-Speicher).</li>
+<li><b>Aufgabenformate der Klausur:</b> Im Format „Klausur“ die gewünschten Formate anklicken (Multiple Choice, Lückentext, Zahlen, True/False mit Begründung oder zum Unterstreichen, Notizen-Tabelle, Aufzählung, offene Notizen, Reihenfolge, Flussdiagramm, Überschriften, Absicht/Haltung, Mediation auf Deutsch). Die KI wechselt sie in der angeklickten Reihenfolge ab. Hat das Transkript Zeitstempel, stehen sie im Erwartungshorizont bei der Transkriptstelle.</li>
+<li><b>…oder eigenen Hörtext erstellen:</b> Die KI schreibt einen neuen, passenden Hörtext und direkt das Arbeitsblatt dazu.</li>
+<li><b>Fertig:</b> Arbeitsblatt, Lösung mit Punkten, Notenschlüssel (Oberstufe: Notenpunkte, sonst Noten 1–6) und Transkript. „✏️ Direkt bearbeiten“ ändert Texte vor dem Drucken. „⬇️ Herunterladen“ speichert direkt als PDF oder Word, „🖨️ Drucken“ druckt. „✏️ Aufgaben bearbeiten“ tauscht einzelne Aufgaben aus (anderer Typ, andere Punkte), entfernt, verschiebt oder ergänzt sie – der Rest bleibt.</li>
+<li><b>🎓 Klausur:</b> Unter „Format“ auf „Klausur (Prüfungsformat)“ stellen. Dann entstehen nummerierte Aufgaben im Wechsel Ankreuzen · Lückentext · Notizen-Tabelle mit Punkten, Namenszeile, „Before you listen“ und ein Erwartungshorizont (Lösung, Bewertungshinweis, Transkriptstelle) samt Notenschlüssel. Im Studio oben: Version (A/B …), Link zur Aufnahme (wird als Link + QR-Code gedruckt) und optional ein Titelbild. Für YouTube-Videos & Co.: „📎 Eigene Aufnahme“ → Link und Transkript einfügen.</li>
+<li><b>Abspielen:</b> „▶ Abspielen“ liest mit den Stimmen des Geräts vor (pro Sprechrolle eine eigene Stimme, Tempo einstellbar). Für eine MP3-Datei mit natürlichen Stimmen siehe Schritt 2 unten.</li></ol>
+<h3>Einrichtung (einmalig)</h3>
+<ol><li><b>Google-Script:</b> Das Listening Studio nutzt dein vorhandenes Script mit KI-Schlüssel (<code>ANTHROPIC_API_KEY</code>). Ein neues Einfügen ist dafür nicht nötig – die KI-Anweisungen kommen automatisch von deiner Website.</li>
+<li><b>Optional – MP3 mit natürlichen Stimmen:</b> Schritt-für-Schritt-Anleitung mit Links über den gelben Knopf „🛠️ Natürliche Stimmen einrichten“ im Abspiel-Bereich. Kurz: Text-to-Speech bei Google aktivieren → API-Schlüssel erstellen → im Apps Script deiner Lerngalaxie als Script-Eigenschaft <code>GOOGLE_TTS_KEY</code> eintragen.</li>
+<li><b>Websuche:</b> Falls die Suche meldet, dass die Websuche nicht freigeschaltet ist: in der Claude Console unter Settings die Websuche erlauben.</li></ol>
+<h3>Rechtliches</h3><p>Echte Aufnahmen werden nicht kopiert, sondern beim Anbieter angehört bzw. dort heruntergeladen – bitte die Nutzungsbedingungen des Anbieters beachten (VOA Learning English ist gemeinfrei). Eigene KI-Hörtexte gehören dir.</p>`;
+LW.help("Listening Studio – so geht's", "Hörverstehen finden oder erstellen – mit fertigem Arbeitsblatt.", HELP, true);
+}
+</script>
+<script src="/lernwelten/timer-widget.js?v=20261202-2" defer></script>
+</body>
+</html>

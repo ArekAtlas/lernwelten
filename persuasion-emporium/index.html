@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  ÜBUNGSSEITEN-VORLAGE – Hinweis für Claude:
+  Eine einzige Datei, läuft ohne Server, ohne Konto, ohne Internet-Dienste (Fortschritt im Browser gespeichert).
+  ALLE Inhalte stehen im Block CONFIG weiter unten. Für eine neue Übungsseite normalerweise nur CONFIG austauschen
+  (Titel, Fach, Klasse, Themen, Aufgaben, Spickzettel, Texte) und die Farben in :root anpassen.
+  Die Beispielinhalte („Einheiten & Umrechnen“) sind nur ein Platzhalter – komplett ersetzen.
+  Details: ANLEITUNG-FUER-CLAUDE.txt
+-->
+<title>The Persuasion Emporium · Sales &amp; Advertising</title>
+<style>
+:root{
+  --bg:#f6f4ef;--card:#fff;--soft:#fbfaf7;--ink:#16161d;--mut:#64636c;--line:#e7e3da;--line2:#d8d3c7;
+  --acc:#4b3fd9;--acc2:#3b30b8;--accSoft:#eeedfe;--ok:#14855a;--okSoft:#e3f5ec;--bad:#c2410c;--badSoft:#fff0e6;
+  --gold:#b7791f;--goldSoft:#fff6df;--r:16px;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;margin:0}
+.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* App-Leiste: Level, XP, Serie, Abzeichen */
+.appbar{position:sticky;top:0;z-index:20;background:#f6f4efe8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.appbarIn{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{font:700 18px var(--serif);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font:600 12px var(--sans);color:var(--mut)}
+.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hudItem{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.hudItem b{font-weight:800}
+.lvlBar{width:60px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.lvlBar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
+
+/* Startbereich */
+.hero{padding:44px 0 10px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:8px 0 10px}
+.hero p{font-size:18px;color:var(--mut);max-width:640px;margin:0}
+.section{margin-top:34px}
+.section h2{font-size:26px;margin-bottom:4px}
+.section>p{margin:0 0 16px;color:var(--mut)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;transition:.15s}
+.level:hover{transform:translateY(-1px);border-color:var(--line2)}
+.level.active{border-color:var(--acc);background:var(--accSoft)}
+.level b{display:block;font-size:18px}.level span{color:var(--mut);font-size:14px}
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mission{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;transition:.15s}
+.mission:hover{transform:translateY(-1px);border-color:var(--line2);box-shadow:0 6px 18px #0000000d}
+.mIcon{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:var(--soft);border-radius:12px}
+.mission b{display:block;font-size:16px}.mission small{color:var(--mut)}
+.ring{--p:0;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring:after{content:attr(data-t);width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}.btn.primary:hover{background:var(--acc2)}
+.btn.ghost{background:transparent}
+
+/* Spiel */
+.game{scroll-margin-top:80px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin:28px 0;box-shadow:0 10px 30px #00000010}
+.gameHead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.gameHead h2{font-size:28px}.gameHead .meta{color:var(--mut);font-size:14px}
+.dots{display:flex;gap:6px;margin:4px 0 18px}.dots i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:#f0a37a}.dots i.now{background:var(--acc)}
+.promptCard{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:center}
+.typeTag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:var(--accSoft);border-radius:99px;padding:3px 10px;margin-bottom:12px}
+.prompt{font-size:22px;line-height:1.5}
+.blank{width:150px;font:inherit;font-size:20px;text-align:center;border:none;border-bottom:3px solid var(--acc);background:transparent;padding:2px 6px;outline:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;text-align:left}
+.choice:hover{border-color:var(--line2)}.choice.sel{border-color:var(--acc);background:var(--accSoft)}
+.choice.right{border-color:var(--ok);background:var(--okSoft)}.choice.wrong{border-color:var(--bad);background:var(--badSoft)}
+.sortList{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:16px auto 0}
+.sortItem{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left}
+.sortItem span{flex:1;font-weight:600}.sortItem button{border:1px solid var(--line);background:var(--soft);border-radius:8px;width:34px;height:30px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.feedback{min-height:54px;margin-top:16px;border-radius:14px;padding:12px 16px;font-weight:600;display:none}
+.feedback.ok{display:block;background:var(--okSoft);color:var(--ok)}
+.feedback.bad{display:block;background:var(--badSoft);color:var(--bad)}
+.feedback.info{display:block;background:var(--goldSoft);color:var(--gold)}
+.feedback small{display:block;font-weight:500;color:var(--ink);margin-top:4px}
+.result{text-align:center;padding:10px 0}
+.stars{font-size:46px;letter-spacing:6px;margin:6px 0}
+.result h2{font-size:32px}.result p{color:var(--mut)}
+
+/* Abzeichen + Toast + Konfetti */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.badge .e{font-size:30px}.badge b{display:block;font-size:14px}.badge small{color:var(--mut);font-size:12px}
+.badge.locked{opacity:.35;filter:grayscale(1)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 10px 30px #0004;transition:transform .35s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}.pop{animation:pop .4s}
+
+/* Spickzettel */
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.cheat h3{font-size:18px;margin:14px 0 6px}.cheat h3:first-child{margin-top:0}
+.cheat table{width:100%;border-collapse:collapse;font-size:15px}.cheat td,.cheat th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cheat th{background:var(--soft)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 30px}
+@media(max-width:720px){.levels{grid-template-columns:1fr}.hud .lbl{display:none}.game{padding:18px}.prompt{font-size:19px}.brand small{display:none}}
+@media print{.appbar,.hero,.section:not(.printMe),.game,footer,.tools,.noPrint{display:none!important}body{background:#fff}.cheat{border:none;padding:0}}
+/* ===== Kaufhaus-Theme ===== */
+:root{--bg:#f7f1e6;--card:#fffdf8;--soft:#fbf6ec;--line:#e8dfcf;--line2:#d6c9b2;--acc:#0e5a4c;--acc2:#0a4439;--accSoft:#e2f0eb;--brass:#b8902f;--wine:#8c2f39;
+  --serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif}
+.appbar{background:linear-gradient(#0e5a4cf7,#0e5a4cf7) top/100% calc(100% - 30px) no-repeat;border-bottom:none;color:#fff8e7;backdrop-filter:none}
+.hudItem{color:var(--ink)}
+.appbar:after{content:"";display:block;height:30px;background:repeating-linear-gradient(90deg,#0e5a4c 0 36px,#fff8e7 36px 72px);filter:drop-shadow(0 3px 2px #0002);
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% 14px no-repeat,radial-gradient(18px at 50% 12px,#000 98%,#0000) 0 0/36px 100% repeat-x;
+  mask:linear-gradient(#000,#000) 0 0/100% 14px no-repeat,radial-gradient(18px at 50% 12px,#000 98%,#0000) 0 0/36px 100% repeat-x}
+.brand{letter-spacing:.02em}.brand small{color:#e9d9a6}
+.hero{text-align:center;padding:48px 0 14px}
+.hero:before{content:"OPEN · Floors B – 6";display:inline-block;font:800 12px var(--sans);letter-spacing:.18em;color:#fff;background:var(--wine);border-radius:6px;padding:5px 12px;margin-bottom:14px;box-shadow:0 3px 0 #5e1f26}
+.hero .eyebrow{color:var(--brass)}
+.hero h1{display:inline-block;border-top:6px double var(--brass);border-bottom:6px double var(--brass);padding:12px 26px;margin:12px 0 16px;color:var(--acc)}
+.hero p{margin:0 auto}
+.section h2{color:var(--acc)}
+.level.active{border-color:var(--brass);background:#fbf1d8}
+.mIcon{position:relative;background:var(--accSoft)}
+.floor{position:absolute;right:-8px;bottom:-7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--sans);font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,#e3c46c,var(--brass));border:2px solid var(--card);box-shadow:0 1px 3px #0003}
+.mission:hover{border-color:var(--brass)}
+.lift{display:inline-block;background:#1c1c1c;color:#ffb627;font:700 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;padding:2px 9px;border-radius:5px;margin-right:8px;box-shadow:inset 0 0 6px #ffb62755}
+.game{border-top:6px solid var(--acc)}
+.btn.primary{box-shadow:0 3px 0 var(--acc2)}
+.cheat{border:1px dashed var(--line2);background:var(--card)}
+.cheat h3{color:var(--acc)}
+.cheat td:first-child,.cheat td:nth-child(3){font-weight:700;width:28%}
+.badge:not(.locked){border-color:var(--brass);background:#fffaf0}
+@media print{.cheat td{font-size:12px;padding:4px 6px}.cheat h3{break-after:avoid}.cheat table{break-inside:auto}}
+</style>
+</head>
+<body>
+<script src="/lernwelten/warp-in.js?v=5"></script>
+<a class="lg-back" href="/lernwelten/#wirtschaft">← Meine Lerngalaxie</a>
+<style>.lg-back{position:fixed;left:12px;bottom:12px;z-index:50;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#1b1446;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}.lg-back:hover{background:#fff}@media print{.lg-back{display:none}}</style>
+
+
+<header class="appbar"><div class="wrap appbarIn">
+  <div class="brand" id="brand">Practice<small></small></div>
+  <div class="hud">
+    <div class="hudItem" title="Your level">🎖️ <span class="lbl">Level</span> <b id="lvl">1</b><div class="lvlBar"><i id="lvlBar"></i></div></div>
+    <div class="hudItem" title="Experience points">⭐ <b id="xp">0</b><span class="lbl">XP</span></div>
+    <div class="hudItem" title="Correct answers in a row">🔥 <b id="streak">0</b></div>
+    <div class="hudItem" title="Badges">🏅 <b id="badgeCount">0</b></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </section>
+
+  <section class="section">
+    <h2>1 · Who are you today?</h2>
+    <p>Choose your role in the store. You can switch at any time – higher roles earn more XP.</p>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="section" id="missionSection">
+    <h2>2 · Store directory – take the lift</h2>
+    <p>Every floor serves you <span id="roundLen">5</span> random tasks. The ring shows your best result in your current role.</p>
+    <div class="missions" id="missions"></div>
+    <div class="tools">
+      <button class="btn" id="cheatBtn">🧾 Cheat sheet (Spickzettel)</button>
+      <button class="btn ghost" id="resetBtn">↺ Reset progress</button>
+    </div>
+  </section>
+
+  <section class="game" id="game" hidden aria-live="polite"></section>
+
+  <section class="section">
+    <h2>Your loyalty card</h2>
+    <p>Collect all the stamps!</p>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <section class="section printMe" id="cheatSection" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+      <h2 id="cheatTitle">Customer Service Desk · Cheat sheet</h2>
+      <button class="btn noPrint" onclick="window.print()">🖨️ Print</button>
+    </div>
+    <div class="cheat" id="cheat"></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIG – HIER alle Inhalte anpassen (Claude: nur diesen Block ersetzen)
+   Aufgabentypen:
+     {type:"gap",    q:"Text mit ___ Lücke", a:["Lösung","Alternative"], hint:"Tipp", explain:"Erklärung"}
+     {type:"choice", q:"Frage", options:["A","B","C"], a:0, hint:"…", explain:"…"}      (a = Index der richtigen Option)
+     {type:"truefalse", q:"Aussage", a:true, hint:"…", explain:"…"}
+     {type:"sort",   q:"Bringe in die richtige Reihenfolge", items:["1.","2.","3."], hint:"…", explain:"…"} (items in RICHTIGER Reihenfolge)
+   Jede Mission hat Aufgaben für die Stufen basis / standard / profi (je mind. so viele wie roundLength).
+   ===================================================================== */
+const CONFIG = {
+  storageKey: "kaufhaus-sales-advertising-13",
+  subject: "English · Klasse 13 · BG Gestaltungstechnik",
+  title: "The Persuasion Emporium",
+  intro: "Welcome to our department store of selling and advertising! Take the lift from the Bargain Basement up to the Rooftop Discussion Café: practise the 7 steps of a sales talk, the role cards from the Sales Challenge, dos and don'ts, print ad analysis, the Word Bank adjectives, the AIDA model and the discussion tickets. Your progress is saved on this device.",
+  teacher: "The Persuasion Emporium · Sales & Advertising",
+  roundLength: 5,
+  levels: {
+    basis:    {name:"Window Shopper",  text:"Key words and first steps",     xp:10, icon:"🛍️"},
+    standard: {name:"Sales Assistant", text:"Typical exam-style tasks",      xp:15, icon:"🏷️"},
+    profi:    {name:"Store Manager",   text:"Oral exam level and beyond",    xp:20, icon:"👔"}
+  },
+  missions: [
+    { id:"basement", floor:"B", icon:"💸", title:"Bargain Basement", sub:"Marketing basics & selling tricks",
+      basis:[
+        {type:"gap", q:"The group of people a product is aimed at is the target ___.", a:["group","audience","market"], hint:"German: Zielgruppe.", explain:"target group / target audience = Zielgruppe."},
+        {type:"choice", q:"What does USP stand for?", options:["unique selling proposition","universal sales price","united sales partnership"], a:0, hint:"It's what makes a product special.", explain:"USP = unique selling proposition: the feature that makes a product stand out from its competitors."},
+        {type:"choice", q:"A waiter asks: 'Would you like a large drink instead of a small one?' This is …", options:["upselling","cross-selling","cold calling"], a:0, hint:"Up = a bigger or more expensive version.", explain:"Upselling: the customer buys a bigger or more expensive version."},
+        {type:"choice", q:"A shop assistant suggests a case for the phone you are buying. This is …", options:["cross-selling","upselling","bargaining"], a:0, hint:"An extra, related product.", explain:"Cross-selling: offering an additional, related product."},
+        {type:"truefalse", q:"A discount is a reduction of the normal price.", a:true, hint:"German: Rabatt.", explain:"True – discount = Rabatt / Preisnachlass."},
+        {type:"choice", q:"A short, memorable phrase used in advertising is a …", options:["slogan","receipt","invoice"], a:0, hint:"Think of 'Just do it.'", explain:"A slogan is a short, catchy phrase linked to a brand or campaign."},
+        {type:"truefalse", q:"Brand awareness means how well people know and recognise a brand.", a:true, hint:"German: Markenbekanntheit.", explain:"True – brand awareness = Markenbekanntheit."}
+      ],
+      standard:[
+        {type:"choice", q:"Which term describes selling to other companies rather than to private consumers?", options:["B2B","B2C","C2C"], a:0, hint:"B = business, C = consumer.", explain:"B2B = business-to-business; B2C = business-to-consumer."},
+        {type:"choice", q:"'Only 3 items left!' uses the principle of …", options:["scarcity","reciprocity","authority"], a:0, hint:"Something rare seems more valuable.", explain:"Scarcity: limited availability makes people want a product more."},
+        {type:"choice", q:"'10,000 happy customers can't be wrong.' uses …", options:["social proof","scarcity","bundling"], a:0, hint:"We copy what many others do.", explain:"Social proof: people follow the behaviour of others."},
+        {type:"gap", q:"Selling several products together for one price is called ___.", a:["bundling","product bundling"], hint:"Starts with 'b' – German: Bündelung.", explain:"Bundling, e.g. laptop + mouse + software as one package."},
+        {type:"choice", q:"In the FAB method, the B stands for …", options:["benefit","budget","brand"], a:0, hint:"What does the customer get out of it?", explain:"FAB = Features, Advantages, Benefits. Customers buy benefits, not features."},
+        {type:"gap", q:"A product sold below cost to attract customers into a shop is a loss ___.", a:["leader"], hint:"It 'leads' customers into the shop.", explain:"loss leader = Lockvogelangebot."},
+        {type:"sort", q:"Put the stages of the product life cycle in order.", items:["introduction","growth","maturity","decline"], hint:"A product is born, grows up, gets old …", explain:"introduction → growth → maturity → decline."}
+      ],
+      profi:[
+        {type:"choice", q:"Launching a product at a low price to win market share quickly is …", options:["penetration pricing","price skimming","premium pricing"], a:0, hint:"To 'penetrate' = to get into the market.", explain:"Penetration pricing: low start price to gain market share fast."},
+        {type:"truefalse", q:"Price skimming means starting with a high price and lowering it later.", a:true, hint:"Think of new smartphones.", explain:"True – early adopters pay the high price, later the price drops."},
+        {type:"gap", q:"A free gift makes customers feel they should give something back. This is the principle of ___.", a:["reciprocity"], hint:"Starts with 'r' – German: Gegenseitigkeit.", explain:"Reciprocity: we want to return favours."},
+        {type:"choice", q:"Pricing a product at €19.99 instead of €20 is called …", options:["psychological pricing","penetration pricing","price skimming"], a:0, hint:"It feels cheaper than it is.", explain:"Psychological pricing: €19.99 is perceived as 'under 20'."},
+        {type:"truefalse", q:"A push strategy creates consumer demand through mass advertising so that customers ask shops for the product.", a:false, hint:"Which strategy 'pulls' customers into the shop?", explain:"False – that is a pull strategy. Push = pushing the product through the sales channel (retailers, sales staff, trade promotions)."},
+        {type:"gap", q:"Ads that look like normal editorial content are called ___ advertising.", a:["native"], hint:"Starts with 'n' – the ad blends in naturally.", explain:"native advertising: paid content in the style of the platform, e.g. a sponsored article."},
+        {type:"choice", q:"A company only targets vegan sneaker fans aged 18–25. This is a …", options:["niche market","mass market","black market"], a:0, hint:"A small, specialised segment.", explain:"A niche market is a small, clearly defined segment with special needs."}
+      ]},
+
+    { id:"ground", floor:"G", icon:"🛎️", title:"Sales Strategies", sub:"The 7 steps of a sales talk",
+      basis:[
+        {type:"sort", q:"Put the first four steps of a sales talk in order.", items:["Breaking the ice","Gathering information","Attaching emotions","Presenting the solution"], hint:"First contact – questions – feelings – offer.", explain:"1 Breaking the ice → 2 Gathering information → 3 Attaching emotions → 4 Presenting the solution."},
+        {type:"choice", q:"'I heard great things about your café from Sweet Delights.' Which step is this?", options:["Breaking the ice / building rapport","Handling objections","Sealing the deal"], a:0, hint:"Mentioning a referral is a friendly start.", explain:"Mentioning the referral builds rapport – step 1, breaking the ice."},
+        {type:"choice", q:"'Can you share your vision for the café's future?' Which step is this?", options:["Gathering information","Creating urgency","Presenting the solution"], a:0, hint:"It's an open question.", explain:"Open questions about needs and goals = gathering information."},
+        {type:"truefalse", q:"In the step 'Gathering information', you should mainly ask open questions and listen actively.", a:true, hint:"What gives you the most information?", explain:"True – open questions + active listening reveal the customer's real needs."},
+        {type:"gap", q:"The last step of a sales talk is called 'Seal the ___'.", a:["deal"], hint:"German: den Deal / Abschluss besiegeln.", explain:"Seal the deal = close the sale or agree on the next step."},
+        {type:"choice", q:"'Given the upcoming season, now might be the perfect time.' Which step is this?", options:["Creating urgency","Breaking the ice","Gathering information"], a:0, hint:"Why act now?", explain:"A reason for good timing creates urgency – 'the right time is now'."},
+        {type:"truefalse", q:"'Handling objections' means ignoring the customer's concerns and talking about something else.", a:false, hint:"Objection = Einwand.", explain:"False – you acknowledge the concern and respond to it without being pushy."}
+      ],
+      standard:[
+        {type:"sort", q:"Put all seven steps of a sales talk in order.", items:["Breaking the ice","Gathering information","Attaching emotions","Presenting the solution","Handling objections","Creating urgency","Sealing the deal"], hint:"Rapport – questions – feelings – offer – concerns – timing – close.", explain:"Ice → information → emotions → solution → objections → urgency → deal."},
+        {type:"choice", q:"'How would it feel to have a brand that truly represents your values?' belongs to …", options:["Attaching emotions","Handling objections","Creating urgency"], a:0, hint:"It asks about feelings.", explain:"Attaching emotions: link the product to the customer's emotional goals."},
+        {type:"choice", q:"'I propose a branding package that includes a new logo, a mobile-friendly website and social media graphics.' belongs to …", options:["Presenting the solution","Breaking the ice","Gathering information"], a:0, hint:"Here comes the offer.", explain:"'I propose …' / 'This will help you achieve …' = presenting the solution."},
+        {type:"choice", q:"'I understand your hesitation. Many clients felt the same until …' belongs to …", options:["Handling objections","Sealing the deal","Attaching emotions"], a:0, hint:"Hesitation = a concern.", explain:"Acknowledging a concern and giving a positive example = handling objections."},
+        {type:"gap", q:"Sealing the deal: 'Shall we set up a time to ___ the details?'", a:["finalise","finalize"], hint:"Starts with 'f' – German: festlegen, abschließen.", explain:"'Shall we set up a time to finalise the details?' – a clear, friendly call to action."},
+        {type:"truefalse", q:"Your goal in a sales talk is not simply to sell a product but to discover what your customer really wants.", a:true, hint:"Think of the Sales Challenge instructions.", explain:"True – find the real needs and connect your offer to them."},
+        {type:"choice", q:"'Your café has such a warm vibe.' This is …", options:["a compliment to build rapport","an objection","a call to action"], a:0, hint:"A nice remark at the start.", explain:"A sincere compliment helps to break the ice."}
+      ],
+      profi:[
+        {type:"choice", q:"Driving school: which sentence best attaches emotions for a 19-year-old apprentice who depends on parents and buses?", options:["Imagine driving yourself to work – no more waiting for the bus or asking your parents for a lift.","Our package includes 20 standard driving lessons.","The price is €2,200."], a:0, hint:"Freedom and independence.", explain:"The customer's emotional motivation is freedom, independence and confidence."},
+        {type:"choice", q:"Which reason creates genuine urgency without pressure?", options:["If we start next week, your new branding will be ready before the busy Christmas season.","Sign now or the price doubles tomorrow!","Everyone else has already bought it."], a:0, hint:"A real, honest reason linked to the customer's goals.", explain:"Good urgency is genuine and helpful – not a fake deadline."},
+        {type:"truefalse", q:"In the oral exam, you should memorise a complete sales pitch and stick to it whatever the customer says.", a:false, hint:"You won't know the customer's hidden motivations.", explain:"False – practise listening and adapting instead of memorising a pitch."},
+        {type:"gap", q:"Presenting the solution: connect relevant features to functional and emotional ___.", a:["benefits"], hint:"The B in FAB.", explain:"Features → functional and emotional benefits for this customer."},
+        {type:"choice", q:"Which closing works towards a realistic next step for the meal-kit visitor at the fair?", options:["Why not try one week? You can pause or cancel the subscription at any time.","Please sign this two-year contract now.","Okay, maybe see you next year."], a:0, hint:"Small, easy, low-risk step.", explain:"A trial week fits the flexible subscription and makes saying yes easy."},
+        {type:"sort", q:"Order this mini sales talk with Sarah, the owner of Green Horizon Café.", items:["I heard great things about your café from the team at Sweet Delights!","What do you feel is missing from your current branding?","Imagine guests recognising your eco values the moment they see your logo.","I propose a package with a new logo, a mobile-friendly website and matching social media graphics.","Shall we set up a time to look at the first drafts?"], hint:"Ice – information – emotions – solution – deal.", explain:"Breaking the ice → gathering information → attaching emotions → presenting the solution → sealing the deal."},
+        {type:"choice", q:"Sarah: 'I designed the logo myself – I'm not sure I want to change it.' Which reply is best?", options:["That's a valid point – your logo tells your personal story. What if we kept its core idea and made your eco values more visible?","Honestly, your logo looks amateurish.","Then we can't work together."], a:0, hint:"'That's a valid point. What if we …?'", explain:"Acknowledge her feelings, then offer a solution that respects her own creation."}
+      ]},
+
+    { id:"dialogues", floor:"1", icon:"💬", title:"Sales Dialogues", sub:"Role cards: phone, robot vacuum, driving school, meal kits",
+      basis:[
+        {type:"choice", q:"A customer says: 'I'm just looking.' What is a good reaction?", options:["No problem – take your time. I'm right here if you have any questions.","Then why are you here?","This phone is on sale – buy it now!"], a:0, hint:"Friendly, no pressure.", explain:"Give space but stay available – that keeps the door open."},
+        {type:"choice", q:"Which is an open question for the phone-shop customer?", options:["What do you mainly use your phone for?","Do you like this phone?","Is your phone old?"], a:0, hint:"It can't be answered with yes or no.", explain:"Open questions (what, how, why …) reveal needs."},
+        {type:"gap", q:"The Nova X Pro has a high-quality camera with excellent low-___ performance.", a:["light"], hint:"German: bei wenig Licht.", explain:"low-light performance = good photos in dark rooms."},
+        {type:"truefalse", q:"The CleanBot S7 can only clean carpets.", a:false, hint:"Check the role card.", explain:"False – it is suitable for hard floors and carpets and can also mop."},
+        {type:"choice", q:"The FreshTable meal-kit subscription …", options:["can be paused or cancelled","can never be cancelled","must be bought for a whole year"], a:0, hint:"It's flexible.", explain:"Flexible subscription: pause or cancel any time – a strong argument against risk."},
+        {type:"gap", q:"Customer: 'Can I ___ my photos from my old phone?' – 'Yes, that's very easy.'", a:["transfer","move"], hint:"German: übertragen.", explain:"to transfer data / photos = Daten übertragen."},
+        {type:"choice", q:"Which phrase invites the customer to tell you more?", options:["Tell me a bit about your daily routine.","That's all, thank you.","Please pay at the till."], a:0, hint:"You want information.", explain:"Inviting the customer to talk helps you gather information."}
+      ],
+      standard:[
+        {type:"choice", q:"Phone customer: 'Indoors, my photos of my little daughter always come out dark.' Which feature is most relevant?", options:["the excellent low-light camera","256 GB storage","the water-resistant design"], a:0, hint:"Dark rooms …", explain:"Pick the feature that solves the customer's actual problem."},
+        {type:"choice", q:"Which sentence connects a feature to an emotional benefit?", options:["With the long-lasting battery, you won't miss a special family moment because your phone has died.","The battery has 5,000 mAh.","The phone comes in three colours."], a:0, hint:"Feature + what it means for the customer's feelings.", explain:"Feature (battery) → emotional benefit (never missing family moments)."},
+        {type:"choice", q:"CleanBot customer: 'I doubt a robot can clean properly with toys lying everywhere.' Best response?", options:["That's a valid point. Its smart navigation steers around obstacles – and you can schedule cleaning for when the toys are put away.","Robots are always better than humans.","Just don't leave toys on the floor."], a:0, hint:"Acknowledge, then answer with a feature.", explain:"Acknowledge the doubt and answer it with a relevant feature."},
+        {type:"truefalse", q:"The FreshTable customer's main emotional motivation is spending less money.", a:false, hint:"Read between the lines of the role card.", explain:"False – it's less decision-making, a more enjoyable evening routine and quality time together."},
+        {type:"gap", q:"Driving school: 'You can ___ your lessons flexibly around your apprenticeship.'", a:["schedule","plan","book","arrange"], hint:"German: einplanen, terminieren.", explain:"Flexible lesson scheduling is a key benefit for apprentices."},
+        {type:"sort", q:"Put this phone-shop dialogue in order.", items:["Hello! Can I help you with anything?","Thanks, I'm just looking.","Of course. Are you thinking of replacing your current phone?","Maybe. My battery dies all the time.","I see. What do you use your phone for most?"], hint:"Greeting – 'just looking' – gentle question – problem – deeper question.", explain:"Breaking the ice → careful question → customer reveals a problem → gathering more information."},
+        {type:"choice", q:"Meal-kit visitor: '€65 a week seems expensive compared with buying groceries myself.' Best reply?", options:["I understand. But think about how often you order takeaway – and you save the time and stress of planning meals.","Groceries are expensive everywhere.","Then don't buy it."], a:0, hint:"Compare with what the customer spends now.", explain:"Reframe the price: compare with takeaway costs and add the emotional benefit."}
+      ],
+      profi:[
+        {type:"choice", q:"The driving-school customer seems nervous but doesn't say why. What should the salesperson do?", options:["Ask an open question, e.g. 'How do you feel about getting behind the wheel?'","Talk only about the price.","Say that everyone passes easily."], a:0, hint:"Hidden feelings need gentle questions.", explain:"An open, empathetic question can uncover the fear of failing the test."},
+        {type:"truefalse", q:"It's fine to tell the driving-school customer that €2,200 covers every cost of the licence.", a:false, hint:"Read the 'Important' note on the role card.", explain:"False – extra lessons, special drives and exam fees may add costs. Be honest and transparent."},
+        {type:"choice", q:"Which sentence turns the CleanBot's 'scheduled cleaning through an app' into an emotional benefit for a busy parent?", options:["Imagine coming home to clean floors – and spending that time with your kids instead.","The app works on iOS and Android.","You need Wi-Fi for the app."], a:0, hint:"More family time, less pressure.", explain:"Emotional motivation: more free time, less mental pressure, a home under control."},
+        {type:"gap", q:"Phone customer: 'My phone still works.' – 'That's true. But how would it ___ to know you'll never miss a photo of your child's special moments again?'", a:["feel"], hint:"Attaching emotions: 'How would it … ?'", explain:"'How would it feel …?' attaches emotions to the product."},
+        {type:"choice", q:"The phone customer's hidden emotional motivation is …", options:["preserving precious memories","impressing friends with the newest model","saving money"], a:0, hint:"Family photos and videos …", explain:"Preserving memories and feeling confident about capturing important moments."},
+        {type:"choice", q:"Which question best uncovers the meal-kit visitor's real needs?", options:["What does a typical evening look like for you after work?","Do you like pasta?","Would you like to buy the kit today?"], a:0, hint:"Ask about routines, not products.", explain:"Questions about routines reveal frustrations (takeaway, deciding what to eat)."},
+        {type:"sort", q:"Order the salesperson's moves in the CleanBot talk.", items:["Ask about the customer's home and daily routine","Find out what frustrates them about cleaning","Show how scheduled cleaning frees up family time","Answer the doubt about toys on the floor","Suggest a next step, e.g. a demonstration"], hint:"Information – emotions – solution – objection – close.", explain:"Follow the 7 steps, but adapt them to what the customer tells you."}
+      ]},
+
+    { id:"dosdonts", floor:"2", icon:"✅", title:"Dos & Don'ts", sub:"Professional behaviour in sales talks",
+      basis:[
+        {type:"truefalse", q:"DO: Use active listening and respond to the customer's needs.", a:true, hint:"'Stay engaged.'", explain:"True – active listening is the most important sales skill."},
+        {type:"truefalse", q:"Interrupting the customer saves time and shows confidence.", a:false, hint:"Who should talk more at the start?", explain:"False – let customers finish. Listening builds trust."},
+        {type:"choice", q:"Which is a DON'T in a sales talk?", options:["chewing gum while talking to the customer","listening carefully","being friendly"], a:0, hint:"What looks unprofessional?", explain:"Chewing gum looks disrespectful and unprofessional."},
+        {type:"choice", q:"Which is a DO?", options:["knowing your products well","saying 'I don't know' and walking away","checking your phone"], a:0, hint:"Customers expect expertise.", explain:"Product knowledge creates trust."},
+        {type:"gap", q:"DON'T be too ___ – customers don't like pressure.", a:["pushy"], hint:"Starts with 'p' – German: aufdringlich.", explain:"pushy = aufdringlich. Respond to concerns without being pushy."},
+        {type:"truefalse", q:"DO: Open the conversation naturally and in a friendly way.", a:true, hint:"First item on the peer feedback sheet.", explain:"True – a natural opening builds rapport."}
+      ],
+      standard:[
+        {type:"choice", q:"Which is a DON'T?", options:["making promises you can't keep","admitting when a product doesn't fit the customer's needs","offering a demonstration"], a:0, hint:"What happens after the sale?", explain:"Broken promises lead to complaints and lost customers."},
+        {type:"choice", q:"Which sentence shows active listening?", options:["So if I understand you correctly, the battery is your biggest problem?","Anyway, let me tell you about our offers.","Hmm."], a:0, hint:"Summarise what you heard.", explain:"Paraphrasing shows you listened and lets the customer correct you."},
+        {type:"choice", q:"Sarah sounds hesitant and quiet. What should you do?", options:["slow down, show understanding and ask what worries her","talk faster and louder","jump straight to the price"], a:0, hint:"'Adapt language' to emotional cues.", explain:"Adapt your language and pace to the customer's emotional cues."},
+        {type:"gap", q:"DON'T use too much technical ___ – explain things in simple words.", a:["jargon"], hint:"Starts with 'j' – German: Fachchinesisch.", explain:"jargon = Fachsprache, die Laien nicht verstehen."},
+        {type:"truefalse", q:"DO: Use affirming language to convey certainty in your solutions.", a:true, hint:"'Be confident.'", explain:"True – e.g. 'This will help you achieve …'"},
+        {type:"truefalse", q:"Pushing customers who have said 'no' three times is good practice.", a:false, hint:"Respect the decision.", explain:"False – too much pressure damages the relationship."},
+        {type:"choice", q:"A customer is angry about a faulty product. What should you do first?", options:["listen and apologise for the inconvenience","explain that it's their fault","pass them on to someone else"], a:0, hint:"Calm the situation first.", explain:"Listen, show understanding, apologise – then find a solution."}
+      ],
+      profi:[
+        {type:"truefalse", q:"Hiding extra costs such as additional lessons or exam fees to make an offer look cheaper is a DON'T.", a:true, hint:"Think of the driving-school role card.", explain:"True – be transparent. Hidden costs destroy trust."},
+        {type:"truefalse", q:"Fake reviews and false 'limited time' claims are unethical and may be illegal under consumer protection law.", a:true, hint:"Think of deceptive advertising.", explain:"True – urgency must be genuine."},
+        {type:"choice", q:"Customer: 'Is this the cheapest one?' Which reply is honest and still sales-oriented?", options:["No, there's a cheaper model, but this one fits your needs better – let me show you why.","Yes, definitely.","Why does the price matter?"], a:0, hint:"Honesty + benefit.", explain:"Be honest, then explain the added value."},
+        {type:"choice", q:"Which is the most diplomatic way to say no?", options:["Unfortunately, that won't be possible, but what I can offer you is …","No way.","We never do that."], a:0, hint:"Soften + offer an alternative.", explain:"Softeners (unfortunately, I'm afraid) + an alternative = diplomatic language."},
+        {type:"gap", q:"Diplomatic disagreement: 'I see your point, ___ have you considered the long-term costs?'", a:["but"], hint:"A short word that introduces a contrast.", explain:"'I see your point, but …' acknowledges the other view first."},
+        {type:"truefalse", q:"Over-promising leads to more satisfied customers in the long run.", a:false, hint:"Compare expectations and reality.", explain:"False – under-promise, over-deliver."},
+        {type:"choice", q:"Which body language sends a negative signal?", options:["crossed arms and looking at your phone","an open posture","nodding while listening"], a:0, hint:"Closed and distracted.", explain:"Crossed arms and distraction signal disinterest or defensiveness."}
+      ]},
+
+    { id:"printad", floor:"3", icon:"🖼️", title:"Print Ad Gallery", sub:"Analysing an advert step by step",
+      basis:[
+        {type:"choice", q:"The big, eye-catching text at the top of an ad is the …", options:["headline","body copy","small print"], a:0, hint:"German: Schlagzeile.", explain:"headline = Schlagzeile / Überschrift."},
+        {type:"choice", q:"The main picture in an ad is called the …", options:["visual","slogan","logo"], a:0, hint:"Something you see.", explain:"visual = Bildelement (photo, illustration)."},
+        {type:"gap", q:"The longer text that gives more information about the product is the body ___.", a:["copy","text"], hint:"German: Fließtext.", explain:"body copy = Fließtext."},
+        {type:"choice", q:"The graphic symbol of a brand is its …", options:["logo","headline","layout"], a:0, hint:"Think of a brand's sign.", explain:"logo = Markenzeichen / Signet."},
+        {type:"truefalse", q:"A call to action tells the reader what to do next, e.g. 'Order now!'", a:true, hint:"German: Handlungsaufforderung.", explain:"True – call to action = Handlungsaufforderung."},
+        {type:"choice", q:"On the worksheet, 'composition' means …", options:["where things are placed in the ad","the price of the product","the name of the photographer"], a:0, hint:"Look at the arrangement.", explain:"Composition = arrangement of elements on the page."},
+        {type:"truefalse", q:"The aim of advertising is to create a desire and a need for a product.", a:true, hint:"'The Power of Images'.", explain:"True – the product image should stay in your mind when you decide what to buy."}
+      ],
+      standard:[
+        {type:"gap", q:"'The advertisement appears to ___ consumers who value sustainability.'", a:["target"], hint:"German: abzielen auf.", explain:"'The advertisement appears to target consumers who value …'"},
+        {type:"gap", q:"'The logo ___ brand identity through its simple shape.'", a:["reinforces","strengthens"], hint:"Starts with 'r' – German: verstärkt.", explain:"'The logo reinforces brand identity through its …'"},
+        {type:"gap", q:"'The choice of colours ___ a sense of calm and luxury.'", a:["conveys","creates"], hint:"German: vermittelt.", explain:"'The choice of colours conveys a sense of …'"},
+        {type:"gap", q:"'This ad's layout is effective because it ___ the viewer's eye toward the product.'", a:["guides","directs","draws","leads"], hint:"German: lenkt.", explain:"'… it guides the viewer's eye toward …'"},
+        {type:"choice", q:"Which sentence starter belongs in the conclusion?", options:["Overall, the advertisement is effective because …","The slogan suggests that …","The ad grabs attention with …"], a:0, hint:"Overall = zusammenfassend.", explain:"'Overall / On the whole, the advertisement is effective/ineffective because/due to …'"},
+        {type:"sort", q:"Put the steps of a print ad analysis in a logical order.", items:["Introduction: product, brand, target audience","Description: slogan, logo, colours, composition","Analysis with the AIDA model","Conclusion: effectiveness for the target audience"], hint:"From general to evaluation.", explain:"Introduce → describe → analyse (AIDA) → evaluate."},
+        {type:"truefalse", q:"In an analysis, you only describe the ad and never comment on its effect.", a:false, hint:"Analysis = description + effect.", explain:"False – always link a design or language element to its effect on the target audience."}
+      ],
+      profi:[
+        {type:"choice", q:"Two coffee ads sell the same product in completely different ways. What does this show?", options:["The same product can be sold with different approaches for different target audiences.","All coffee ads are basically identical.","The product matters more than the ad."], a:0, hint:"Think of the coffee-ad worksheet.", explain:"Different target audiences need different images, colours and messages."},
+        {type:"choice", q:"A headline that plays with the double meaning of a word uses a …", options:["pun","hyperbole","imperative"], a:0, hint:"German: Wortspiel.", explain:"pun = Wortspiel."},
+        {type:"choice", q:"'The best coffee in the world.' is an example of …", options:["hyperbole","alliteration","rhetorical question"], a:0, hint:"Exaggeration.", explain:"hyperbole = Übertreibung (often with superlatives)."},
+        {type:"choice", q:"'Pure. Pressed. Perfect.' mainly uses …", options:["alliteration","a rhetorical question","a comparative"], a:0, hint:"Listen to the first sounds.", explain:"Alliteration: repetition of the same initial sound."},
+        {type:"gap", q:"Placing key elements along lines that divide the page into three rows and three columns follows the rule of ___.", a:["thirds"], hint:"A classic composition rule.", explain:"rule of thirds = Drittel-Regel."},
+        {type:"truefalse", q:"Visual hierarchy means elements are arranged by importance so the viewer reads them in a guided order.", a:true, hint:"Size, colour and contrast guide the eye.", explain:"True – size, contrast, colour and position create a reading order."},
+        {type:"choice", q:"Which sentence is a well-supported conclusion?", options:["Overall, the ad is effective because its minimalistic layout and bold slogan match the premium image its target audience expects.","The ad is nice.","The ad has many colours."], a:0, hint:"Judgement + reason + target audience.", explain:"A good conclusion gives a judgement, a reason from the ad and a link to the target audience."}
+      ]},
+
+    { id:"adjectives", floor:"4", icon:"🎨", title:"Adjective Boutique", sub:"Word Bank: describe ads precisely",
+      basis:[
+        {type:"choice", q:"'eye-catching' means …", options:["auffällig","gedämpft","überladen"], a:0, hint:"It catches your eye.", explain:"eye-catching = auffällig."},
+        {type:"choice", q:"'einprägsam' in English is …", options:["memorable","muted","subtle"], a:0, hint:"You remember it.", explain:"memorable = einprägsam."},
+        {type:"gap", q:"'überladen' in English: ___", a:["cluttered"], hint:"Starts with 'c'.", explain:"cluttered = überladen – too many elements."},
+        {type:"choice", q:"'muted' colours are …", options:["gedämpft","lebendig","kontrastreich"], a:0, hint:"Muted = quiet.", explain:"muted = gedämpft; vibrant = lebendig."},
+        {type:"gap", q:"'verspielt' in English: ___", a:["playful"], hint:"Starts with 'p'.", explain:"playful = verspielt."},
+        {type:"truefalse", q:"'striking' means 'eindrucksvoll'.", a:true, hint:"It strikes you.", explain:"True – striking = eindrucksvoll."},
+        {type:"truefalse", q:"'subtle' means 'provokativ'.", a:false, hint:"Subtle is the opposite of loud.", explain:"False – subtle = subtil; provocative = provokativ."}
+      ],
+      standard:[
+        {type:"gap", q:"The colours in this advertisement are very ___; they immediately grab your attention.", a:["vibrant","eye-catching","striking","bold","bright","contrasting"], hint:"An adjective meaning 'lebendig' or 'auffällig'.", explain:"e.g. vibrant / eye-catching / striking colours."},
+        {type:"gap", q:"This ad uses a ___ design with minimal details but still delivers its message clearly.", a:["minimalistic","minimalist","minimal","simple"], hint:"Few details …", explain:"minimalistic = minimalistisch."},
+        {type:"gap", q:"The slogan is ___ because it appeals directly to the emotions of the audience.", a:["emotional","persuasive","engaging","relatable"], hint:"It's about emotions.", explain:"e.g. emotional / persuasive."},
+        {type:"gap", q:"A ___ layout like this might confuse viewers instead of engaging them.", a:["cluttered"], hint:"Too much on the page.", explain:"cluttered = überladen."},
+        {type:"gap", q:"The brand's logo is ___, giving it a stylish and modern look.", a:["sophisticated","stylized","stylised","minimalistic","sharp","sleek"], hint:"e.g. 'anspruchsvoll' or 'stilisiert'.", explain:"e.g. sophisticated / stylized / minimalistic."},
+        {type:"choice", q:"Which adjective describes an ad that makes you think deeply?", options:["thought-provoking","cluttered","muted"], a:0, hint:"German: zum Nachdenken anregend.", explain:"thought-provoking = zum Nachdenken anregend."},
+        {type:"choice", q:"An ad that breaks the usual rules is …", options:["unconventional","conventional","muted"], a:0, hint:"un- = not.", explain:"unconventional = unkonventionell."}
+      ],
+      profi:[
+        {type:"choice", q:"Translate: 'Dieses Design ist sehr einprägsam und leicht zu merken.'", options:["This design is very memorable and easy to remember.","This design is very impressing and light to notice.","This design is very imprinted and easy to mark."], a:0, hint:"einprägsam = ?", explain:"This design is very memorable and easy to remember."},
+        {type:"gap", q:"Die Farben sind auffällig … → The colours in the ad are ___ and draw attention.", a:["eye-catching","striking","bold"], hint:"auffällig = ?", explain:"The colours in the advertisement are eye-catching and draw attention."},
+        {type:"gap", q:"Der Slogan ist provokativ … → The slogan is ___ and is meant to cause a strong reaction.", a:["provocative"], hint:"Starts with 'p'.", explain:"The slogan is provocative and is meant to provoke a strong reaction."},
+        {type:"gap", q:"Das Logo ist minimalistisch gestaltet … → The logo has a ___ design to leave a modern impression.", a:["minimalistic","minimalist"], hint:"Starts with 'm'.", explain:"The logo has a minimalistic design to create a modern impression."},
+        {type:"gap", q:"Der Stil ist rebellisch … → The style of the ad is ___ and appeals to a young target group.", a:["rebellious"], hint:"Starts with 'r'.", explain:"The style of the advertisement is rebellious and appeals to a young target audience."},
+        {type:"choice", q:"Which adjective best fits a perfume ad showing a glamorous life many people dream of?", options:["aspirational","gritty","educational"], a:0, hint:"German: erstrebenswert.", explain:"aspirational = erstrebenswert – it shows a life people aspire to."},
+        {type:"choice", q:"'unsettling' means …", options:["aufwühlend","ansprechend","abenteuerlich"], a:0, hint:"It makes you feel uneasy.", explain:"unsettling = aufwühlend; appealing = ansprechend; adventurous = abenteuerlich."}
+      ]},
+
+    { id:"aida", floor:"5", icon:"🧲", title:"AIDA Department", sub:"Attention · Interest · Desire · Action",
+      basis:[
+        {type:"choice", q:"What does the first A in AIDA stand for?", options:["Attention","Action","Advertising"], a:0, hint:"First, the ad must be noticed.", explain:"AIDA = Attention, Interest, Desire, Action. (Some worksheets say 'Attraction'.)"},
+        {type:"gap", q:"AIDA = Attention, Interest, ___, Action", a:["desire"], hint:"German: Wunsch, Verlangen.", explain:"Desire = the wish to have the product."},
+        {type:"sort", q:"Put the AIDA steps in order.", items:["Attention","Interest","Desire","Action"], hint:"Notice – inform – want – buy.", explain:"Attention → Interest → Desire → Action."},
+        {type:"truefalse", q:"Action is the step where the viewer buys, signs up or visits a website.", a:true, hint:"The last step.", explain:"True – the viewer does something."},
+        {type:"choice", q:"A bright colour and a huge headline are mainly used to create …", options:["attention","action","desire"], a:0, hint:"Stop the reader!", explain:"Eye-catchers create attention."},
+        {type:"choice", q:"'Order today!' belongs to which AIDA step?", options:["Action","Interest","Attention"], a:0, hint:"It's a call to action.", explain:"Calls to action belong to the Action step."}
+      ],
+      standard:[
+        {type:"choice", q:"Which words belong to the Desire step?", options:["aspirational, enticing, luxurious, relatable","eye-catching, bold, striking","urgency, limited time, exclusive offer"], a:0, hint:"'What makes the viewer want this product?'", explain:"Desire: aspirational, enticing, luxurious, relatable, convincing."},
+        {type:"choice", q:"'Exclusive offer – limited time only!' belongs to …", options:["Action","Interest","Attention"], a:0, hint:"It pushes the viewer to act.", explain:"Action vocabulary: urgency, call to action, exclusive offer, limited time."},
+        {type:"choice", q:"Showing happy people enjoying the product mainly creates …", options:["desire","attention","action"], a:0, hint:"'I want to feel like that!'", explain:"Emotions and lifestyle images create desire."},
+        {type:"gap", q:"'It sparks ___ by highlighting key features like the organic beans.'", a:["interest"], hint:"The I in AIDA.", explain:"Features and appealing details keep the viewer's interest."},
+        {type:"sort", q:"Put these elements of a fictional ad in AIDA order.", items:["Shocking photo of a melting glacier","Fact: our bottles are made of 100 % recycled plastic","'Feel good about every sip.'","'Get yours at refillgreen.com today!'"], hint:"Eye-catcher – info – feeling – call to action.", explain:"Attention (photo) → Interest (fact) → Desire (feeling) → Action (website + today)."},
+        {type:"choice", q:"Which question helps you analyse the Interest step?", options:["How does the ad maintain the viewer's interest?","Is the logo green?","Where was the ad printed?"], a:0, hint:"Interest = keeping the viewer engaged.", explain:"Look for curiosity, engaging and appealing details, unique aspects."},
+        {type:"truefalse", q:"'Free delivery – only until Sunday!' supports the Action step.", a:true, hint:"It pushes the viewer to act now.", explain:"True – an incentive plus a deadline encourages action."}
+      ],
+      profi:[
+        {type:"gap", q:"'The slogan creates ___ by focusing on the feeling of freedom.'", a:["desire"], hint:"Word Bank sentence starter.", explain:"'The slogan creates desire by focusing on …'"},
+        {type:"gap", q:"'The call to action ___ action, encouraging the viewer to act immediately.'", a:["drives","encourages","prompts"], hint:"Starts with 'd' – German: antreiben.", explain:"'The call to action drives action, encouraging the viewer to act …'"},
+        {type:"choice", q:"Some models extend AIDA to AIDAS. What does the S stand for?", options:["Satisfaction","Sales","Slogan"], a:0, hint:"What happens after the purchase?", explain:"S = Satisfaction – satisfied customers buy again and recommend the product."},
+        {type:"choice", q:"A common criticism of the AIDA model is that …", options:["real buying decisions are not always linear","it has too many steps","it only works for radio ads"], a:0, hint:"Do people always go step by step?", explain:"Consumers jump between steps or skip them (e.g. impulse buys)."},
+        {type:"sort", q:"Order these lines from a fictional ad for a drawing tablet by AIDA.", items:["STOP SKETCHING ON PAPER.","Pressure-sensitive pen, 8,192 levels, zero lag.","Imagine your ideas coming to life – exactly as you see them.","Try it free for 30 days at sketchpro.com."], hint:"Shout – inform – dream – act.", explain:"Attention (provocative headline) → Interest (specs) → Desire (imagine …) → Action (free trial)."},
+        {type:"choice", q:"An ad has a striking visual and a clever headline but no website, shop or contact details. Which step is weak?", options:["Action","Attention","Interest"], a:0, hint:"What should the viewer do next?", explain:"Without a call to action or contact details, the Action step is missing."},
+        {type:"truefalse", q:"In many modern ads, the Desire step relies more on emotions and lifestyle than on technical facts.", a:true, hint:"Think of perfume or fashion ads.", explain:"True – emotional and aspirational appeals are typical for Desire."}
+      ]},
+
+    { id:"discussion", floor:"6", icon:"☕", title:"Rooftop Discussion Café", sub:"Discussion tickets & the Top-Three column",
+      basis:[
+        {type:"choice", q:"'Why don't we …?' is used for …", options:["suggesting","disagreeing","giving in"], a:0, hint:"You propose an idea.", explain:"Suggesting: Why don't we …? / I'd like to suggest that … / It seems to me we should …"},
+        {type:"choice", q:"'I couldn't agree more.' means …", options:["I agree completely.","I don't agree at all.","I'm not sure."], a:0, hint:"It's impossible to agree more.", explain:"Strong agreement."},
+        {type:"choice", q:"'I'm afraid I don't agree with you there.' is …", options:["polite disagreeing","agreeing","clarifying"], a:0, hint:"'I'm afraid' softens it.", explain:"Polite disagreement."},
+        {type:"gap", q:"Agreeing: 'You're absolutely ___.'", a:["right"], hint:"German: Du hast völlig recht.", explain:"You're absolutely right."},
+        {type:"truefalse", q:"'You've convinced me.' is used for giving in.", a:true, hint:"You change your mind.", explain:"True – giving in: You've convinced me. / Yes, you do have a point there."},
+        {type:"choice", q:"'What exactly do you mean by …?' is used for …", options:["clarifying","giving an opinion","suggesting"], a:0, hint:"You want to understand better.", explain:"Clarifying: What exactly do you mean by …? / So in other words you think …?"}
+      ],
+      standard:[
+        {type:"gap", q:"Giving an opinion: 'Well, the way I ___ it, …'", a:["see"], hint:"German: so wie ich das sehe.", explain:"Well, the way I see it, …"},
+        {type:"gap", q:"Disagreeing: 'It may be ___ that the colours are bold, but the layout is cluttered.'", a:["true"], hint:"Admit a point first.", explain:"It may be true that … but …"},
+        {type:"gap", q:"Clarifying: 'So in other ___ you think the slogan is too long?'", a:["words"], hint:"German: mit anderen Worten.", explain:"So in other words you think …?"},
+        {type:"choice", q:"Which phrase is a cautious way to give your opinion?", options:["I could be wrong, but …","I strongly believe that …","You're absolutely right."], a:0, hint:"You show some doubt.", explain:"'I could be wrong, but …' sounds modest."},
+        {type:"choice", q:"Your partner makes a good point you hadn't thought of. You say:", options:["I didn't take that into account.","What exactly do you mean by …?","Why don't we …?"], a:0, hint:"Giving in.", explain:"'I didn't take that into account.' = giving in politely."},
+        {type:"sort", q:"Order this short team discussion.", items:["I'd like to suggest that the coffee ad should be number one.","What exactly do you mean by 'the best'?","Well, what I am trying to say is that it's the most memorable.","I see what you mean, but the perfume ad is more innovative.","Yes, you do have a point there."], hint:"Suggest – clarify – explain – disagree – give in.", explain:"Suggesting → clarifying → explaining → disagreeing → giving in."}
+      ],
+      profi:[
+        {type:"choice", q:"For the Top-Three column of 'Inspire and Create', which criterion asks 'Will you remember the ad for a longer period of time?'", options:["Memorability","The overall design","The first impression"], a:0, hint:"Remember …", explain:"Memorability: Is the ad worth remembering, and which elements make it so?"},
+        {type:"choice", q:"'How well does it challenge or surprise the viewer?' belongs to the criterion …", options:["The idea behind it","The overall design","The first impression"], a:0, hint:"Innovation, challenge, surprise.", explain:"The idea behind it: new and innovative, challenging, surprising, convincing."},
+        {type:"gap", q:"'I consider the ad memorable ___ to its bold colours.'", a:["due"], hint:"German: aufgrund.", explain:"due to = aufgrund von."},
+        {type:"choice", q:"Which reply is a polite disagreement?", options:["I see what you mean, but the layout feels cluttered to me.","That's a stupid idea.","Whatever."], a:0, hint:"Acknowledge first.", explain:"'I see what you mean, but …' is polite and clear."},
+        {type:"choice", q:"Which sentence best justifies a choice in the discussion?", options:["I strongly believe this ad belongs in our Top Three because its provocative idea surprises the viewer and is hard to forget.","I like it.","It's the best because it's the best."], a:0, hint:"Opinion + criterion + reason.", explain:"A strong argument names a criterion and gives a reason."},
+        {type:"truefalse", q:"'I quite agree.' expresses strong disagreement.", a:false, hint:"British English!", explain:"False – 'I quite agree' means 'I agree'."},
+        {type:"gap", q:"Suggesting: 'It ___ to me we should put the minimalistic ad first.'", a:["seems"], hint:"German: Es scheint mir …", explain:"It seems to me we should …"}
+      ]}
+  ],
+  cheatsheet: [
+    {title:"🛎️ The 7 steps of a sales talk", rows:[
+      ["1 Breaking the ice","I heard great things from … · Your café has such a warm vibe."],
+      ["2 Gathering information","What do you think about your current …? · Can you share your vision for …?"],
+      ["3 Attaching emotions","How would it feel to …? · What kind of connection do you want your customers to feel?"],
+      ["4 Presenting the solution","I propose a package that includes … · This will help you achieve …"],
+      ["5 Handling objections","That's a valid point. What if we …? · I understand your hesitation. Many clients felt the same until …"],
+      ["6 Creating urgency","Given the upcoming season, now might be the perfect time. · There's a great opportunity to stand out right now."],
+      ["7 Sealing the deal","What do you think about moving forward with …? · Shall we set up a time to finalise details?"]]},
+    {title:"💬 Oral exam: The Sales Challenge (5–7 min)", rows:[
+      ["Your goal","Discover what the customer really wants and connect your offer to their personal needs."],
+      ["Feedback checklist","natural opening · useful open questions · real needs identified · benefits linked to personal motivations · objections handled · realistic conclusion"],
+      ["Tips","Stay engaged (active listening) · Be confident (affirming language) · Adapt language to emotional cues · Don't memorise a pitch."]]},
+    {title:"✅ Dos & Don'ts", rows:[
+      ["DO","listen actively · ask open questions · know your product · be honest about all costs · offer alternatives · stay friendly"],
+      ["DON'T","interrupt · be pushy · use jargon · over-promise · hide costs · invent fake urgency"],
+      ["Softeners","I'm afraid … · Unfortunately … · I see your point, but … · Would you consider …?"]]},
+    {title:"🖼️ Analysing an advert", rows:[
+      ["Worksheet","topic/product · target audience · slogan · logo · colours · composition · AIDA · conclusion"],
+      ["Structure","Introduction → Description → Analysis (AIDA) → Conclusion (effectiveness for the target audience)"],
+      ["Sentence starters","The advertisement appears to target consumers who value … · The slogan enhances the ad by conveying … · The logo reinforces brand identity through its … · The choice of colours conveys a sense of … · This ad's layout is effective because it guides the viewer's eye toward … · The composition directs the viewer's attention to … · Overall, the advertisement is effective/ineffective because …"]]},
+    {title:"🧲 AIDA + vocabulary", rows:[
+      ["A – Attention / Attraction","What grabs the viewer's attention immediately? – eye-catching, bold, striking, intriguing, draws the eye"],
+      ["I – Interest","How does the ad maintain interest? – curiosity, engaging, appealing details, unique aspects"],
+      ["D – Desire","What makes the viewer want it? – aspirational, enticing, luxurious, relatable, convincing"],
+      ["A – Action","What makes the viewer act? – urgency, call to action, exclusive offer, limited time"],
+      ["Word Bank","The ad grabs attention with … · It sparks interest by highlighting … · The slogan creates desire by focusing on … · The call to action drives action, encouraging the viewer to …"]]},
+    {title:"🎨 Adjective Boutique (Word Bank)", rows:[
+      ["adventurous","abenteuerlich","ambiguous","zweideutig"],["appealing","ansprechend","aspirational","erstrebenswert"],
+      ["authentic","authentisch","bold","mutig"],["cheeky","frech","cluttered","überladen"],
+      ["confident","selbstbewusst","(un)conventional","(un)konventionell"],["contrasting","kontrastreich","dramatic","dramatisch"],
+      ["dynamic","dynamisch","educational","erziehend"],["emotional","emotional","engaging","fesselnd"],
+      ["energizing","belebend","exclusive","exklusiv"],["experimental","experimentell","eye-catching","auffällig"],
+      ["friendly","freundlich","gritty","rau"],["innovative","innovativ","luxurious","luxuriös"],
+      ["memorable","einprägsam","minimalistic","minimalistisch"],["muted","gedämpft","persuasive","überzeugend"],
+      ["playful","verspielt","provocative","provokativ"],["rebellious","rebellisch","relatable","nachvollziehbar"],
+      ["sharp","scharf","shocking","schockierend"],["sophisticated","anspruchsvoll","striking","eindrucksvoll"],
+      ["stylized","stilisiert","subtle","subtil"],["symbolic","symbolisch","thought-provoking","zum Nachdenken anregend"],
+      ["unsettling","aufwühlend","urban","urban"],["vibrant","lebendig","visually stunning","optisch verblüffend"]]},
+    {title:"☕ Discussion tickets", rows:[
+      ["Suggesting","Why don't we …? · I'd like to suggest that … · It seems to me we should …"],
+      ["Giving opinion","Well, the way I see it … · I strongly believe that … · I could be wrong, but …"],
+      ["Clarifying","So in other words you think …? · What exactly do you mean by …? · Well, what I am trying to say is …"],
+      ["Agreeing","I quite agree. · You're absolutely right. · I couldn't agree more."],
+      ["Disagreeing","It may be true that … but … · I see what you mean but … · I'm afraid I don't agree with you there."],
+      ["Giving in","I didn't take that into account. · Yes, you do have a point there. · You've convinced me."],
+      ["Top-Three criteria","first impression · overall design · the idea behind it · memorability"]]},
+    {title:"💸 Marketing basics", rows:[
+      ["target group · USP · brand awareness","Zielgruppe · Alleinstellungsmerkmal · Markenbekanntheit"],
+      ["upselling / cross-selling","bigger version / extra related product"],
+      ["scarcity · social proof · reciprocity","'only 3 left' · 'thousands of happy customers' · free gift"],
+      ["FAB","Feature → Advantage → Benefit"],
+      ["pricing","psychological (€19.99) · penetration (low start) · skimming (high start) · premium"]]}
+  ],
+  wrongMsgs: ["No sale yet – check the hint!","The customer isn't convinced – try again.","No problem – every good seller learns from mistakes.","Almost! Give it another go.","Not quite – read the task again carefully."],
+  rightMsgs: ["Sold! 🛍️","Cha-ching! 💰","Deal sealed! 🤝","Spot on! ✅","Customer of the month! ⭐"],
+  levelNames: ["Shop Trainee","Shelf Stacker","Sales Assistant","Department Head","Store Manager","Retail Director","Retail Legend"]
+};
+/* ===================== Ende CONFIG – ab hier Technik ===================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]$/,'').replace(/(\d)\s+(?=\d{3}\b)/g,'$1').replace(/,/g,'.');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const BADGES=[
+  {id:"first",e:"🌱",n:"First sale",d:"First correct answer"},
+  {id:"streak5",e:"🔥",n:"Hot streak",d:"5 correct in a row"},
+  {id:"streak10",e:"🚀",n:"Unstoppable",d:"10 correct in a row"},
+  {id:"perfect",e:"💎",n:"Flawless deal",d:"A floor without mistakes"},
+  {id:"allBasis",e:"🧩",n:"Window shopping tour",d:"All floors as Window Shopper"},
+  {id:"profi",e:"🏆",n:"Manager material",d:"A floor completed as Store Manager"},
+  {id:"xp500",e:"⭐",n:"Gold card",d:"500 experience points"},
+  {id:"master",e:"👑",n:"Store owner",d:"All floors in all roles"}
+];
+const fresh={xp:0,level:"basis",done:{},badges:{},bestStreak:0};
+let state;try{state={...fresh,...JSON.parse(localStorage.getItem(CONFIG.storageKey)||"{}")}}catch(e){state={...fresh}}
+let streak=0, run=null;
+function save(){try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(state))}catch(e){}updateHud()}
+
+function lvlInfo(xp){const per=100;const l=Math.floor(xp/per)+1;return{l,pct:(xp%per)/per*100,name:CONFIG.levelNames[Math.min(l-1,CONFIG.levelNames.length-1)]}}
+function updateHud(){
+  const i=lvlInfo(state.xp);$("#lvl").textContent=i.l;$("#lvlBar").style.width=i.pct+"%";
+  $("#lvl").parentElement.title="Level "+i.l+" · "+i.name;
+  $("#xp").textContent=state.xp;$("#streak").textContent=streak;
+  $("#badgeCount").textContent=Object.keys(state.badges).length;renderBadges();
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
+function confetti(n=60){const c=["#0e5a4c","#b8902f","#8c2f39","#e9d9a6","#2f7d6d"];for(let i=0;i<n;i++){const d=document.createElement("i");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=pick(c);d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
+function award(id){if(state.badges[id])return;state.badges[id]=Date.now();const b=BADGES.find(x=>x.id===id);toast("New badge: "+b.e+" "+b.n);confetti(40);save()}
+
+function renderStart(){
+  document.title=CONFIG.title+" · Practice";
+  $("#brand").innerHTML=esc(CONFIG.title)+"<small>"+esc(CONFIG.subject)+"</small>";
+  $("#eyebrow").textContent=CONFIG.subject;$("#title").textContent=CONFIG.title;$("#intro").textContent=CONFIG.intro;
+  $("#roundLen").textContent=CONFIG.roundLength;
+  $("#footer").textContent=CONFIG.teacher+" · "+CONFIG.subject;
+  $("#levels").innerHTML=Object.entries(CONFIG.levels).map(([k,v])=>`<button class="level ${state.level===k?'active':''}" data-l="${k}"><b>${v.icon} ${esc(v.name)}</b><span>${esc(v.text)} · +${v.xp} XP</span></button>`).join("");
+  document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{state.level=b.dataset.l;save();renderStart()});
+  $("#missions").innerHTML=CONFIG.missions.map(m=>{const p=state.done[m.id+"-"+state.level]||0;return `<button class="mission" data-m="${m.id}"><span class="mIcon">${m.icon}<em class="floor">${esc(m.floor||"")}</em></span><span><b>${esc(m.title)}</b><small>${esc(m.sub||"")}</small></span><span class="ring" style="--p:${p}" data-t="${p}%"></span></button>`}).join("");
+  document.querySelectorAll(".mission").forEach(b=>b.onclick=()=>startMission(b.dataset.m));
+  $("#cheatTitle").textContent="Customer Service Desk · Cheat sheet";
+  $("#cheat").innerHTML=CONFIG.cheatsheet.map(s=>`<h3>${esc(s.title)}</h3><table>${s.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("");
+  updateHud();
+}
+function renderBadges(){$("#badges").innerHTML=BADGES.map(b=>`<div class="badge ${state.badges[b.id]?'':'locked'}"><div class="e">${b.e}</div><b>${b.n}</b><small>${b.d}</small></div>`).join("")}
+
+function startMission(id){
+  const m=CONFIG.missions.find(x=>x.id===id);const pool=m[state.level]||[];
+  run={m,qs:shuffle(pool).slice(0,CONFIG.roundLength),i:0,results:[],tries:0,hint:false};
+  $("#game").hidden=false;showQ();$("#game").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function header(){const lv=CONFIG.levels[state.level];return `<div class="gameHead"><div><div class="meta"><span class="lift">▲ ${esc(run.m.floor||"")}</span>${esc(lv.name)} · Task ${run.i+1} of ${run.qs.length}</div><h2>${esc(run.m.title)}</h2></div><button class="btn ghost" id="quit">✕ Quit</button></div><div class="dots">${run.qs.map((_,k)=>`<i class="${k<run.i?(run.results[k]?'ok':'bad'):k===run.i?'now':''}"></i>`).join("")}</div>`}
+const TYPE={gap:"Fill the gap",choice:"Multiple choice",truefalse:"True or false?",sort:"Put in order"};
+function showQ(){
+  const q=run.qs[run.i];run.tries=0;run.hint=false;run.sel=null;
+  let body="";
+  if(q.type==="gap"){const parts=esc(q.q).split("___");body=`<div class="prompt">${parts[0]}<input class="blank" id="ans" autocomplete="off" aria-label="Answer">${parts[1]||""}</div>`}
+  else if(q.type==="choice"){run.order=shuffle(q.options.map((o,k)=>k));body=`<div class="prompt">${esc(q.q)}</div><div class="choices">${run.order.map(k=>`<button class="choice" data-k="${k}">${esc(q.options[k])}</button>`).join("")}</div>`}
+  else if(q.type==="truefalse"){body=`<div class="prompt">${esc(q.q)}</div><div class="choices"><button class="choice" data-k="1">✔ True</button><button class="choice" data-k="0">✘ False</button></div>`}
+  else if(q.type==="sort"){run.cur=shuffle(q.items);if(run.cur.join()===q.items.join())run.cur.reverse();body=`<div class="prompt">${esc(q.q)}</div><div class="sortList" id="sortList"></div>`}
+  $("#game").innerHTML=header()+`<div class="promptCard"><span class="typeTag">${TYPE[q.type]}</span>${body}</div><div class="feedback" id="fb"></div><div class="actions"><button class="btn" id="hintBtn">💡 Hint</button><button class="btn primary" id="check">Check</button></div>`;
+  $("#quit").onclick=()=>{$("#game").hidden=true;renderStart()};
+  $("#hintBtn").onclick=()=>{run.hint=true;fb("info","💡 "+esc(q.hint||"Read the task again carefully."))};
+  $("#check").onclick=check;
+  if(q.type==="gap"){const a=$("#ans");a.focus();a.onkeydown=e=>{if(e.key==="Enter")check()}}
+  if(q.type==="choice"||q.type==="truefalse")document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");run.sel=+b.dataset.k});
+  if(q.type==="sort")drawSort();
+}
+function drawSort(){$("#sortList").innerHTML=run.cur.map((t,k)=>`<div class="sortItem"><b>${k+1}.</b><span>${esc(t)}</span><button data-k="${k}" data-d="-1" aria-label="move up">▲</button><button data-k="${k}" data-d="1" aria-label="move down">▼</button></div>`).join("");
+  document.querySelectorAll(".sortItem button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=k+ +b.dataset.d;if(j<0||j>=run.cur.length)return;[run.cur[k],run.cur[j]]=[run.cur[j],run.cur[k]];drawSort()})}
+function fb(cls,html){const el=$("#fb");el.className="feedback "+cls;el.innerHTML=html}
+function isRight(q){
+  if(q.type==="gap"){const v=norm($("#ans").value);if(!v)return null;return q.a.some(x=>norm(x)===v)}
+  if(q.type==="choice"){if(run.sel===null)return null;return run.sel===q.a}
+  if(q.type==="truefalse"){if(run.sel===null)return null;return (run.sel===1)===q.a}
+  if(q.type==="sort")return run.cur.join("|")===q.items.join("|");
+}
+function solution(q){return q.type==="gap"?q.a[0]:q.type==="choice"?q.options[q.a]:q.type==="truefalse"?(q.a?"True":"False"):q.items.join(" → ")}
+function check(){
+  const q=run.qs[run.i];const r=isRight(q);
+  if(r===null){fb("info","Please type or choose an answer first.");return}
+  run.tries++;
+  if(r){
+    streak++;state.bestStreak=Math.max(state.bestStreak,streak);
+    let gain=CONFIG.levels[state.level].xp;if(run.tries>1||run.hint)gain=Math.round(gain/2);if(streak>=3)gain+=5;
+    state.xp+=gain;run.results[run.i]=run.tries===1;
+    fb("ok",pick(CONFIG.rightMsgs)+` <span style="float:right">+${gain} XP${streak>=3?" · 🔥 Streak!":""}</span><small>${esc(q.explain||"")}</small>`);
+    award("first");if(streak>=5)award("streak5");if(streak>=10)award("streak10");if(state.xp>=500)award("xp500");
+    $("#xp").parentElement.classList.remove("pop");void $("#xp").offsetWidth;$("#xp").parentElement.classList.add("pop");
+    save();next();
+  }else{
+    streak=0;updateHud();
+    if(run.tries<2){fb("bad",esc(pick(CONFIG.wrongMsgs))+`<small>💡 ${esc(q.hint||"")}</small>`);
+      if(q.type==="choice"||q.type==="truefalse"){document.querySelectorAll(".choice.sel").forEach(b=>{b.classList.add("wrong");b.classList.remove("sel")});run.sel=null}}
+    else{run.results[run.i]=false;fb("bad",`The answer is: <b>${esc(solution(q))}</b><small>${esc(q.explain||"")}</small>`);
+      if(q.type==="choice"||q.type==="truefalse")document.querySelectorAll(".choice").forEach(b=>{const k=+b.dataset.k;if(q.type==="choice"?k===q.a:(k===1)===q.a)b.classList.add("right")});
+      next()}
+  }
+}
+function next(){const b=$("#check");b.textContent=run.i+1<run.qs.length?"Next →":"Results";$("#hintBtn").hidden=true;
+  b.onclick=()=>{run.i++;run.i<run.qs.length?showQ():finish()};b.focus()}
+function finish(){
+  const ok=run.results.filter(Boolean).length,n=run.qs.length,pct=Math.round(ok/n*100);
+  const key=run.m.id+"-"+state.level;state.done[key]=Math.max(state.done[key]||0,pct);
+  if(pct===100)award("perfect");if(state.level==="profi"&&pct>=60)award("profi");
+  if(CONFIG.missions.every(m=>(state.done[m.id+"-basis"]||0)>=60))award("allBasis");
+  if(CONFIG.missions.every(m=>Object.keys(CONFIG.levels).every(l=>(state.done[m.id+"-"+l]||0)>=60)))award("master");
+  save();const stars=pct>=90?3:pct>=60?2:pct>=30?1:0;if(stars>=2)confetti();
+  const msg=stars===3?"Outstanding!":stars===2?"Well done!":stars===1?"A good start – practise again!":"Don't give up – check the cheat sheet and try again.";
+  $("#game").innerHTML=`<div class="result"><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><h2>${msg}</h2><p>${ok} von ${n} correct at the first attempt · Level ${lvlInfo(state.xp).l} (${esc(lvlInfo(state.xp).name)})</p><div class="actions"><button class="btn primary" id="again">↻ Try again</button><button class="btn" id="back">Other floor</button></div></div>`;
+  $("#again").onclick=()=>startMission(run.m.id);$("#back").onclick=()=>{$("#game").hidden=true;renderStart();$("#missionSection").scrollIntoView({behavior:"smooth"})};
+}
+$("#cheatBtn").onclick=()=>{const s=$("#cheatSection");s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({behavior:"smooth"})};
+$("#resetBtn").onclick=()=>{if(confirm("Really delete all your progress on this page?")){state={...fresh};streak=0;save();renderStart()}};
+renderStart();
+</script>
+</body>
+</html>
