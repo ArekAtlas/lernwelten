@@ -28,6 +28,10 @@ kbd{font:600 11px var(--f);background:#0006;border:1px solid #fff3;border-radius
 .mbar{width:92px;height:7px;background:#000a;border:1px solid #fff2;border-radius:4px;overflow:hidden;margin-top:4px}
 .mbar i{display:block;height:100%;width:50%;background:var(--tl);transition:width .6s}
 .mbar.t i{background:var(--blu)}
+.mbar.h i{background:var(--red)}
+.scene-edit{position:absolute;left:10px;bottom:10px;background:#14161bdd;border:1px solid var(--or);color:var(--or);border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;z-index:2}
+#world.hurt{animation:hurt .4s}
+@keyframes hurt{30%{filter:brightness(1.6) sepia(1) hue-rotate(-40deg) saturate(4)}}
 .hud-r{display:flex;gap:6px}
 .hbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 9px 4px;min-width:52px}
 .hbtn svg{width:20px;height:20px}

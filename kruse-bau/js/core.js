@@ -58,7 +58,7 @@ function updHUD() {
   $("#xpText").textContent = nx ? `${S.xp} XP · nächster Rang ab ${fmt(nx[1], 0)}` : `${S.xp} XP · höchster Rang`;
   $("#hMoney").textContent = eur(S.money);
   $("#hWage").textContent = eur(S.wage);
-  $("#hRep").style.width = S.rep + "%"; $("#hTrust").style.width = S.trust + "%";
+  $("#hRep").style.width = S.rep + "%"; $("#hHp").style.width = Math.max(0, S.hp ?? 100) + "%"; $("#hTrust").style.width = S.trust + "%";
   const un = S.msgs.filter((m) => !m.read).length; $("#unread").hidden = !un; $("#unread").textContent = un;
 }
 function toast(html, cls = "", ms = 3600) { const t = h("div", { class: "toast " + cls, html }); $("#toasts").append(t); setTimeout(() => t.remove(), ms); }

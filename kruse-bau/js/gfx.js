@@ -1,7 +1,7 @@
 /* Engelshove Bau – Grafik: Stadtkarte, Sprites, Porträts, Innenräume (alles prozedurale Pixel-Art) */
 "use strict";
 const G = (() => {
-  const TS = 16, MW = 64, MH = 44;
+  const TS = 16, MW = 96, MH = 62;
   const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const R = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
   function sh(hex, a) { // a: -1..1 abdunkeln/aufhellen
@@ -18,7 +18,7 @@ const G = (() => {
   const setT = (x, y, t) => { if (x >= 0 && y >= 0 && x < MW && y < MH) tiles[y * MW + x] = t; };
   const fill = (x0, y0, x1, y1, t) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) setT(x, y, t); };
   const sol = (x0, y0, x1, y1, v = 1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (x >= 0 && y >= 0 && x < MW && y < MH) solid[y * MW + x] = v; };
-  const HR = [11, 27], VR = [14, 38, 54];
+  const HR = [11, 27, 45], VR = [14, 38, 54, 72];
 
   // Orte: Gebäude (Kacheln), Tür, Auslöser
   const LOCS = {
@@ -36,6 +36,10 @@ const G = (() => {
     agentur:   { name: "Agentur für Arbeit", b: [48, 15, 5, 8], roof: "#3c5a8a", kind: "flat", door: [50, 22], trig: [50, 23], sign: "AGENTUR" },
     gericht:   { name: "Arbeitsgericht", b: [57, 15, 7, 8], roof: "#7a7266", kind: "flat", door: [60, 22], trig: [60, 23], sign: "ARBEITSGERICHT" },
     baustelle: { name: "Baustelle", b: null, door: null, trig: [27, 32], sign: "" },
+    cafe:      { name: "Café Mörtel", b: [65, 16, 6, 6], roof: "#6a4a32", kind: "tile", door: [67, 21], trig: [67, 22], sign: "CAFÉ MÖRTEL" },
+    spielothek:{ name: "Spielothek", b: [65, 31, 6, 6], roof: "#4a2a5a", kind: "flat", door: [67, 36], trig: [67, 37], sign: "SPIELOTHEK" },
+    baustoff:  { name: "Baustoffhandel", b: [75, 2, 12, 6], roof: "#5a6a3a", kind: "flat", door: [80, 7], trig: [80, 8], sign: "BAUSTOFFE ORTMANN" },
+    krankenhaus:{ name: "Krankenhaus", b: [75, 15, 14, 8], roof: "#c8c8c0", kind: "flat", door: [81, 22], trig: [81, 23], sign: "KRANKENHAUS" },
   };
 
   function buildMap() {
@@ -58,22 +62,24 @@ const G = (() => {
     // Gebäude
     Object.values(LOCS).forEach((L) => { if (L.b) { const [x, y, w, h] = L.b; fill(x, y, x + w - 1, y + h - 1, BL); sol(x, y, x + w - 1, y + h - 1); } });
     // Wege zu Türen
-    [[6, 8, 6, 9], [21, 8, 21, 9], [31, 8, 31, 9], [6, 23, 6, 25], [44, 21, 44, 25], [50, 23, 50, 25], [60, 23, 60, 25]].forEach(([a, b, c, d]) => fill(a, b, c, d, PA));
+    [[6, 8, 6, 9], [21, 8, 21, 9], [31, 8, 31, 9], [6, 23, 6, 25], [44, 21, 44, 25], [50, 23, 50, 25], [60, 23, 60, 25], [67, 22, 67, 25], [67, 37, 67, 43], [80, 8, 80, 9], [81, 23, 81, 25]].forEach(([a, b, c, d]) => fill(a, b, c, d, PA));
     // Parkplatz Autohaus
     fill(41, 7, 52, 9, PK); sol(42, 8, 42, 9); sol(44, 8, 44, 9); sol(48, 8, 48, 9); sol(50, 8, 50, 9);
-    // Teich
-    fill(44, 34, 50, 39, WA); sol(44, 34, 50, 39);
+    // Teiche
+    fill(44, 34, 50, 39, WA); sol(44, 34, 50, 39); fill(22, 51, 31, 56, WA); sol(22, 51, 31, 56);
+    // Lagerplatz Baustoffhandel
+    sol(88, 2, 89, 3); sol(91, 2, 92, 3); sol(88, 6, 89, 7); sol(91, 6, 94, 7);
     // Häuser
     HOUSES.forEach(([x, y, w, h]) => { fill(x, y, x + w - 1, y + h - 1, BL); sol(x, y, x + w - 1, y + h - 1); });
     // Bäume
     TREES.length = 0;
     const r = rng(7);
     const tryTree = (x, y) => { if (ti(x, y) === GR && !solid[y * MW + x] && ![[0,1],[1,0],[0,-1],[-1,0]].some(([dx,dy]) => ti(x+dx,y+dy) === PA)) { TREES.push([x, y]); solid[y * MW + x] = 1; } };
-    for (let i = 0; i < 260; i++) { const x = Math.floor(r() * MW), y = Math.floor(r() * MH); if (r() < 0.55) tryTree(x, y); }
+    for (let i = 0; i < 560; i++) { const x = Math.floor(r() * MW), y = Math.floor(r() * MH); if (r() < 0.55) tryTree(x, y); }
     // Spawn-Zone frei halten
     [[6, 9], [7, 9], [5, 9], [9, 9], [10, 9]].forEach(([x, y]) => { solid[y * MW + x] = 0; const k = TREES.findIndex((t) => t[0] === x && t[1] === y); if (k >= 0) TREES.splice(k, 1); });
   }
-  const HOUSES = [[58, 2, 5, 5], [1, 31, 5, 4], [7, 31, 5, 4], [1, 37, 5, 5], [7, 38, 5, 4], [58, 31, 5, 5], [58, 38, 5, 4], [41, 41, 4, 2], [8, 15, 0, 0]].filter((h) => h[2] > 0);
+  const HOUSES = [[58, 2, 5, 5], [1, 31, 5, 4], [7, 31, 5, 4], [1, 37, 5, 5], [7, 38, 5, 4], [58, 31, 5, 5], [58, 38, 5, 4], [41, 41, 4, 2], [64, 2, 6, 5], [58, 49, 5, 4], [64, 50, 5, 5], [76, 31, 6, 5], [84, 31, 6, 5], [76, 38, 6, 4], [86, 38, 6, 4], [77, 49, 6, 5], [86, 50, 6, 5], [1, 49, 5, 5], [7, 50, 5, 4], [42, 49, 5, 4], [48, 52, 4, 5], [90, 16, 5, 5], [1, 56, 5, 4], [58, 56, 6, 4]];
   const TREES = [];
 
   let MAPC = null;
@@ -119,6 +125,10 @@ const G = (() => {
     drawTruck(c, 31 * TS, 20 * TS, "#e0e0dc", true); drawContainer(c, 19 * TS, 23 * TS, "#3a6a8a"); drawPallet(c, 23 * TS, 23 * TS); drawPallet(c, 24 * TS, 23 * TS);
     drawContainer(c, 34 * TS, 23 * TS, "#8a5a2a", true);
     R(c, 26 * TS + 2, 21 * TS + 4, 28, 6, "#6a4a2a"); R(c, 26 * TS + 2, 21 * TS + 10, 2, 4, "#4a321c"); R(c, 26 * TS + 26, 21 * TS + 10, 2, 4, "#4a321c");
+    // Baustoffhandel: Lagerplatz
+    [[88, 2], [91, 2], [88, 6], [91, 6], [93, 6]].forEach(([x, y], i) => { drawPallet(c, x * TS, y * TS, i % 2 === 0); drawPallet(c, x * TS + 16, y * TS, i % 2 === 1); drawPallet(c, x * TS, y * TS + 16, true); drawPallet(c, x * TS + 16, y * TS + 16, false); });
+    // Krankenhaus: Landeplatz (H)
+    { const hx = 84 * TS, hy = 16 * TS + 6; c.fillStyle = "#3a6a4a"; c.beginPath(); c.arc(hx + 14, hy + 14, 14, 0, 7); c.fill(); c.fillStyle = "#fff"; c.fillRect(hx + 7, hy + 5, 3, 18); c.fillRect(hx + 18, hy + 5, 3, 18); c.fillRect(hx + 7, hy + 12, 14, 3); }
     // Teich-Rand, Parkbänke
     R(c, 44 * TS - 2, 34 * TS - 2, 7 * TS + 4, 2, "#7a7466"); R(c, 44 * TS - 2, 40 * TS, 7 * TS + 4, 2, "#7a7466");
     // Autohaus-Parkplatz Autos
@@ -348,37 +358,51 @@ const G = (() => {
   const chair = (c, x, y, col = "#3a3f48") => { R(c, x, y, 14, 4, col); R(c, x, y - 14, 3, 14, col); R(c, x + 1, y + 4, 2, 10, "#222"); R(c, x + 11, y + 4, 2, 10, "#222"); };
   const sky = (c, h = 60) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#7ab0d8"); g.addColorStop(1, "#c8dce6"); c.fillStyle = g; c.fillRect(0, 0, 320, h); };
 
+
+  /* ---------------- Möbel (einrichtbare Wohnung) ---------------- */
+  const FURN = {
+    teppich: { n: "Teppich", w: 110, h: 22, under: true, opt: true, def: [100, 150], draw(c, x, y) { R(c, x, y, 110, 22, "#7a3a3a"); R(c, x + 4, y + 3, 102, 16, "#9a4a42"); for (let i = 8; i < 104; i += 12) R(c, x + i, y + 8, 6, 6, "#c8a060"); } },
+    bett: { n: "Bett", w: 74, h: 46, spot: "bett", def: [6, 96], draw(c, x, y, st) { const nice = st.owned.includes("bett2"); box(c, x, y + 16, 74, 30, nice ? "#3a4a6a" : "#6a6a72"); R(c, x + 2, y + 10, 72, 12, nice ? "#e8e4dc" : "#c8c4bc"); R(c, x + 2, y + 8, 22, 10, "#f4f2ec"); if (nice) R(c, x, y + 2, 4, 44, "#5a4030"); } },
+    nachttisch: { n: "Nachttisch mit Handy", w: 20, h: 38, spot: "handy", def: [82, 104], draw(c, x, y, st) { box(c, x, y + 12, 20, 26, "#7a5a3c"); R(c, x + 4, y + 6, 10, 6, st.owned.includes("phone2") ? "#1a2a3a" : "#222"); R(c, x + 5, y + 7, 8, 4, "#5ac"); R(c, x + 12, y + 4, 6, 5, "#c03a30"); } },
+    tisch: { n: "Küchentisch", w: 104, h: 38, spot: "tisch", def: [118, 106], draw(c, x, y) { desk(c, x + 14, y + 6, 74, "#8a6a4a"); R(c, x + 32, y, 22, 6, "#f4f2ec"); R(c, x + 34, y + 1, 18, 1, "#999"); R(c, x + 34, y + 3, 14, 1, "#999"); chair(c, x, y + 24); chair(c, x + 92, y + 24); } },
+    schreibtisch: { n: "Schreibtisch mit Laptop", w: 56, h: 48, spot: "laptop", def: [232, 96], draw(c, x, y) { desk(c, x, y + 16, 56, "#5a5048"); box(c, x + 14, y, 26, 16, "#2a2e36"); R(c, x + 16, y + 2, 22, 12, "#3a6a8a"); } },
+    schrank: { n: "Kleiderschrank", w: 28, h: 108, spot: "schrank", def: [292, 40], draw(c, x, y) { box(c, x, y, 28, 108, "#7a5a3c"); R(c, x + 13, y + 4, 1, 100, "#4a3828"); R(c, x + 8, y + 50, 2, 6, "#e0c060"); R(c, x + 17, y + 50, 2, 6, "#e0c060"); } },
+    karton: { n: "Schuhkarton", w: 30, h: 22, spot: "karton", def: [244, 146], draw(c, x, y) { box(c, x, y + 6, 30, 16, "#c8a878"); R(c, x, y + 6, 30, 3, "#a8885a"); R(c, x + 6, y, 8, 7, "#f4f2ec"); R(c, x + 16, y + 1, 8, 6, "#f4f2ec"); } },
+    tv: { n: "Fernseher", w: 44, h: 36, wall: true, opt: true, spot: "tv", def: [16, 58], draw(c, x, y) { box(c, x, y, 44, 28, "#18181c"); R(c, x + 2, y + 2, 40, 24, "#2a4a6a"); R(c, x + 4, y + 4, 20, 2, "#6ab"); R(c, x + 20, y + 28, 4, 8, "#222"); } },
+    konsole: { n: "Spielkonsole", w: 20, h: 6, wall: true, opt: true, def: [30, 92], draw(c, x, y) { R(c, x, y + 2, 20, 4, "#222"); R(c, x + 12, y, 6, 2, "#5ac"); } },
+    sofa: { n: "Sofa", w: 70, h: 30, opt: true, sit: true, spot: "sofa", def: [20, 146], draw(c, x, y) { box(c, x, y + 6, 70, 24, "#8a3a3a"); R(c, x + 2, y, 66, 10, "#a04848"); R(c, x + 2, y + 10, 66, 2, "#6a2a2a"); } },
+    pflanze: { n: "Zimmerpflanze", w: 18, h: 24, opt: true, def: [278, 140], draw(c, x, y) { plant(c, x + 2, y + 14); } },
+    poster: { n: "Poster", w: 34, h: 30, wall: true, opt: true, def: [62, 20], draw(c, x, y) { poster(c, x, y, 34, 30, "#2a3a5a", "BAU"); } },
+    lampe: { n: "Stehlampe", w: 18, h: 58, opt: true, def: [216, 54], draw(c, x, y) { R(c, x + 8, y + 6, 2, 52, "#333"); R(c, x, y, 18, 8, "#e8d25a"); R(c, x + 4, y + 56, 10, 2, "#333"); } },
+    regal: { n: "Bücherregal", w: 38, h: 46, opt: true, def: [60, 52], draw(c, x, y) { shelf(c, x, y, 38, 46); } },
+    neon: { n: "Neon-Schild (Glücksrad-Gewinn)", w: 66, h: 16, wall: true, opt: true, def: [230, 20], draw(c, x, y) { R(c, x, y, 66, 16, "#1a1020"); c.font = "8px Silkscreen, monospace"; c.textBaseline = "top"; c.fillStyle = "#ff5ad0"; c.fillText("FEIERABEND", x + 4, y + 4); } },
+    trockenwand: { n: "Trockenbau-Raumteiler (selbst gebaut)", w: 44, h: 92, opt: true, def: [204, 64], draw(c, x, y) { R(c, x, y, 44, 92, OL); R(c, x + 2, y + 2, 40, 88, "#ecebe6"); R(c, x + 2, y + 2, 40, 3, "#fff"); for (let k = 14; k < 92; k += 20) R(c, x + 21, y + k, 2, 1, "#b8b6b0"); R(c, x, y + 88, 44, 4, "#9a9890"); } },
+    aquarium: { n: "Aquarium (Glücksrad-Gewinn)", w: 40, h: 40, opt: true, def: [60, 112], draw(c, x, y) { R(c, x + 4, y + 24, 32, 16, "#4a3828"); box(c, x, y, 40, 26, "#2a6a9a"); R(c, x + 6, y + 10, 6, 3, "#f2a33a"); R(c, x + 22, y + 16, 5, 3, "#e0574a"); R(c, x + 2, y + 2, 36, 3, "#8ac"); } },
+  };
+  const OPT_FURN = { tv: "tv", konsole: "konsole", sofa: "sofa", pflanze: "pflanze", poster: "poster", lampe: "lampe", regal: "regal", teppich: "teppich", neon: "neon", trockenwand: "trockenwand", aquarium: "aquarium" };
+  function furnList(st) {
+    const l = ["teppich", "bett", "nachttisch", "tisch", "schreibtisch", "schrank", "karton", "tv", "konsole", "sofa", "pflanze", "poster", "lampe", "regal", "neon", "trockenwand", "aquarium"];
+    return l.filter((id) => { if (id === "karton") return !!st.flags.karton; if (OPT_FURN[id]) return st.owned.includes(id) && !(st.stored || []).includes(id); return true; });
+  }
+  function furnPos(st, id) { return (st.furn && st.furn[id]) || FURN[id].def; }
+
   const ROOMS = {
     wohnung: {
       title: "Adems Wohnung", slots: { a: [178, 160] },
-      spots: { bett: [8, 96, 70, 50], handy: [82, 104, 20, 18], tisch: [132, 108, 74, 34], laptop: [232, 92, 56, 30], karton: [240, 140, 34, 20], schrank: [292, 40, 28, 108], tuer: [104, 28, 26, 72], tv: [16, 58, 44, 30] },
+      spots: {},
+      getSpots(st) {
+        const out = { tuer: [104, 28, 26, 72] };
+        furnList(st).forEach((id) => { const F = FURN[id]; if (!F.spot) return; const [x, y] = furnPos(st, id); out[F.spot] = [x, y, F.w, F.h]; });
+        return out;
+      },
       draw(c, st) {
-        wall(c, "#d8cbb0"); floor(c, "#9a6a42", "wood");
+        wall(c, st.flags.wallCol || "#d8cbb0"); floor(c, "#9a6a42", "wood");
         windowV(c, 150, 16, 70, 56);
         box(c, 104, 28, 26, 72, "#7a5a3c"); R(c, 124, 62, 3, 3, "#e0c060");
-        // Bett
-        const nice = st.owned.includes("bett2");
-        box(c, 6, 112, 74, 30, nice ? "#3a4a6a" : "#6a6a72"); R(c, 8, 106, 72, 12, nice ? "#e8e4dc" : "#c8c4bc"); R(c, 8, 104, 22, 10, "#f4f2ec"); if (nice) R(c, 6, 98, 4, 44, "#5a4030");
-        // Nachttisch + Handy
-        box(c, 82, 116, 20, 26, "#7a5a3c"); R(c, 86, 110, 10, 6, st.owned.includes("phone2") ? "#1a2a3a" : "#222"); R(c, 87, 111, 8, 4, "#5ac");
-        // Wecker
-        R(c, 94, 108, 6, 5, "#c03a30");
-        // Tisch
-        desk(c, 132, 112, 74, "#8a6a4a"); R(c, 150, 106, 22, 6, "#f4f2ec"); R(c, 152, 107, 18, 1, "#999"); R(c, 152, 109, 14, 1, "#999");
-        chair(c, 118, 130); chair(c, 210, 130);
-        // Laptop-Schreibtisch
-        desk(c, 232, 112, 56, "#5a5048"); box(c, 246, 96, 26, 16, "#2a2e36"); R(c, 248, 98, 22, 12, "#3a6a8a");
-        if (st.flags.karton) { box(c, 244, 146, 30, 16, "#c8a878"); R(c, 244, 146, 30, 3, "#a8885a"); R(c, 250, 140, 8, 7, "#f4f2ec"); R(c, 260, 141, 8, 6, "#f4f2ec"); }
-        // Schrank
-        box(c, 292, 40, 28, 108, "#7a5a3c"); R(c, 305, 44, 1, 100, "#4a3828"); R(c, 300, 90, 2, 6, "#e0c060"); R(c, 309, 90, 2, 6, "#e0c060");
-        // Upgrades
-        if (st.owned.includes("tv")) { box(c, 16, 58, 44, 28, "#18181c"); R(c, 18, 60, 40, 24, "#2a4a6a"); R(c, 20, 62, 20, 2, "#6ab"); R(c, 36, 86, 4, 8, "#222"); }
-        if (st.owned.includes("sofa")) { box(c, 20, 146, 70, 24, "#8a3a3a"); R(c, 22, 140, 66, 10, "#a04848"); R(c, 22, 150, 66, 2, "#6a2a2a"); }
-        if (st.owned.includes("pflanze")) plant(c, 280, 152);
-        if (st.owned.includes("poster")) poster(c, 62, 20, 34, 30, "#2a3a5a", "BAU");
-        if (st.owned.includes("konsole")) { R(c, 30, 92, 20, 4, "#222"); R(c, 42, 90, 6, 2, "#5ac"); }
-        if (st.owned.includes("lampe")) { R(c, 224, 60, 2, 52, "#333"); R(c, 216, 54, 18, 8, "#e8d25a"); }
-        if (st.owned.includes("regal")) shelf(c, 60, 52, 38, 46);
+        const L = furnList(st);
+        L.filter((id) => FURN[id].under).forEach((id) => { const [x, y] = furnPos(st, id); FURN[id].draw(c, x, y, st); });
+        L.filter((id) => FURN[id].wall && !FURN[id].under).forEach((id) => { const [x, y] = furnPos(st, id); FURN[id].draw(c, x, y, st); });
+        L.filter((id) => !FURN[id].wall && !FURN[id].under).sort((p, q) => (furnPos(st, p)[1] + FURN[p].h) - (furnPos(st, q)[1] + FURN[q].h)).forEach((id) => { const [x, y] = furnPos(st, id); FURN[id].draw(c, x, y, st); });
       }
     },
     betriebshof: {
@@ -397,7 +421,7 @@ const G = (() => {
     },
     baustelle: {
       title: "Baustelle Neubau Mühlenweg", slots: { a: [60, 160], b: [110, 164], c: [160, 162], d: [212, 164], e: [262, 160] },
-      spots: { mischer: [262, 86, 50, 40], container: [8, 64, 70, 40] },
+      spots: { mischer: [262, 86, 50, 40], container: [8, 64, 70, 40], mauer: [136, 84, 66, 24], innen: [188, 48, 30, 34], kran: [24, 0, 14, 100] },
       draw(c) {
         sky(c, 80);
         // Rohbau
@@ -540,9 +564,64 @@ const G = (() => {
         R(c, 20, 120, 160, 6, "#5a4030");
       }
     },
+
+    spielothek: {
+      title: "Spielothek „Goldene Kelle“", slots: { a: [292, 160] },
+      spots: { slots: [10, 50, 64, 80], blackjack: [86, 112, 96, 46], poker: [196, 54, 40, 64], rad: [244, 14, 70, 74], pferde: [92, 12, 120, 56], schutz: [6, 20, 70, 28] },
+      draw(c) {
+        R(c, 0, 0, 320, 100, "#241a30"); for (let y = 6; y < 100; y += 8) R(c, 0, y, 320, 1, "#2c2038"); R(c, 0, 96, 320, 4, "#140e1c");
+        R(c, 0, 100, 320, 80, "#3a1a2a"); for (let i = 0; i < 300; i++) R(c, (i * 97) % 320, 100 + (i * 53) % 80, 2, 2, i % 3 ? "#4a2238" : "#5a2a40");
+        box(c, 6, 20, 70, 28, "#f4f2ec"); c.font = "8px Silkscreen, monospace"; c.textBaseline = "top"; c.fillStyle = "#222"; c.fillText("SPIELERSCHUTZ", 10, 23); c.fillText("AB 18  LIMIT!", 10, 35);
+        for (let i = 0; i < 3; i++) { const x = 10 + i * 22; box(c, x, 54, 20, 76, "#6a2a6a"); R(c, x + 3, 62, 14, 14, "#111"); R(c, x + 5, 65, 10, 8, ["#e0c040", "#40c0e0", "#e05050"][i]); R(c, x + 3, 84, 14, 3, "#e0c040"); R(c, x + 17, 70, 3, 14, "#aaa"); }
+        box(c, 92, 12, 120, 56, "#111"); R(c, 96, 16, 112, 48, "#1a4a2a"); for (let i = 0; i < 5; i++) { R(c, 96, 20 + i * 9, 112, 1, "#2a6a3a"); R(c, 110 + i * 17, 21 + i * 9, 8, 5, ["#c03a30", "#2a5aa0", "#e0b020", "#f4f2ec", "#5a3a2a"][i]); }
+        c.fillStyle = "#e0c040"; c.fillText("PFERDEWETTEN", 120, 4);
+        const wx = 279, wy = 50; for (let i = 0; i < 12; i++) { c.fillStyle = ["#e05050", "#e0c040", "#40a0e0", "#50c070"][i % 4]; c.beginPath(); c.moveTo(wx, wy); c.arc(wx, wy, 32, i / 12 * 6.283, (i + 1) / 12 * 6.283); c.fill(); }
+        R(c, wx - 3, wy - 3, 6, 6, "#fff"); R(c, wx - 2, 12, 4, 8, "#fff");
+        box(c, 196, 54, 40, 64, "#2a3a6a"); R(c, 200, 60, 32, 22, "#0a1a3a"); for (let i = 0; i < 5; i++) R(c, 202 + i * 6, 66, 5, 8, "#f4f2ec");
+        c.fillStyle = "#0a4a2a"; c.beginPath(); c.ellipse(134, 136, 50, 20, 0, 0, 7); c.fill(); c.strokeStyle = "#6a4a2a"; c.lineWidth = 3; c.stroke(); R(c, 120, 128, 8, 11, "#f4f2ec"); R(c, 132, 130, 8, 11, "#f4f2ec");
+      }
+    },
+    baustoff: {
+      title: "Baustoffe Ortmann", slots: { a: [214, 136] },
+      spots: { regal: [8, 26, 130, 82], palette: [236, 120, 78, 48], theke: [150, 112, 120, 22] },
+      draw(c) {
+        wall(c, "#c8c0a8"); floor(c, "#8a8478", "tile");
+        for (let r = 0; r < 3; r++) { R(c, 8, 40 + r * 26, 130, 3, "#5a5f66"); for (let i = 0; i < 9; i++) R(c, 12 + i * 14, 26 + r * 26, 12, 14, ["#c0562f", "#d8d8d0", "#3a6a8a", "#e0b020", "#5a5a5a"][(i + r) % 5]); }
+        R(c, 8, 106, 130, 4, "#5a5f66");
+        R(c, 150, 112, 120, 10, OL); R(c, 151, 113, 118, 8, "#8a6a4a"); R(c, 154, 122, 112, 46, "#6a4a32");
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) R(c, 238 + i * 25, 128 + j * 18, 23, 16, j ? "#b04a2a" : "#c8b890");
+        R(c, 236, 162, 78, 6, "#7a5a32");
+        poster(c, 160, 20, 90, 34, "#5a6a3a", "WERKZEUG -10%");
+      }
+    },
+    cafe: {
+      title: "Café Mörtel", slots: { a: [54, 112], b: [150, 156], c: [218, 158], d: [286, 152] },
+      spots: { theke: [8, 70, 96, 40], tafel: [10, 16, 62, 40] },
+      draw(c) {
+        wall(c, "#e6d6bc"); floor(c, "#6a4a32", "wood");
+        box(c, 10, 16, 62, 40, "#2a2a2a"); c.font = "8px Silkscreen, monospace"; c.textBaseline = "top"; c.fillStyle = "#fff"; c.fillText("KAFFEE 2,80", 14, 22); c.fillText("KUCHEN 3,50", 14, 34);
+        windowV(c, 110, 14, 90, 50); windowV(c, 220, 14, 90, 50);
+        R(c, 8, 96, 96, 10, OL); R(c, 9, 97, 94, 8, "#8a5a3a"); R(c, 12, 106, 88, 50, "#6a3e28"); box(c, 20, 76, 26, 20, "#5a5a5a"); R(c, 26, 80, 14, 8, "#222");
+        [[150, 128], [218, 130], [286, 124]].forEach(([x, y]) => { c.fillStyle = OL; c.beginPath(); c.ellipse(x + 16, y, 20, 6, 0, 0, 7); c.fill(); c.fillStyle = "#c8a878"; c.beginPath(); c.ellipse(x + 16, y - 1, 19, 5, 0, 0, 7); c.fill(); R(c, x + 14, y + 4, 4, 24, "#3a2a1a"); R(c, x + 10, y - 6, 6, 5, "#f4f2ec"); });
+        plant(c, 296, 92);
+      }
+    },
+    krankenhaus: {
+      title: "Krankenhaus – Unfallchirurgie", slots: { a: [236, 150] },
+      spots: { bett: [16, 80, 140, 56], fenster: [180, 14, 110, 56], monitor: [160, 60, 30, 26] },
+      draw(c, st) {
+        wall(c, "#dce8e4"); floor(c, "#b8c8c4", "tile");
+        windowV(c, 180, 14, 110, 56);
+        box(c, 16, 104, 140, 30, "#e8ece8"); R(c, 18, 96, 136, 14, "#f4f6f4"); R(c, 20, 94, 30, 12, "#fff"); R(c, 14, 88, 4, 50, "#8a9a96"); R(c, 154, 96, 4, 42, "#8a9a96");
+        R(c, 30, 134, 4, 34, "#666"); R(c, 140, 134, 4, 34, "#666");
+        box(c, 160, 60, 30, 26, "#2a2e36"); R(c, 163, 63, 24, 18, "#0a2a1a"); for (let i = 0; i < 24; i += 2) R(c, 163 + i, 72 + Math.round(Math.sin(i) * 4), 2, 1, "#50e080");
+        R(c, 174, 86, 2, 70, "#888");
+        if (st && st.flags.inBed) { R(c, 28, 94, 14, 12, OL); R(c, 29, 96, 12, 9, "#e2b28e"); R(c, 29, 94, 12, 4, "#5a3a22"); R(c, 32, 99, 2, 1, "#111"); R(c, 37, 99, 2, 1, "#111"); R(c, 44, 100, 104, 12, "#9ab0c8"); R(c, 44, 100, 104, 2, "#b8cce0"); }
+      }
+    },
   };
 
   function drawRoom(c, id, st) { c.imageSmoothingEnabled = false; c.clearRect(0, 0, 320, 180); ROOMS[id].draw(c, st); }
 
-  return { TS, MW, MH, LOCS, tiles, solid, buildMap, renderMap, get MAPC() { return MAPC; }, drawWalker, drawCar, portrait, person, ROOMS, drawRoom, R, sh, rng, HR, VR };
+  return { FURN, furnList, furnPos, TS, MW, MH, LOCS, tiles, solid, buildMap, renderMap, get MAPC() { return MAPC; }, drawWalker, drawCar, portrait, person, ROOMS, drawRoom, R, sh, rng, HR, VR };
 })();

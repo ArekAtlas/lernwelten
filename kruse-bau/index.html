@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2314161b'/%3E%3Crect x='2' y='9' width='5' height='3' fill='%23c0562f'/%3E%3Crect x='8' y='9' width='6' height='3' fill='%23c0562f'/%3E%3Crect x='4' y='5' width='6' height='3' fill='%23c0562f'/%3E%3Crect x='11' y='5' width='3' height='3' fill='%23c0562f'/%3E%3Crect x='2' y='13' width='12' height='1' fill='%23f2a33a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;700&family=Silkscreen&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -21,6 +21,7 @@
     <div class="hud-m">
       <div class="stat"><small>Konto</small><b id="hMoney">0 €</b></div>
       <div class="stat"><small>Stundenlohn</small><b id="hWage">20,50 €</b></div>
+      <div class="stat hp"><small>Gesundheit</small><div class="mbar h"><i id="hHp"></i></div></div>
       <div class="stat meter"><small>Ansehen Kollegen</small><div class="mbar"><i id="hRep"></i></div></div>
       <div class="stat meter"><small>Vertrauen Chef</small><div class="mbar t"><i id="hTrust"></i></div></div>
     </div>
@@ -40,7 +41,7 @@
       <button data-k="up" aria-label="hoch"></button><button data-k="left" aria-label="links"></button>
       <button data-k="right" aria-label="rechts"></button><button data-k="down" aria-label="runter"></button>
     </div>
-    <div class="tact"><button id="tCar" hidden>Auto</button><button id="tAct">Betreten</button></div>
+    <div class="tact"><button id="tRoller" hidden>Roller</button><button id="tCar" hidden>Auto</button><button id="tAct">Betreten</button></div>
   </div>
 
   <section id="scene" hidden>
@@ -77,17 +78,18 @@
     </div>
   </section>
 </div>
-<script src="js/gfx.js?v=2"></script>
-<script src="js/core.js?v=2"></script>
-<script src="js/tasks.js?v=2"></script>
-<script src="js/data.js?v=2"></script>
-<script src="js/ch1.js?v=2"></script>
-<script src="js/ch2.js?v=2"></script>
-<script src="js/ch3.js?v=2"></script>
-<script src="js/ch4.js?v=2"></script>
-<script src="js/ch5.js?v=2"></script>
-<script src="js/ch6.js?v=2"></script>
-<script src="js/ch7.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/gfx.js?v=3"></script>
+<script src="js/core.js?v=3"></script>
+<script src="js/tasks.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/ch1.js?v=3"></script>
+<script src="js/ch2.js?v=3"></script>
+<script src="js/ch3.js?v=3"></script>
+<script src="js/ch4.js?v=3"></script>
+<script src="js/ch5.js?v=3"></script>
+<script src="js/ch6.js?v=3"></script>
+<script src="js/ch7.js?v=3"></script>
+<script src="js/extras.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

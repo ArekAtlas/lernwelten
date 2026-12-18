@@ -61,13 +61,15 @@ const sctx = $("#sceneCv").getContext("2d");
 function enterLoc(loc) {
   if (!locOpen(loc)) { toast("Das Betriebsratsbüro ist noch leer – es gibt (noch) keinen Betriebsrat."); return; }
   W.mode = "scene"; W.room = loc; $("#scene").hidden = false; $("#tracker").hidden = true; $("#prompt").hidden = true; $("#touch").hidden = true;
-  $("#sceneTitle").textContent = G.ROOMS[loc].title; refreshScene(); save(); autoRun();
+  $("#sceneTitle").textContent = G.ROOMS[loc].title; refreshScene(); save();
+  if (loc === "spielothek" && !W.busy) { W.busy = true; casinoEnter().finally(() => { W.busy = false; refreshScene(); }); return; }
+  autoRun();
 }
-function exitScene() { if (W.busy || modalOpen) return; W.mode = "world"; W.room = null; $("#scene").hidden = true; $("#tracker").hidden = false; if (IS_TOUCH) $("#touch").hidden = false; Dlg.close(); updTracker(); }
+function exitScene() { if (W.busy || modalOpen) return; if (W.room === "spielothek") casinoLeave(); W.mode = "world"; W.room = null; $("#scene").hidden = true; $("#tracker").hidden = false; if (IS_TOUCH) $("#touch").hidden = false; Dlg.close(); updTracker(); }
 function autoRun() { const st = curStep(); if (W.mode === "scene" && st && st.loc === W.room && !st.at && !W.busy) setTimeout(runStep, 250); }
 function sceneSpots(loc) {
   const R = G.ROOMS[loc], out = [];
-  Object.entries(R.spots).forEach(([k, r]) => { if (k === "karton" && !S.flags.karton) return; if (k === "tv" && !S.owned.includes("tv")) return; out.push({ id: k, r, label: SPOTLABEL[k === "tisch" && loc === "igbau" ? "tisch2" : k] || k }); });
+  Object.entries(R.getSpots ? R.getSpots(S) : R.spots).forEach(([k, r]) => { if (k === "karton" && !S.flags.karton) return; out.push({ id: k, r, label: SPOTLABEL[loc + "." + k] || SPOTLABEL[k === "tisch" && loc === "igbau" ? "tisch2" : k] || k }); });
   (ROOMLOGIC[loc].people() || []).filter(Boolean).forEach(([id, slot]) => { const [x, y] = R.slots[slot]; out.push({ id, r: [x - 12, y - 48, 24, 50], label: CH[id].name.split(" ")[0] === "Herr" || CH[id].name.split(" ")[0] === "Frau" || CH[id].name.startsWith("Dr.") ? CH[id].name : CH[id].name.split(" ")[0], person: true, x, y }); });
   return out;
 }
@@ -86,20 +88,24 @@ function refreshScene() {
     if (main) b.append(h("span", { class: "mark" }, "!")); else if (side) b.append(h("span", { class: "mark s" }, "?"));
     hs.append(b);
   });
+  if (loc === "wohnung") hs.append(h("button", { class: "scene-edit", onclick: () => { if (!W.busy) openFurnEditor(); } }, "Einrichten"));
 }
 async function clickSpot(loc, id) {
   if (W.busy || modalOpen) return;
   const st = curStep();
   if (st && st.loc === loc && st.at === id) return runStep();
   const side = SIDE.find((q) => sideAvailable(q) && q.loc === loc && q.at === id); if (side) return runSide(side);
-  W.busy = true; try { await spotDefault(loc, id); } finally { Dlg.close(); W.busy = false; refreshScene(); }
+  W.busy = true; try { const ex = EXTRA_SPOTS[loc] && EXTRA_SPOTS[loc][id]; if (ex) await ex(); else await spotDefault(loc, id); } finally { Dlg.close(); W.busy = false; refreshScene(); }
 }
 async function spotDefault(loc, id) {
   if (CH[id]) {
     if (id === "meyer") return shopModal("autohaus", "Autohaus Meyer");
     if (id === "brinkmann") return shopModal("kleidung", "Mode Brinkmann");
     if (id === "okafor") { await say("okafor", smalltalk("okafor")); Dlg.close(); return new Promise((r) => openPhone("bank", r)); }
-    meet(id); return say(id, smalltalk(id));
+    if (id === "ortmann") { const c = await ask("ortmann", "Moin! Was darf's sein?", ["Werkzeug und Material ansehen", "Ein bisschen plaudern"]); Dlg.close(); if (c === 0) return shopModal("baustoff", "Baustoffe Ortmann"); }
+    if (id === "nele") { const c = await ask("nele", "Hi! Bestellen oder quatschen?", ["Bestellen", "Quatschen"]); Dlg.close(); if (c === 0) return cafeOrder(); }
+    if (id === "lukas") return say("lukas", "Zeit, die Wohnung schöner zu machen? Unten links: „Einrichten“.");
+    return chat(id);
   }
   const board = async () => { const l = BOARD.filter(([c]) => S.chapter >= c); await say(null, "**Schwarzes Brett:** " + l[l.length - 1][1]); };
   const A = {
@@ -172,14 +178,14 @@ function initAmbient() {
   G.VR.forEach((col) => { W.cars.push({ x: (col + 1) * TS + 3, y: r() * G.MH * TS, dy: 1, v: 35 + r() * 20, c: cols[Math.floor(r() * 7)], ax: "v" }); W.cars.push({ x: col * TS + 3, y: r() * G.MH * TS, dy: -1, v: 35 + r() * 20, c: cols[Math.floor(r() * 7)], ax: "v" }); });
   W.peds = [];
   const looks = [{ topC: "#7a3a5a", hair: "#2a1a10" }, { topC: "#3a6a8a", hair: "#c8a060" }, { topC: "#5a5a3a", hair: "#4a3020" }, { topC: "#8a6a2a", hair: "#1a1a1a" }, { topC: "#3a3a4a", hair: "#8a8a8a" }];
-  [[13, 2, 0, 1], [16, 30, 0, -1], [40, 5, 0, 1], [3, 10, 1, 0], [45, 26, -1, 0], [56, 20, 0, 1]].forEach(([x, y, dx, dy], i) => W.peds.push({ x: x * TS + 8, y: y * TS + 12, dx, dy, look: Object.assign({ skin: ["#e0b090", "#c48e6e", "#f0caa8", "#8a5a3a"][i % 4] }, looks[i % 5]), f: 0 }));
+  [[13, 2, 0, 1], [16, 30, 0, -1], [40, 5, 0, 1], [3, 10, 1, 0], [45, 26, -1, 0], [56, 20, 0, 1], [71, 30, 0, 1], [80, 26, 1, 0], [60, 44, -1, 0], [37, 50, 0, 1], [74, 6, 0, 1], [90, 10, -1, 0]].forEach(([x, y, dx, dy], i) => W.peds.push({ x: x * TS + 8, y: y * TS + 12, dx, dy, look: Object.assign({ skin: ["#e0b090", "#c48e6e", "#f0caa8", "#8a5a3a"][i % 4] }, looks[i % 5], CH["ped" + (i % 6)] ? { skin: CH["ped" + (i % 6)].look.skin, hair: CH["ped" + (i % 6)].look.hair, topC: CH["ped" + (i % 6)].look.topC } : {}), f: 0 }));
 }
 function update(dt) {
   const p = W.p; const k = W.keys;
   let vx = (k.right ? 1 : 0) - (k.left ? 1 : 0), vy = (k.down ? 1 : 0) - (k.up ? 1 : 0);
   if (!vx && !vy && W.target) { const dx = W.target.x - p.x, dy = W.target.y - p.y; if (Math.hypot(dx, dy) < 3) W.target = null; else { vx = Math.abs(dx) > 2 ? Math.sign(dx) : 0; vy = Math.abs(dy) > 2 ? Math.sign(dy) : 0; } }
-  const drive = S.driving && (S.owned.includes("auto1") || S.owned.includes("auto2"));
-  const sp = (drive ? 150 : 72) * dt;
+  const ride = curRide();
+  const sp = (ride === "car" ? 150 : ride === "roller" ? 112 : 72) * dt;
   p.moving = !!(vx || vy);
   if (p.moving && !W.busy && !modalOpen && $("#dialog").hidden) {
     if (vx && vy) { vx *= .7071; vy *= .7071; }
@@ -191,18 +197,22 @@ function update(dt) {
   } else p.moving = false;
   // Nähe zu Orten
   let near = null; Object.entries(G.LOCS).forEach(([id, L]) => { const cx = (L.trig[0] + .5) * TS, cy = (L.trig[1] + .6) * TS; if (Math.hypot(cx - p.x, cy - p.y) < 13) near = id; });
-  if (near !== W.near) { W.near = near; const pr = $("#prompt"); if (near) { pr.innerHTML = locOpen(near) ? `<b>${IS_TOUCH ? "Tippen" : "E"}</b> · ${G.LOCS[near].name} betreten` : `${G.LOCS[near].name} – noch geschlossen`; pr.hidden = false; } else pr.hidden = true; $("#tAct").textContent = near ? "Betreten" : "Aktion"; }
+  let nped = null; if (!near && ride !== "car") W.peds.forEach((q, i) => { if (Math.hypot(q.x - p.x, q.y - p.y) < 16) nped = i; });
+  if (near !== W.near || nped !== W.nearPed) { W.near = near; W.nearPed = nped; const pr = $("#prompt"); if (near) { pr.innerHTML = locOpen(near) ? `<b>${IS_TOUCH ? "Tippen" : "E"}</b> · ${G.LOCS[near].name} betreten` : `${G.LOCS[near].name} – noch geschlossen`; pr.hidden = false; } else if (nped != null) { pr.innerHTML = `<b>${IS_TOUCH ? "Tippen" : "E"}</b> · ${CH["ped" + (nped % PEDS.length)].name} ansprechen`; pr.hidden = false; } else pr.hidden = true; $("#tAct").textContent = near ? "Betreten" : nped != null ? "Ansprechen" : "Aktion"; }
+  if (W.inv > 0) W.inv -= dt; if ((S.hp ?? 100) < 100 && S.hp > 0) { S.hp = Math.min(100, S.hp + .35 * dt); if (Math.random() < dt) updHUD(); }
   // Kamera
   W.cam.x = Math.max(0, Math.min(G.MW * TS - W.vw, p.x - W.vw / 2)); W.cam.y = Math.max(0, Math.min(G.MH * TS - W.vh, p.y - W.vh / 2));
   if (G.MW * TS < W.vw) W.cam.x = (G.MW * TS - W.vw) / 2; if (G.MH * TS < W.vh) W.cam.y = (G.MH * TS - W.vh) / 2;
   // Autos
   W.cars.forEach((c) => {
-    const ahead = c.ax === "h" ? (Math.abs(p.y - (c.y + 5)) < 10 && (p.x - c.x) * c.dx > 0 && (p.x - c.x) * c.dx < 30) : (Math.abs(p.x - (c.x + 5)) < 10 && (p.y - c.y) * c.dy > 0 && (p.y - c.y) * c.dy < 34);
-    if (ahead) return;
+    const ahead = c.ax === "h" ? (Math.abs(p.y - (c.y + 5)) < 12 && (p.x - c.x) * c.dx > -4 && (p.x - c.x) * c.dx < 34) : (Math.abs(p.x - (c.x + 5)) < 12 && (p.y - c.y) * c.dy > -4 && (p.y - c.y) * c.dy < 38);
+    if (ahead && (isZebra(p.x, p.y - 3) || ride === "car")) return;
+    const cw = c.ax === "h" ? 18 : 10, chh = c.ax === "h" ? 10 : 18;
+    if (!W.busy && W.mode === "world" && p.x + 4 > c.x && p.x - 4 < c.x + cw && p.y > c.y && p.y - 9 < c.y + chh && !(W.inv > 0)) hitByCar(c);
     if (c.ax === "h") { c.x += c.dx * c.v * dt; if (c.x > G.MW * TS + 20) c.x = -20; if (c.x < -20) c.x = G.MW * TS + 20; }
     else { c.y += c.dy * c.v * dt; if (c.y > G.MH * TS + 20) c.y = -20; if (c.y < -20) c.y = G.MH * TS + 20; }
   });
-  W.peds.forEach((q) => { const nx = q.x + q.dx * 20 * dt, ny = q.y + q.dy * 20 * dt; const t = G.tiles[Math.floor(ny / TS) * G.MW + Math.floor(nx / TS)]; if (t !== 2 || blocked(nx, ny)) { q.dx *= -1; q.dy *= -1; } else { q.x = nx; q.y = ny; } q.f += dt; });
+  W.peds.forEach((q, qi) => { if (W.busy && qi === W.nearPed) return; const nx = q.x + q.dx * 20 * dt, ny = q.y + q.dy * 20 * dt; const t = G.tiles[Math.floor(ny / TS) * G.MW + Math.floor(nx / TS)]; if (t !== 2 || blocked(nx, ny)) { q.dx *= -1; q.dy *= -1; } else { q.x = nx; q.y = ny; } q.f += dt; });
   W.saveT += dt; if (W.saveT > 6) { W.saveT = 0; S.pos = { x: p.x, y: p.y }; save(); }
 }
 function draw() {
@@ -215,7 +225,7 @@ function draw() {
   if (!S.done || true) { G.drawWalker(c, 25 * TS + 8, 22 * TS + 10, CH.jan.look, "down", 0, false); G.drawWalker(c, 29 * TS + 6, 22 * TS + 12, CH.emre.look, "left", 0, false); }
   W.cars.forEach((car) => G.drawCar(c, car.x, car.y, car.c, car.ax === "h" ? (car.dx > 0 ? "right" : "left") : (car.dy > 0 ? "down" : "up")));
   const carCol = S.owned.includes("auto2") ? "#b02a2a" : "#5a7a5a";
-  if ((S.owned.includes("auto1") || S.owned.includes("auto2")) && !S.driving) G.drawCar(c, 9 * TS + 3, 8 * TS + 6, carCol, "v");
+  if ((S.owned.includes("auto1") || S.owned.includes("auto2")) && curRide() !== "car") G.drawCar(c, 9 * TS + 3, 8 * TS + 6, carCol, "v");
   // Ziel-Markierung
   const gl = goalLoc(); const bob = Math.sin(W.t * 5) * 2;
   const mark = (loc, col) => { const L = G.LOCS[loc]; const mx = (L.trig[0] + .5) * TS, my = L.trig[1] * TS - 6 + bob; c.fillStyle = col; c.beginPath(); c.moveTo(mx - 5, my - 8); c.lineTo(mx + 5, my - 8); c.lineTo(mx, my); c.fill(); c.fillStyle = "#000"; c.fillRect(mx - 1, my - 7, 2, 3); };
@@ -223,8 +233,13 @@ function draw() {
   if (gl) mark(gl, "#f2a33a");
   // Spieler
   const p = W.p;
-  if (S.driving && (S.owned.includes("auto1") || S.owned.includes("auto2"))) { const v = p.dir === "up" || p.dir === "down"; G.drawCar(c, p.x - (v ? 5 : 9), p.y - (v ? 12 : 7), carCol, p.dir); }
-  else G.drawWalker(c, p.x, p.y, lukasLook(), p.dir, p.frame, p.moving);
+  const rd = curRide();
+  if (rd === "car") { const v = p.dir === "up" || p.dir === "down"; G.drawCar(c, p.x - (v ? 5 : 9), p.y - (v ? 12 : 7), carCol, p.dir); }
+  else if (!(W.inv > 0 && Math.floor(W.t * 12) % 2)) {
+    if (rd === "roller") { const v = p.dir === "up" || p.dir === "down"; c.fillStyle = "#1a1a1a"; if (v) { c.fillRect(p.x - 1, p.y - 9, 3, 12); c.fillStyle = "#3fb6a8"; c.fillRect(p.x - 3, p.y - 10, 7, 2); } else { c.fillRect(p.x - 7, p.y - 1, 14, 3); c.fillStyle = "#3fb6a8"; c.fillRect(p.dir === "right" ? p.x + 5 : p.x - 7, p.y - 9, 2, 9); } }
+    G.drawWalker(c, p.x, p.y - (rd === "roller" ? 1 : 0), lukasLook(), p.dir, rd === "roller" ? 0 : p.frame, rd === "roller" ? false : p.moving);
+    if (rd === "roller") { c.fillStyle = "#f2f2ea"; c.fillRect(p.x - 3, p.y - 15, 7, 3); }
+  }
   c.restore();
   // Pfeil zum Ziel am Rand
   if (gl) { const L = G.LOCS[gl]; const tx = (L.trig[0] + .5) * TS - cx, ty = L.trig[1] * TS - cy; if (tx < 0 || ty < 0 || tx > W.vw || ty > W.vh) { const ang = Math.atan2(ty - W.vh / 2, tx - W.vw / 2); const ex = W.vw / 2 + Math.cos(ang) * (W.vw / 2 - 14), ey = W.vh / 2 + Math.sin(ang) * (W.vh / 2 - 14); c.save(); c.translate(Math.max(12, Math.min(W.vw - 12, ex)), Math.max(40, Math.min(W.vh - 12, ey))); c.rotate(ang); c.fillStyle = "#f2a33a"; c.beginPath(); c.moveTo(8, 0); c.lineTo(-6, -6); c.lineTo(-6, 6); c.fill(); c.restore(); } }
@@ -247,6 +262,8 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (W.mode === "scene") exitScene(); else if (W.mode === "world") openMenu(); return; }
   if (W.mode === "title") return;
   if (["KeyE", "Enter", "Space"].includes(e.code) && W.mode === "world" && W.near) { e.preventDefault(); enterLoc(W.near); }
+  else if (["KeyE", "Enter", "Space"].includes(e.code) && W.mode === "world" && W.nearPed != null) { e.preventDefault(); talkPed(); }
+  else if (e.code === "KeyR" && W.mode === "world") toggleRoller();
   else if (e.code === "KeyM") openMap();
   else if (e.code === "KeyP") openPhone();
   else if (e.code === "KeyI") openDocs();
@@ -255,12 +272,26 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => { if (KEYMAP[e.code]) W.keys[KEYMAP[e.code]] = false; });
 addEventListener("blur", () => { W.keys = {}; });
 W.cv.addEventListener("pointerdown", (e) => { if (W.mode !== "world" || W.busy) return; const x = e.clientX / W.scale + W.cam.x, y = e.clientY / W.scale + W.cam.y; const L = Object.entries(G.LOCS).find(([id, l]) => Math.hypot((l.trig[0] + .5) * TS - x, (l.trig[1] + .6) * TS - y) < 14); if (L && W.near === L[0]) { enterLoc(L[0]); return; } W.target = { x, y }; });
-function toggleCar() { if (!(S.owned.includes("auto1") || S.owned.includes("auto2"))) { toast("Du hast noch kein Auto – schau mal im Autohaus vorbei."); return; } S.driving = !S.driving; toast(S.driving ? "Eingestiegen – Gas geben!" : "Ausgestiegen."); updCarBtn(); }
-function updCarBtn() { $("#tCar").hidden = !(S.owned.includes("auto1") || S.owned.includes("auto2")); }
+function toggleCar() { if (!(S.owned.includes("auto1") || S.owned.includes("auto2"))) { toast("Du hast noch kein Auto – schau mal im Autohaus vorbei."); return; } S.ride = curRide() === "car" ? "walk" : "car"; S.driving = S.ride === "car"; toast(S.ride === "car" ? "Eingestiegen – Gas geben!" : "Ausgestiegen."); updCarBtn(); }
+function updCarBtn() { $("#tCar").hidden = !(S.owned.includes("auto1") || S.owned.includes("auto2")); $("#tRoller").hidden = !S.owned.includes("roller"); }
+function curRide() { if (S.ride) return S.ride; return S.driving ? "car" : "walk"; }
+function toggleRoller() { if (!S.owned.includes("roller")) { toast("Einen E-Roller gibt es im Autohaus."); return; } S.ride = curRide() === "roller" ? "walk" : "roller"; S.driving = false; toast(S.ride === "roller" ? "Auf den E-Roller – Helm auf!" : "Abgestiegen."); updCarBtn(); }
+function isZebra(x, y) { const tx = Math.floor(x / TS), ty = Math.floor(y / TS); return (G.HR.some((r) => ty === r || ty === r + 1) && G.VR.some((c) => tx === c - 1 || tx === c + 2)) || (G.VR.some((c) => tx === c || tx === c + 1) && G.HR.some((r) => ty === r - 1 || ty === r + 2)); }
+function hitByCar(c) {
+  const ride = curRide(); const dmg = ride === "roller" ? 40 : 34; W.inv = 1.8; W.keys = {}; W.target = null;
+  S.hp = Math.max(0, (S.hp ?? 100) - dmg); updHUD(); beep("no");
+  const cv = $("#world"); cv.classList.remove("hurt"); void cv.offsetWidth; cv.classList.add("hurt");
+  const p = W.p; const push = (dx, dy) => { for (let k = 22; k > 0; k -= 2) { if (!blocked(p.x + dx * k, p.y + dy * k)) { p.x += dx * k; p.y += dy * k; return; } } };
+  if (c.ax === "h") push(0, p.y < c.y + 5 ? -1 : 1); else push(p.x < c.x + 5 ? -1 : 1, 0);
+  if (S.hp <= 0) { knockout(ride === "roller" ? "mit dem E-Roller von einem Auto erfasst" : "von einem Auto erfasst"); return; }
+  toast(`Autsch! Von einem Auto erfasst (−${dmg} Gesundheit).<small>Nur am Zebrastreifen halten die Autos an.</small>`, "", 4000);
+}
+async function talkPed() { if (W.busy) return; W.busy = true; W.keys = {}; try { await pedTalk(W.nearPed % PEDS.length); } finally { W.busy = false; } }
+$("#tRoller").onclick = toggleRoller;
 $$(".dpad button").forEach((b) => { const k = b.dataset.k; const on = (e) => { e.preventDefault(); W.keys[k] = true; W.target = null; }, off = (e) => { e.preventDefault(); W.keys[k] = false; }; b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off); });
-$("#tAct").onclick = () => { if (W.near) enterLoc(W.near); };
+$("#tAct").onclick = () => { if (W.near) enterLoc(W.near); else if (W.nearPed != null) talkPed(); };
 $("#tCar").onclick = toggleCar;
-$("#prompt").onclick = () => { if (W.near) enterLoc(W.near); };
+$("#prompt").onclick = () => { if (W.near) enterLoc(W.near); else if (W.nearPed != null) talkPed(); };
 $("#sceneExit").onclick = exitScene;
 $("#bPhone").onclick = () => openPhone(); $("#bDocs").onclick = () => openDocs(); $("#bMap").onclick = () => openMap(); $("#bMenu").onclick = () => openMenu();
 
@@ -273,7 +304,7 @@ function openMap() {
     const seen = {};
     Object.entries(G.LOCS).forEach(([id, L]) => {
       const lx = (L.trig[0] + .5) / G.MW * 100, ly = (L.trig[1]) / G.MH * 100; const off = (seen[L.trig[1]] = (seen[L.trig[1]] || 0) + 1);
-      const b = h("button", { class: "pin" + (id === gl ? " goal" : "") + (!locOpen(id) ? " lock" : ""), style: `left:${lx}%;top:${ly + (["buero", "pause"].includes(id) ? -2.5 : ["lohn", "br"].includes(id) ? 2.5 : 0)}%;${sl.includes(id) && id !== gl ? "border-color:var(--blu);color:#9cc4f0" : ""}`, onclick: () => { if (!locOpen(id)) { toast("Noch geschlossen."); return; } W.p.x = (L.trig[0] + .5) * TS; W.p.y = (L.trig[1] + .7) * TS; W.target = null; close(); if (W.mode === "scene") { W.mode = "world"; $("#scene").hidden = true; } setTimeout(() => enterLoc(id), 60); } }, ({ buero: "Büro Engelshove", lohn: "Lohnbuchh.", pause: "Pause", br: "Betriebsrat" })[id] || L.name.replace("Engelshove Bau – ", ""));
+      const b = h("button", { class: "pin" + (id === gl ? " goal" : "") + (!locOpen(id) ? " lock" : ""), style: `left:${lx}%;top:${ly + (["buero", "pause"].includes(id) ? -2.5 : ["lohn", "br"].includes(id) ? 2.5 : id === "betriebshof" ? 4 : 0)}%;${sl.includes(id) && id !== gl ? "border-color:var(--blu);color:#9cc4f0" : ""}`, onclick: () => { if (!locOpen(id)) { toast("Noch geschlossen."); return; } W.p.x = (L.trig[0] + .5) * TS; W.p.y = (L.trig[1] + .7) * TS; W.target = null; close(); if (W.mode === "scene") { W.mode = "world"; $("#scene").hidden = true; } setTimeout(() => enterLoc(id), 60); } }, ({ buero: "Büro", lohn: "Lohn", pause: "Pause", br: "BR", betriebshof: "Betriebshof" })[id] || L.name.replace("Engelshove Bau – ", ""));
       wrap.append(b);
     });
     if (W.mode === "world" || W.mode === "scene") wrap.append(h("div", { class: "me", style: `left:${W.p.x / (G.MW * TS) * 100}%;top:${W.p.y / (G.MH * TS) * 100}%` }));
@@ -304,9 +335,13 @@ function openHelp() {
   <tr><td>Smartphone (Nachrichten, Bank, Rechner, Wissen …)</td><td>P</td><td>„Handy“</td></tr>
   <tr><td>Akten & Dokumente</td><td>I</td><td>„Akten“</td></tr>
   <tr><td>Auto ein-/aussteigen (wenn gekauft)</td><td>C</td><td>„Auto“</td></tr>
+  <tr><td>E-Roller auf-/absteigen (wenn gekauft)</td><td>R</td><td>„Roller“</td></tr>
+  <tr><td>Passanten ansprechen</td><td>E in der Nähe</td><td>„Ansprechen“</td></tr>
   <tr><td>Raum verlassen / Menü</td><td>Esc</td><td>„Verlassen“ / „Menü“</td></tr></table>
   <p><b>Missionen:</b> Der orange Pfeil zeigt dein nächstes Ziel, in Räumen markiert ein orangefarbenes <b>!</b> die Person oder den Gegenstand. Blaue <b>?</b> sind freiwillige Nebenmissionen.</p>
   <p><b>Aufgaben:</b> Du kannst beliebig oft prüfen. Beim ersten Versuch gibt es volle XP, danach weniger. Hinweise geben zuerst nur einen Denkanstoß. Rechner und Wissensarchiv sind jederzeit erlaubt und kosten nichts. Zahlen kannst du mit Komma eingeben (z. B. 342,24).</p>
+  <p><b>Gesundheit:</b> Autos halten nur an <b>Zebrastreifen</b>. Wer angefahren wird, verliert Gesundheit – bei null wacht Adem im Krankenhaus auf. Kaffee im Café und das Sofa zu Hause helfen.</p>
+  <p><b>Wohnung:</b> In der Wohnung unten links auf „Einrichten“ – Möbel verschieben, einlagern, Wand streichen, Raumteiler bauen.</p>
   <p><b>Speichern:</b> automatisch, nur auf diesem Gerät. Spielzeit insgesamt ca. 2,5–4 Stunden – du kannst jederzeit aufhören und später weitermachen.</p>`, "Alles klar");
 }
 function openTeacher() {
@@ -332,6 +367,8 @@ function openTeacher() {
     "<b>Arbeitsrecht – Betriebsrat in der Probezeit:</b> Auch vor einer Probezeitkündigung ist ein vorhandener Betriebsrat anzuhören (§ 102 BetrVG). Das Arbeitsblatt erwähnt das an dieser Stelle nicht; im Spiel ist die Anhörung erfolgt.",
     "<b>Betriebsrat – Ergänzungen:</b> JAV-Voraussetzung (mind. fünf Beschäftigte unter 18 bzw. Azubis unter 25, Betriebsrat vorhanden) und fehlende Wählbarkeit von Leiharbeitnehmern im Einsatzbetrieb (§ 14 AÜG) wurden ergänzt. Der Name „Mehmet, 34, seit 2 Monaten“ aus dem JAV-Blatt wurde zu „Kai“, weil Mehmet im Spiel schon länger im Betrieb ist; „Ben“ aus dem Tarif-Fall heißt „Bernd“.",
     "<b>Abmahnung:</b> Eine Abmahnung braucht keine Schriftform, sollte aber aus Beweisgründen schriftlich sein. Entwurf A wird als „keine Beschreibung, keine Rüge, keine Warnung“ gewertet.",
+    "<b>Spielothek:</b> gespielt wird nur mit fiktivem Spielgeld. Jedes Spiel zeigt seine Auszahlungsquote sowie die Bilanz des Tages und insgesamt; beim Betreten wird ein freiwilliges Verlustlimit angeboten, alle 15 Runden kommt ein Realitätscheck. Hinweis auf die Altersgrenze 18 und das BIÖG-Beratungstelefon (0800 1 37 27 00, check-dein-spiel.de). Gut als Gesprächsanlass zu Glücksspiel und Umgang mit Geld.",
+    "<b>Krankenhaus:</b> Nach einem Verkehrsunfall fragt die Ärztin, wer zahlt: Wegeunfall auf dem direkten Weg zur Arbeit → gesetzliche Unfallversicherung (keine Zuzahlung), privat → Krankenversicherung (10 € Zuzahlung je Krankenhaustag für Erwachsene). Bau-Minispiele vermitteln Läuferverband, 62,5-cm-Ständerraster, Plattenstoß auf Profil, Schraubabstand ≤ 25 cm und Kransicherheit.",
     "<b>Ränge</b> (Geselle bis Baulöwe) sind Spielauszeichnungen, keine Berufsqualifikationen. Geldbeträge in der Bank-App sind als „Lernwert“ (aus den Arbeitsblättern) oder „Spiel“ (fiktiv) gekennzeichnet.",
   ];
   openModal({ title: "Für Lehrkräfte", size: "", body: (mb) => {
