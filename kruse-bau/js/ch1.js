@@ -9,13 +9,13 @@ const sideAvailable = (s) => !S.sideDone[s.id] && (S.chapter > s.after || S.done
 /* ================= PROLOG ================= */
 CHAPTERS.push({
   title: "Prolog – Ein ganz normaler Montag", tp: null, when: "Montag, 6. November 2023",
-  intro: "Lukas Rotermund, 21, hat seine Ausbildung zum Maurer geschafft und arbeitet als Geselle bei Kruse Bau. Heute ist ein ganz normaler Montag. Dachte er jedenfalls.",
+  intro: "Adem Rotermund, 21, hat seine Ausbildung zum Maurer geschafft und arbeitet als Geselle bei Engelshove Bau. Heute ist ein ganz normaler Montag. Dachte er jedenfalls.",
   steps: [
-    { title: "Aufstehen", desc: "Der Wecker klingelt in Lukas' Wohnung.", loc: "wohnung", at: null, run: async () => {
+    { title: "Aufstehen", desc: "Der Wecker klingelt in Adems Wohnung.", loc: "wohnung", at: null, run: async () => {
       S.date = "Montag, 6. November 2023";
       await say(null, "*6:05 Uhr.* Der Wecker klingelt. Draußen ist es noch dunkel.");
-      await say("lukas", "Noch fünf Minuten … nein. Kruse wartet nicht.");
-      sms("jan", "Morgen! Beeil dich. Kruse hat heute wieder richtig gute Laune. Nicht.");
+      await say("lukas", "Noch fünf Minuten … nein. Engelshove wartet nicht.");
+      sms("jan", "Morgen! Beeil dich. Engelshove hat heute wieder richtig gute Laune. Nicht.");
       await say(null, "Schau dich in der Wohnung um: Auf dem **Küchentisch** liegt dein Arbeitsvertrag, das **Smartphone** liegt auf dem Nachttisch.");
       Dlg.close();
     } },
@@ -31,21 +31,21 @@ CHAPTERS.push({
       await say(null, "Tipp: Mit den **Pfeiltasten/WASD** (oder dem Steuerkreuz) läufst du durch die Stadt. Die **Karte** oben rechts zeigt alle Orte – dort kannst du auch direkt hinspringen.");
       Dlg.close();
     } },
-    { title: "Zum Betriebshof", desc: "Treffpunkt der Kolonnen bei Kruse Bau.", loc: "betriebshof", at: "kruse", run: async () => {
+    { title: "Zum Betriebshof", desc: "Treffpunkt der Kolonnen bei Engelshove Bau.", loc: "betriebshof", at: "kruse", run: async () => {
       meet("kruse", "jan", "emre");
       await say("kruse", "Rotermund! Pünktlich, gut so. Heute alle zum Mühlenweg. Sie mauern mit Doğan die Giebelwand.");
       await say("jan", "Und ich? Wieder Steine schleppen?");
       await say("kruse", "Tenbrink, Sie machen das, wofür ich Sie bezahle. Abfahrt in zehn Minuten.");
-      const c = await ask("lukas", "Was sagst du?", [{ t: "„Geht klar, Herr Kruse. Die Wand steht bis Donnerstag.“", fx: { trust: 4 } }, { t: "(Nichts sagen, Kaffee trinken.)" }, { t: "„Jan, du schleppst die Steine doch eh lieber als zu mauern.“", fx: { rep: 3 } }]);
+      const c = await ask("lukas", "Was sagst du?", [{ t: "„Geht klar, Herr Engelshove. Die Wand steht bis Donnerstag.“", fx: { trust: 4 } }, { t: "(Nichts sagen, Kaffee trinken.)" }, { t: "„Jan, du schleppst die Steine doch eh lieber als zu mauern.“", fx: { rep: 3 } }]);
       if (c === 0) await say("kruse", "Das will ich hören.");
       if (c === 2) await say("jan", "Haha. Warte, bis du siehst, wie ich mauere. Picasso mit Kelle.");
-      await say("emre", "Komm, Lukas. Wir fahren mit dem Firmenbus zur Baustelle.");
+      await say("emre", "Komm, Adem. Wir fahren mit dem Firmenbus zur Baustelle.");
       Dlg.close();
     } },
     { title: "Frühstückspause auf der Baustelle", desc: "Auf der Baustelle Mühlenweg wartet jemand, den du kennst.", loc: "baustelle", at: "dennis", run: async () => {
       meet("dennis");
       await say(null, "*9:30 Uhr, Frühstückspause.* Auf der Nachbarbaustelle arbeitet die Hochbau Brink GmbH. Einer der Maurer winkt.");
-      await say("dennis", "Lukas? Alter, wir haben zusammen die Berufsschulbank gedrückt! Was bekommst du eigentlich mittlerweile als Geselle?");
+      await say("dennis", "Adem? Alter, wir haben zusammen die Berufsschulbank gedrückt! Was bekommst du eigentlich mittlerweile als Geselle?");
       await say("lukas", "20,50 € die Stunde. Warum?");
       await say("dennis", "Echt? Ich bekomme 22,10 €. Bei uns wird nach Tarif bezahlt.");
       await say("lukas", "Wir machen doch praktisch denselben Job. Warum bekommst du dann mehr?");
@@ -58,12 +58,12 @@ CHAPTERS.push({
 
 /* ================= KAPITEL 1 ================= */
 T("t1_diff", { tp: "T", xp: 20, title: "Wie viel ist der Unterschied?", who: "lukas", say: "Ich arbeite im Schnitt 175 Stunden im Monat. Wie viel macht das aus?",
-  q: "Berechne den Lohnunterschied zwischen Lukas (20,50 €) und Dennis (22,10 €).",
+  q: "Berechne den Lohnunterschied zwischen Adem (20,50 €) und Dennis (22,10 €).",
   type: "num", fields: [{ l: "Unterschied pro Stunde", a: 1.6 }, { l: "Unterschied pro Monat (175 Std.)", a: 280 }, { l: "Unterschied pro Jahr (12 Monate)", a: 3360 }],
   hints: ["Erst die Differenz der Stundenlöhne bilden: 22,10 € − 20,50 €.", "Dann mit den Monatsstunden multiplizieren – und das Ergebnis mit 12."],
   explain: "22,10 € − 20,50 € = 1,60 € pro Stunde · 1,60 € × 175 = 280 € pro Monat · 280 € × 12 = 3.360 € im Jahr (alles brutto)." });
 T("t1_vertrag", { tp: "T", xp: 25, title: "Den eigenen Arbeitsvertrag untersuchen", type: "combo", parts: [
-  { type: "clicktext", q: "Markiere den Paragrafen, in dem Lukas' Lohn festgelegt ist.", segs: [
+  { type: "clicktext", q: "Markiere den Paragrafen, in dem Adems Lohn festgelegt ist.", segs: [
     { t: "<b>§ 1</b> Beginn 01.08.2023, Maurergeselle.", why: "§ 1 regelt nur Beginn und Tätigkeit." },
     { t: "<b>§ 2</b> Probezeit sechs Monate, Frist zwei Wochen.", why: "§ 2 betrifft die Probezeit." },
     { t: "<b>§ 3</b> 40 Wochenstunden, Lage nach betrieblicher Regelung.", why: "§ 3 regelt die Arbeitszeit." },
@@ -71,10 +71,10 @@ T("t1_vertrag", { tp: "T", xp: 25, title: "Den eigenen Arbeitsvertrag untersuche
     { t: "<b>§ 5</b> 30 Arbeitstage Urlaub.", why: "§ 5 regelt den Urlaub." },
     { t: "<b>§ 6</b> gesetzliche Kündigungsfristen, Schriftform.", why: "§ 6 betrifft die Kündigung." },
     { t: "<b>§ 7</b> Änderungen schriftlich, keine Nebenabreden.", why: "§ 7 enthält nur Schlussbestimmungen." }], hintline: "Kurzfassung des Vertrags – klicke den passenden Paragrafen an." },
-  { type: "choice", q: "Enthält Lukas' Vertrag einen Verweis auf einen Tarifvertrag (Bezugnahmeklausel)?", opts: ["Ja, in § 4 – dort steht „Stundenlohn“.", "Ja, in § 7 – Schlussbestimmungen gelten immer auch für Tarifverträge.", "Nein – der Vertrag verweist an keiner Stelle auf einen Tarifvertrag.", "Das muss nicht drinstehen, ein Tarifvertrag gilt in jedem Arbeitsvertrag stillschweigend mit."], a: 2,
+  { type: "choice", q: "Enthält Adems Vertrag einen Verweis auf einen Tarifvertrag (Bezugnahmeklausel)?", opts: ["Ja, in § 4 – dort steht „Stundenlohn“.", "Ja, in § 7 – Schlussbestimmungen gelten immer auch für Tarifverträge.", "Nein – der Vertrag verweist an keiner Stelle auf einen Tarifvertrag.", "Das muss nicht drinstehen, ein Tarifvertrag gilt in jedem Arbeitsvertrag stillschweigend mit."], a: 2,
     why: ["Ein Stundenlohn allein ist keine Bezugnahme auf einen Tarifvertrag.", "§ 7 erwähnt keinen Tarifvertrag.", null, "Falsch: Ein Tarifvertrag gilt nicht automatisch für jeden Arbeitsvertrag."] }],
   hints: ["Suche nach dem Wort „Tarif“ im Vertrag (Akten → Arbeitsvertrag).", "Eine Bezugnahmeklausel klingt etwa so: „Es gelten die Bestimmungen des jeweils gültigen Tarifvertrags.“"],
-  explain: "Lukas' Lohn steht in § 4: 20,50 €. Einen Verweis auf einen Tarifvertrag gibt es nicht – das wird für die Frage nach dem Tariflohn noch wichtig." });
+  explain: "Adems Lohn steht in § 4: 20,50 €. Einen Verweis auf einen Tarifvertrag gibt es nicht – das wird für die Frage nach dem Tariflohn noch wichtig." });
 T("t1_gew", { tp: "T", xp: 20, title: "Wofür setzt sich die IG BAU ein?", who: "sanders", say: "Bevor wir über deinen Fall reden: Was glaubst du, wofür sich eine Gewerkschaft wie die IG BAU überhaupt einsetzt?",
   type: "choice", q: "Wähle alle Interessen und Arbeitsbedingungen, für die sich die IG BAU einsetzt.",
   opts: ["Höhere Löhne und Gehälter", "Regelungen zur Arbeitszeit", "Urlaub und Zuschläge", "Arbeits- und Gesundheitsschutz auf dem Bau", "Gute Aus- und Weiterbildung", "Beratung und Rechtsschutz für Mitglieder", "Die Höhe der Mehrwertsteuer festlegen", "Entscheiden, welche Aufträge ein Bauunternehmen annimmt", "Möglichst hohe Gewinne für die Bauunternehmen"],
@@ -142,7 +142,7 @@ T("t1_ablauf", { tp: "T", xp: 20, title: "Der Weg zum neuen Tarifvertrag", who: 
   explain: "Vereinfacht: Forderungen → Verhandlungen → Scheitern → (ggf. Schlichtung) → Arbeitskampf → Einigung → neuer Tarifvertrag. Nicht jede Tarifrunde braucht alle Schritte.", unlock: ["Tarifverhandlungen", "Schlichtung"] });
 T("t1_runde", { tp: "T", xp: 90, title: "Minispiel: Der Verhandlungstisch", type: "sim", size: "md", sim: simTarifrunde });
 T("t1_streik", { tp: "T", xp: 30, title: "Diskussion auf der Baustelle: Streik", type: "tf", q: "Auf der Baustelle wird über einen möglichen Streik diskutiert. Wer hat recht?", rows: [
-  { t: "<b>Lukas:</b> „Wenn mir mein Lohn nicht gefällt, bleibe ich morgen einfach zu Hause. Dann streike ich eben.“", a: false, why: "Ein Streik ist eine gemeinsame, von der Gewerkschaft getragene Arbeitsniederlegung für ein tarifliches Ziel – kein Einzelentschluss. Wer einfach fehlt, verletzt seinen Arbeitsvertrag." },
+  { t: "<b>Adem:</b> „Wenn mir mein Lohn nicht gefällt, bleibe ich morgen einfach zu Hause. Dann streike ich eben.“", a: false, why: "Ein Streik ist eine gemeinsame, von der Gewerkschaft getragene Arbeitsniederlegung für ein tarifliches Ziel – kein Einzelentschluss. Wer einfach fehlt, verletzt seinen Arbeitsvertrag." },
   { t: "<b>Mehmet:</b> „Ich bin nicht in der Gewerkschaft. Deshalb darf ich mich grundsätzlich nicht an einem rechtmäßigen Streik beteiligen.“", a: false, why: "Auch Nicht-Mitglieder dürfen sich an einem rechtmäßigen Streik beteiligen. Streikgeld bekommen aber normalerweise nur Mitglieder." },
   { t: "<b>Jonas:</b> „Wenn für die Löhne noch Friedenspflicht besteht, darf die Gewerkschaft wegen höherer Bezahlung nicht einfach zum Streik aufrufen.“", a: true, why: "Richtig – während der Laufzeit wird über die geregelten Inhalte nicht gestreikt." },
   { t: "<b>Tim:</b> „Bei einem Streik versuchen Arbeitnehmer, wirtschaftlichen Druck auf die Arbeitgeberseite auszuüben.“", a: true, why: "Richtig." },
@@ -153,12 +153,12 @@ T("t1_pruef2", { tp: "T", xp: 20, title: "Prüfungstraining: Friedenspflicht und
   { type: "choice", noShuffle: true, q: "Welche Aussage über einen Streik ist richtig? <small>(alte Prüfungsaufgabe – genau lesen)</small>", opts: ["Bei einem Streik dürfen nur Gewerkschaftsmitglieder streiken.", "Ein Streik darf erst begonnen werden, wenn der Arbeitsminister zugestimmt hat.", "Ein (unbefristeter) Streik wird vorher in einer Urabstimmung der Mitglieder beschlossen.", "Nach 10 Wochen kann der Arbeitsminister den Streik beenden.", "Gestreikt werden darf nur, wenn alle Arbeitnehmer bei einer Urabstimmung dafür stimmen."], a: 2,
     why: ["Auch Nicht-Mitglieder dürfen mitstreiken.", "Wegen der Tarifautonomie braucht es keine staatliche Zustimmung.", null, "So eine Regel gibt es nicht.", "Es stimmen nur Gewerkschaftsmitglieder ab, und es braucht keine 100 %."] }],
   explain: "Friedenspflicht = kein Streik über Geregeltes während der Laufzeit. Zur Urabstimmung: Sie ist in den **Satzungen der Gewerkschaften** vorgesehen (oft 75 %), nicht im Gesetz. Warnstreiks während laufender Verhandlungen finden ohne Urabstimmung statt. In der Prüfung wird Antwort C erwartet.", unlock: ["Urabstimmung"] });
-T("t1_final", { tp: "T", xp: 40, title: "Kapitelabschluss: Hat Lukas Anspruch auf 22,10 €?", who: "sanders", say: "Jetzt hast du alle Infos: Kruse ist nicht tarifgebunden, der Tarifvertrag ist nicht allgemeinverbindlich, und dein Arbeitsvertrag verweist nicht auf ihn. Du bist IG-BAU-Mitglied.",
+T("t1_final", { tp: "T", xp: 40, title: "Kapitelabschluss: Hat Adem Anspruch auf 22,10 €?", who: "sanders", say: "Jetzt hast du alle Infos: Engelshove ist nicht tarifgebunden, der Tarifvertrag ist nicht allgemeinverbindlich, und dein Arbeitsvertrag verweist nicht auf ihn. Du bist IG-BAU-Mitglied.",
   type: "combo", parts: [
-    { type: "choice", q: "Hat Lukas Anspruch auf den Tariflohn von 22,10 €?", opts: ["Ja – er ist Gewerkschaftsmitglied.", "Ja – für Maurer gibt es einen Tarifvertrag, der gilt für alle.", "Nein – keiner der drei Wege führt zur Geltung des Tarifvertrags.", "Nein – Tarifverträge gelten nur für große Firmen."], a: 2,
+    { type: "choice", q: "Hat Adem Anspruch auf den Tariflohn von 22,10 €?", opts: ["Ja – er ist Gewerkschaftsmitglied.", "Ja – für Maurer gibt es einen Tarifvertrag, der gilt für alle.", "Nein – keiner der drei Wege führt zur Geltung des Tarifvertrags.", "Nein – Tarifverträge gelten nur für große Firmen."], a: 2,
       why: ["Die Mitgliedschaft allein reicht nicht – auch der Arbeitgeber müsste gebunden sein.", "Ein Tarifvertrag gilt nicht automatisch für alle Arbeitnehmer einer Branche.", null, "Die Betriebsgröße spielt dafür keine Rolle."] },
-    { type: "cloze", q: "Vervollständige Lukas' Begründung.", text: "Lukas ist zwar Mitglied der {{*Gewerkschaft|Berufsgenossenschaft|Handwerkskammer}}. Für eine {{*Tarifbindung|Allgemeinverbindlichkeit|Friedenspflicht}} müsste aber auch sein {{*Arbeitgeber|Betriebsrat|Kollege}} tarifgebunden sein – Herr Kruse ist jedoch nicht im Arbeitgeberverband. Der Tarifvertrag ist nicht {{*allgemeinverbindlich|gekündigt|befristet}}, und im {{*Arbeitsvertrag|Tarifvertrag|Betriebsrat}} gibt es keine Bezugnahme. Deshalb hat Lukas **keinen** Anspruch auf 22,10 €." }],
-  explain: "Lukas hat keinen rechtlichen Anspruch auf den Tariflohn. Er kann aber verhandeln – einzeln mit Herrn Kruse. Und: Je mehr Betriebe tarifgebunden sind, desto mehr Beschäftigte profitieren von Tarifverhandlungen." });
+    { type: "cloze", q: "Vervollständige Adems Begründung.", text: "Adem ist zwar Mitglied der {{*Gewerkschaft|Berufsgenossenschaft|Handwerkskammer}}. Für eine {{*Tarifbindung|Allgemeinverbindlichkeit|Friedenspflicht}} müsste aber auch sein {{*Arbeitgeber|Betriebsrat|Kollege}} tarifgebunden sein – Herr Engelshove ist jedoch nicht im Arbeitgeberverband. Der Tarifvertrag ist nicht {{*allgemeinverbindlich|gekündigt|befristet}}, und im {{*Arbeitsvertrag|Tarifvertrag|Betriebsrat}} gibt es keine Bezugnahme. Deshalb hat Adem **keinen** Anspruch auf 22,10 €." }],
+  explain: "Adem hat keinen rechtlichen Anspruch auf den Tariflohn. Er kann aber verhandeln – einzeln mit Herrn Engelshove. Und: Je mehr Betriebe tarifgebunden sind, desto mehr Beschäftigte profitieren von Tarifverhandlungen." });
 
 async function simTarifrunde(mb, mf, finish) {
   let score = 0, total = 0, pAG = 15, pAN = 10;
@@ -223,12 +223,12 @@ async function simTarifrunde(mb, mf, finish) {
     } }, "Vorschlag machen");
     ui.append(h("div", {}, sl, out), b);
   });
-  finish(score / total, `<p>${score} von ${total} Entscheidungen waren sachgerecht.</p><div class="merke"><b>Merke:</b> Ziel eines Arbeitskampfes ist eine Einigung – nicht die größtmögliche Schädigung der Gegenseite. Beide Seiten tragen Kosten: Die Arbeitgeber verlieren Umsatz, die Beschäftigten Lohn.</div><p class="small dim">Und Lukas? Für ihn ändert sich nichts – Kruse Bau ist nicht tarifgebunden.</p>`);
+  finish(score / total, `<p>${score} von ${total} Entscheidungen waren sachgerecht.</p><div class="merke"><b>Merke:</b> Ziel eines Arbeitskampfes ist eine Einigung – nicht die größtmögliche Schädigung der Gegenseite. Beide Seiten tragen Kosten: Die Arbeitgeber verlieren Umsatz, die Beschäftigten Lohn.</div><p class="small dim">Und Adem? Für ihn ändert sich nichts – Engelshove Bau ist nicht tarifgebunden.</p>`);
 }
 
 CHAPTERS.push({
   title: "Kapitel 1 – Unter Wert verkauft", tp: "T", topic: true, when: "November 2023 bis März 2024",
-  intro: "Dennis bekommt 22,10 € – Lukas nur 20,50 €. Gleicher Beruf, anderer Lohn? Lukas will wissen, ob ihm der Tariflohn zusteht. Dabei lernt er, wie Tarifverträge entstehen, für wen sie gelten und was bei einem Streik passiert.",
+  intro: "Dennis bekommt 22,10 € – Adem nur 20,50 €. Gleicher Beruf, anderer Lohn? Adem will wissen, ob ihm der Tariflohn zusteht. Dabei lernt er, wie Tarifverträge entstehen, für wen sie gelten und was bei einem Streik passiert.",
   steps: [
     { title: "Lohnunterschied berechnen", desc: "Sprich auf der Baustelle mit Dennis.", loc: "baustelle", at: "dennis", run: async () => {
       await say("lukas", "Moment. Lass mich kurz rechnen, was das ausmacht …"); Dlg.close();
@@ -242,8 +242,8 @@ CHAPTERS.push({
       const c = await ask("lukas", "Kein Wort von Tarif. Was denkst du – steht dir der Tariflohn trotzdem zu? (Deine erste Vermutung, keine Bewertung.)", ["Ja, ich bin doch in der Gewerkschaft.", "Nein, wenn's nicht im Vertrag steht.", "Keine Ahnung – ich frag nach."]);
       S.flags.hypo = c; Dlg.close();
     } },
-    { title: "Herrn Kruse ansprechen", desc: "Geh ins Büro von Herrn Kruse.", loc: "buero", at: "kruse", run: async () => {
-      const c = await ask("lukas", "Wie sprichst du Herrn Kruse an?", [{ t: "„Herr Kruse, haben Sie kurz Zeit? Ich hab eine Frage zu meinem Lohn.“", fx: { trust: 3 } }, { t: "„Wieso zahlen Sie mir weniger als Brink? Das ist doch Ausbeutung!“", fx: { trust: -4 } }]);
+    { title: "Herrn Engelshove ansprechen", desc: "Geh ins Büro von Herrn Engelshove.", loc: "buero", at: "kruse", run: async () => {
+      const c = await ask("lukas", "Wie sprichst du Herrn Engelshove an?", [{ t: "„Herr Engelshove, haben Sie kurz Zeit? Ich hab eine Frage zu meinem Lohn.“", fx: { trust: 3 } }, { t: "„Wieso zahlen Sie mir weniger als Brink? Das ist doch Ausbeutung!“", fx: { trust: -4 } }]);
       if (c === 1) await say("kruse", "Ausbeutung? Junge, mäßigen Sie Ihren Ton. Also – worum geht's?");
       await say("lukas", "Für Maurer gibt es doch einen Tariflohn. Warum bekomme ich den nicht?");
       await say("kruse", "Unser Betrieb ist nicht tarifgebunden.");
@@ -254,7 +254,7 @@ CHAPTERS.push({
     } },
     { title: "Beratung im IG-BAU-Büro", desc: "Lass dich von Holger Sanders beraten.", loc: "igbau", at: "sanders", run: async () => {
       meet("sanders");
-      await say("sanders", "Moin, Lukas! Schön, dass du vorbeikommst. Mitglied bist du ja – also: Was liegt an?");
+      await say("sanders", "Moin, Adem! Schön, dass du vorbeikommst. Mitglied bist du ja – also: Was liegt an?");
       await say("lukas", "Mein Kollege bekommt Tariflohn, ich nicht. Mein Chef sagt, die Mitgliedschaft allein reicht nicht.");
       await say("sanders", "Da hat er nicht ganz unrecht. Lass uns das von vorn aufrollen."); Dlg.close();
       await runTask("t1_gew"); await runTask("t1_basis"); await runTask("t1_pruef1");
@@ -273,7 +273,7 @@ CHAPTERS.push({
       await runTask("t1_check"); await runTask("t1_unter");
       await say("jan", "Okay, okay. Dann hab ich das wohl … etwas vereinfacht.");
       fx({ rep: 5 });
-      sms("sanders", "Lukas, die Tarifrunde startet! Komm ins Büro – du darfst bei unserer Verhandlungssimulation für die jungen Mitglieder mitmachen.");
+      sms("sanders", "Adem, die Tarifrunde startet! Komm ins Büro – du darfst bei unserer Verhandlungssimulation für die jungen Mitglieder mitmachen.");
       Dlg.close();
     } },
     { title: "Simulierte Tarifrunde", desc: "Am Verhandlungstisch im IG-BAU-Büro.", loc: "igbau", at: "tisch", run: async () => {
@@ -287,7 +287,7 @@ CHAPTERS.push({
       await runTask("t1_final");
       const h0 = ["„Ja, ich bin in der Gewerkschaft“", "„Nein, wenn's nicht im Vertrag steht“", "„Keine Ahnung“"][S.flags.hypo ?? 2];
       await say("lukas", `Meine erste Vermutung war: ${h0}. Jetzt weiß ich: Entscheidend ist, ob der Tarifvertrag für **mein** Arbeitsverhältnis gilt.`);
-      await say("sanders", "Genau. Du kannst trotzdem mit Kruse über mehr Geld reden – nur eben einzeln. Dafür musst du gut vorbereitet sein. Aber das ist ein Thema für später.");
+      await say("sanders", "Genau. Du kannst trotzdem mit Engelshove über mehr Geld reden – nur eben einzeln. Dafür musst du gut vorbereitet sein. Aber das ist ein Thema für später.");
       Dlg.close();
     } },
   ],

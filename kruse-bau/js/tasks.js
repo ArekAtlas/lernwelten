@@ -1,4 +1,4 @@
-/* Kruse Bau – Aufgaben-Engine mit wiederverwendbaren Formaten */
+/* Engelshove Bau – Aufgaben-Engine mit wiederverwendbaren Formaten */
 "use strict";
 const TASKS = {};
 function T(id, def) { TASKS[id] = Object.assign({ id, xp: 20, tp: "T" }, def); }

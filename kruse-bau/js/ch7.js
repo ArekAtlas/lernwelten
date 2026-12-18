@@ -2,10 +2,10 @@
 "use strict";
 const C7 = { xp: 30 };
 // --- Tarif
-T("c7_01", { tp: "T", xp: 30, title: "Fall 1: Neue Lage bei Kruse Bau", who: "jan", say: "Hast du's gehört? Kruse ist dem Arbeitgeberverband beigetreten! Kriegen jetzt alle Tarif?",
+T("c7_01", { tp: "T", xp: 30, title: "Fall 1: Neue Lage bei Engelshove Bau", who: "jan", say: "Hast du's gehört? Engelshove ist dem Arbeitgeberverband beigetreten! Kriegen jetzt alle Tarif?",
   type: "cases", cases: [
-    { title: "Ferhat", info: [["Arbeitnehmer", "IG-BAU-Mitglied"], ["Arbeitsvertrag", "kein Verweis auf Tarif"]], qs: [{ l: "Anspruch auf Tariflohn?", o: ["ja", "nein"], a: 0 }], why: "Kruse ist jetzt Verbandsmitglied, Ferhat Gewerkschaftsmitglied → beidseitige Tarifbindung." },
-    { title: "Mehmet", info: [["Arbeitnehmer", "kein Gewerkschaftsmitglied"], ["Arbeitsvertrag", "kein Verweis auf Tarif"], ["TV", "nicht allgemeinverbindlich"]], qs: [{ l: "Anspruch auf Tariflohn?", o: ["ja", "nein"], a: 1 }], why: "Nur der Arbeitgeber ist gebunden – kein rechtlicher Anspruch (Kruse kann ihm trotzdem Tarif zahlen)." },
+    { title: "Ferhat", info: [["Arbeitnehmer", "IG-BAU-Mitglied"], ["Arbeitsvertrag", "kein Verweis auf Tarif"]], qs: [{ l: "Anspruch auf Tariflohn?", o: ["ja", "nein"], a: 0 }], why: "Engelshove ist jetzt Verbandsmitglied, Ferhat Gewerkschaftsmitglied → beidseitige Tarifbindung." },
+    { title: "Mehmet", info: [["Arbeitnehmer", "kein Gewerkschaftsmitglied"], ["Arbeitsvertrag", "kein Verweis auf Tarif"], ["TV", "nicht allgemeinverbindlich"]], qs: [{ l: "Anspruch auf Tariflohn?", o: ["ja", "nein"], a: 1 }], why: "Nur der Arbeitgeber ist gebunden – kein rechtlicher Anspruch (Engelshove kann ihm trotzdem Tarif zahlen)." },
     { title: "Ole (Azubi)", info: [["Arbeitnehmer", "kein Gewerkschaftsmitglied"], ["Ausbildungsvertrag", "„Vergütung nach dem jeweils gültigen Tarifvertrag“"]], qs: [{ l: "Anspruch auf tarifliche Vergütung?", o: ["ja", "nein"], a: 0 }], why: "Bezugnahme im Vertrag." }],
   explain: "Gleiche Regeln, neue Lage: Entscheidend bleibt, ob der Tarifvertrag für das jeweilige Arbeitsverhältnis gilt." });
 T("c7_02", { tp: "T", xp: 25, title: "Fall 2: Streik im Oktober?", type: "choice", q: "Der Entgelttarifvertrag Bau läuft bis zum 31.03.2028. Im Oktober 2027 will die IG BAU mit einem Warnstreik eine sofortige Lohnerhöhung erzwingen. Wie ist das zu beurteilen?",
@@ -15,15 +15,15 @@ T("c7_03", { tp: "T", xp: 25, title: "Fall 3: Mitstreiken ohne Mitgliedschaft", 
 T("c7_04", { tp: "T", xp: 25, title: "Fall 4: Lohnbremse per Gesetz?", type: "choice", q: "Eine Landesregierung kündigt an: „Baulöhne dürfen 2028 höchstens um 3 % steigen.“ Wie ist das mit Blick auf das Tarifsystem zu bewerten?",
   opts: ["Das widerspricht der Tarifautonomie – die Tarifparteien handeln Löhne selbst aus; der Staat setzt nur Rahmen und Mindeststandards wie den Mindestlohn.", "Das ist normal – die Regierung legt Tariflöhne fest.", "Das geht, wenn der Betriebsrat zustimmt."], a: 0 });
 // --- Betriebsrat
-T("c7_05", { tp: "B", xp: 30, title: "Fall 5: Vier Samstage", who: "sven", say: "Kruse will im Herbst vier Samstage arbeiten lassen. Er fragt, wie er vorgehen soll.",
-  type: "order", q: "Bring ein rechtlich sauberes Vorgehen in die richtige Reihenfolge.", items: ["Kruse informiert den Betriebsrat und legt seinen Plan mit Begründung vor.", "Arbeitgeber und Betriebsrat verhandeln (Anzahl Samstage, Ausgleich, Härtefälle).", "Beide schließen eine Betriebsvereinbarung.", "Kruse gibt die vereinbarten Samstage rechtzeitig bekannt."],
-  explain: "Kommt keine Einigung zustande, entscheidet die Einigungsstelle – einseitig anordnen darf Kruse nicht." });
-T("c7_06", { tp: "B", xp: 25, title: "Fall 6: GPS in den Firmenwagen", type: "match", q: "Wie sind die Pläne einzuordnen?", cats: [["mb", "Mitbestimmung"], ["an", "Anhörung"], ["ag", "Kruse allein"]], rows: [
+T("c7_05", { tp: "B", xp: 30, title: "Fall 5: Vier Samstage", who: "sven", say: "Engelshove will im Herbst vier Samstage arbeiten lassen. Er fragt, wie er vorgehen soll.",
+  type: "order", q: "Bring ein rechtlich sauberes Vorgehen in die richtige Reihenfolge.", items: ["Engelshove informiert den Betriebsrat und legt seinen Plan mit Begründung vor.", "Arbeitgeber und Betriebsrat verhandeln (Anzahl Samstage, Ausgleich, Härtefälle).", "Beide schließen eine Betriebsvereinbarung.", "Engelshove gibt die vereinbarten Samstage rechtzeitig bekannt."],
+  explain: "Kommt keine Einigung zustande, entscheidet die Einigungsstelle – einseitig anordnen darf Engelshove nicht." });
+T("c7_06", { tp: "B", xp: 25, title: "Fall 6: GPS in den Firmenwagen", type: "match", q: "Wie sind die Pläne einzuordnen?", cats: [["mb", "Mitbestimmung"], ["an", "Anhörung"], ["ag", "Engelshove allein"]], rows: [
   { t: "GPS-Tracker in allen Firmenwagen, die Fahrten der Beschäftigten aufzeichnen", a: "mb", why: "Technische Einrichtung zur Überwachung → Mitbestimmung." },
   { t: "Kauf von drei neuen Transportern", a: "ag" },
   { t: "Kündigung eines Kraftfahrers", a: "an" },
   { t: "Neue Pausenregelung für den Winter", a: "mb" }] });
-T("c7_07", { tp: "B", xp: 20, title: "Fall 7: Kruse Bau wächst", type: "num", q: "Nach der Übernahme einer Nachbarfirma hat Kruse Bau 112 wahlberechtigte Beschäftigte. Wie viele Mitglieder hat der Betriebsrat nach der nächsten Wahl?", fields: [{ l: "Betriebsratsmitglieder", a: 7, u: "Mitgl.", dec: 0, tol: 0 }], explain: "101–200 Wahlberechtigte → 7 Mitglieder." });
+T("c7_07", { tp: "B", xp: 20, title: "Fall 7: Engelshove Bau wächst", type: "num", q: "Nach der Übernahme einer Nachbarfirma hat Engelshove Bau 112 wahlberechtigte Beschäftigte. Wie viele Mitglieder hat der Betriebsrat nach der nächsten Wahl?", fields: [{ l: "Betriebsratsmitglieder", a: 7, u: "Mitgl.", dec: 0, tol: 0 }], explain: "101–200 Wahlberechtigte → 7 Mitglieder." });
 T("c7_08", { tp: "B", xp: 25, title: "Fall 8: Die nächste Wählerliste", type: "cases", cases: [
   { title: "Finn, 16", info: [["Status", "Auszubildender, seit 2 Monaten"]], qs: WQ(0, 1), why: "Ab 16 wahlberechtigt, wählbar erst ab 18." },
   { title: "Svetlana, 31", info: [["Status", "Leiharbeitnehmerin"], ["Einsatz", "seit 5 Monaten"]], qs: WQ(0, 1), why: "Wahlberechtigt (> 3 Monate), im Einsatzbetrieb aber nicht wählbar." },
@@ -47,7 +47,7 @@ T("c7_13", { tp: "L", xp: 25, title: "Fall 13: Wer zahlt?", type: "match", cats:
   { t: "Mehmet bekommt nach einer Kündigung einen Bildungsgutschein für eine Weiterbildung.", a: "av" },
   { t: "Ein Kollege bekommt nach einer Operation eine Reha, damit er wieder arbeiten kann.", a: "rv" },
   { t: "Tims Mutter braucht einen ambulanten Pflegedienst.", a: "pv" }] });
-T("c7_14", { tp: "L", xp: 25, title: "Fall 14: Was kostet Tim den Betrieb?", type: "num", q: "Tim verdient 4.200 € brutto. Arbeitgeberanteile: KV 8,75 %, RV 9,3 %, AV 1,3 %, PV 1,8 %.", fields: [{ l: "Summe der Arbeitgeberanteile (21,15 %)", a: 888.3 }, { l: "Gesamtkosten für Kruse", a: 5088.3 }], explain: "Dazu kommt noch der Beitrag zur Unfallversicherung (BG BAU)." });
+T("c7_14", { tp: "L", xp: 25, title: "Fall 14: Was kostet Tim den Betrieb?", type: "num", q: "Tim verdient 4.200 € brutto. Arbeitgeberanteile: KV 8,75 %, RV 9,3 %, AV 1,3 %, PV 1,8 %.", fields: [{ l: "Summe der Arbeitgeberanteile (21,15 %)", a: 888.3 }, { l: "Gesamtkosten für Engelshove", a: 5088.3 }], explain: "Dazu kommt noch der Beitrag zur Unfallversicherung (BG BAU)." });
 // --- Steuer
 T("c7_15", { tp: "S", xp: 35, title: "Fall 15: Jan braucht Hilfe bei der Steuer", who: "jan", say: "Okay, okay. Hilf mir bei meiner Erklärung. 9 km zum Betriebshof, 220 Arbeitstage, 180 € Werkzeug, 336 € Gewerkschaft. Das gibt doch wieder 800 €, oder?", info: MODELL,
   type: "combo", parts: [
@@ -63,17 +63,17 @@ T("c7_16", { tp: "S", xp: 25, title: "Fall 16: Neue Belege", type: "sort", recei
   { t: "Bewerbungsmappe und Porto für eine neue Stelle", html: "<b>BELEG</b>Bewerbungsmappe + Porto<span class='amt'>12,40 €</span>", c: "wk", why: "Bewerbungskosten sind Werbungskosten." }] });
 T("c7_17", { tp: "S", xp: 25, title: "Fall 17: Jans Einspruchsfrist", type: "calendar", q: "Jans Steuerbescheid ist vom <b>Donnerstag, 05.08.2027</b>. Bis wann muss ein Einspruch eingehen?", start: "2027-08", a: "2027-09-09", marks: [{ date: "2027-08-05", l: "Datum des Bescheids" }], explain: "+4 Tage = Montag, 09.08. (Bekanntgabe) → ein Monat später: Donnerstag, 09.09.2027." });
 // --- Arbeitsrecht
-T("c7_18", { tp: "A", xp: 30, title: "Fall 18: Pauls Kündigung", info: FRIST_INFO, type: "calendar", q: "Paul ist seit 11 Jahren bei Kruse Bau. Er erhält eine ordentliche Arbeitgeberkündigung, Zugang am <b>Freitag, 15.10.2027</b>. Arbeits- und Tarifvertrag regeln nichts Abweichendes. Wann endet das Arbeitsverhältnis?", start: "2027-10", a: "2028-02-29", marks: [{ date: "2027-10-15", l: "Zugang" }],
+T("c7_18", { tp: "A", xp: 30, title: "Fall 18: Pauls Kündigung", info: FRIST_INFO, type: "calendar", q: "Paul ist seit 11 Jahren bei Engelshove Bau. Er erhält eine ordentliche Arbeitgeberkündigung, Zugang am <b>Freitag, 15.10.2027</b>. Arbeits- und Tarifvertrag regeln nichts Abweichendes. Wann endet das Arbeitsverhältnis?", start: "2027-10", a: "2028-02-29", marks: [{ date: "2027-10-15", l: "Zugang" }],
   why: "Ab 10 Jahren: 4 Monate zum Monatsende. Achtung beim Monatsende im Februar!", explain: "15.10. + 4 Monate = 15.02.2028 → Monatsende: 29.02.2028 (2028 ist ein Schaltjahr)." });
 T("c7_19", { tp: "A", xp: 25, title: "Fall 19: Pauls Klagefrist", type: "calendar", q: "Paul hält die Kündigung für sozial ungerechtfertigt. Bis wann muss seine Klage eingehen? (Zugang 15.10.2027)", start: "2027-10", a: "2027-11-05", marks: [{ date: "2027-10-15", l: "Zugang" }], explain: "Drei Wochen nach Zugang: Freitag, 05.11.2027." });
 T("c7_20", { tp: "A", xp: 20, title: "Fall 20: Pauls Arbeitsuchendmeldung", type: "choice", q: "Bis wann muss sich Paul arbeitsuchend melden? (Kenntnis 15.10.2027, Ende 29.02.2028)", opts: ["Spätestens drei Monate vor dem Ende, also bis zum 29.11.2027.", "Innerhalb von drei Tagen nach Zugang der Kündigung.", "Erst am ersten Tag der Arbeitslosigkeit.", "Gar nicht, das ist freiwillig."], a: 0, explain: "Liegen mehr als drei Monate zwischen Kenntnis und Ende, gilt: spätestens drei Monate vor dem Ende (früher ist besser)." });
-T("c7_21", { tp: "A", xp: 25, title: "Fall 21: Eine unvollständige Abmahnung", type: "choice", q: "„Herr Lenz, Sie haben am 03.05.2027 den Bauzaun nach Feierabend nicht verschlossen. Damit haben Sie gegen Ihre Pflichten verstoßen. Kruse“ – Wie ist das zu bewerten?",
+T("c7_21", { tp: "A", xp: 25, title: "Fall 21: Eine unvollständige Abmahnung", type: "choice", q: "„Herr Lenz, Sie haben am 03.05.2027 den Bauzaun nach Feierabend nicht verschlossen. Damit haben Sie gegen Ihre Pflichten verstoßen. Engelshove“ – Wie ist das zu bewerten?",
   opts: ["Beschreibung und Rüge sind vorhanden, aber die Warnung (Kündigungsandrohung) fehlt – als Abmahnung unvollständig.", "Vollständige Abmahnung.", "Das ist eine Kündigung.", "Es fehlt nur die Unterschrift des Betriebsrats."], a: 0 });
 T("c7_22", { tp: "A", xp: 25, title: "Fall 22: Kündigung per E-Mail", type: "choice", q: "Ein Betrieb mit 50 Beschäftigten und Betriebsrat kündigt einem Maurer (5 Jahre dabei) per E-Mail. Der Betriebsrat wurde nicht angehört. Welche Fehler liegen vor?",
   opts: ["Die Schriftform ist nicht eingehalten (E-Mail ist ausgeschlossen).", "Der Betriebsrat wurde nicht angehört.", "Die Kündigung hätte mündlich erfolgen müssen.", "Kündigungen sind nach fünf Jahren grundsätzlich unmöglich."], a: [0, 1] });
-T("c7_23", { tp: "B", xp: 30, title: "Fall 23: Kruses Entscheidungen", who: "kruse", say: "Rotermund, Sie sind ja inzwischen unser wandelndes Lexikon. Was davon darf ich – und was nicht?",
-  type: "match", cats: [["ag", "darf Kruse allein"], ["br", "nur mit Betriebsrat"], ["no", "unzulässig"]], rows: [
-    { t: "Wegen schlechter Auftragslage zahlt er Gewerkschaftsmitgliedern weniger als den Tariflohn (Kruse ist jetzt verbandsgebunden).", a: "no", why: "Bei beidseitiger Tarifbindung gilt der Tarif zwingend." },
+T("c7_23", { tp: "B", xp: 30, title: "Fall 23: Engelshoves Entscheidungen", who: "kruse", say: "Rotermund, Sie sind ja inzwischen unser wandelndes Lexikon. Was davon darf ich – und was nicht?",
+  type: "match", cats: [["ag", "darf Engelshove allein"], ["br", "nur mit Betriebsrat"], ["no", "unzulässig"]], rows: [
+    { t: "Wegen schlechter Auftragslage zahlt er Gewerkschaftsmitgliedern weniger als den Tariflohn (Engelshove ist jetzt verbandsgebunden).", a: "no", why: "Bei beidseitiger Tarifbindung gilt der Tarif zwingend." },
     { t: "Er kauft eine neue Betonpumpe.", a: "ag" },
     { t: "Er legt den Arbeitsbeginn im Winter auf 7:30 Uhr.", a: "br" },
     { t: "Er kürzt Sven den Lohn für die Zeit der Betriebsratssitzungen.", a: "no", why: "Notwendige Betriebsratsarbeit wird ohne Minderung des Entgelts bezahlt." },
@@ -83,10 +83,10 @@ T("c7_24", { tp: "A", xp: 30, title: "Fall 24: Pauls Fahrplan", type: "cloze", q
 
 CHAPTERS.push({
   title: "Kapitel 7 – Die Bewährungsprobe", tp: null, topic: false, when: "Herbst 2027",
-  intro: "Kruse Bau hat einen Großauftrag – und ist dem Arbeitgeberverband beigetreten. Gleichzeitig brennt es an allen Ecken: Tarif, Samstagsarbeit, Abrechnungsfehler, Jans Steuer, eine Kündigung. Inzwischen ist Lukas derjenige, an den sich alle wenden. Die Hinweise werden seltener – jetzt zählt, was du kannst.",
+  intro: "Engelshove Bau hat einen Großauftrag – und ist dem Arbeitgeberverband beigetreten. Gleichzeitig brennt es an allen Ecken: Tarif, Samstagsarbeit, Abrechnungsfehler, Jans Steuer, eine Kündigung. Inzwischen ist Adem derjenige, an den sich alle wenden. Die Hinweise werden seltener – jetzt zählt, was du kannst.",
   steps: [
     { title: "Tarif-Fragen im Pausenraum", desc: "Jan und die anderen haben Neuigkeiten.", loc: "pause", at: "jan", pre: () => { S.date = "Montag, 4. Oktober 2027"; }, run: async () => {
-      await say("jan", "Kruse ist im Arbeitgeberverband! Und die IG BAU will angeblich im Oktober streiken. Was denn nun?"); Dlg.close();
+      await say("jan", "Engelshove ist im Arbeitgeberverband! Und die IG BAU will angeblich im Oktober streiken. Was denn nun?"); Dlg.close();
       for (const id of ["c7_01", "c7_02", "c7_03", "c7_04"]) await runTask(id);
       Dlg.close();
     } },
@@ -96,7 +96,7 @@ CHAPTERS.push({
     { title: "Abrechnungsfragen", desc: "Tim wartet auf der Baustelle mit seiner Abrechnung.", loc: "baustelle", at: "tim", run: async () => { for (const id of ["c7_11", "c7_12", "c7_13", "c7_14"]) await runTask(id); Dlg.close(); } },
     { title: "Jans Steuererklärung", desc: "Jan kommt am Abend zu dir – am Laptop.", loc: "wohnung", at: "laptop", run: async () => { for (const id of ["c7_15", "c7_16", "c7_17"]) await runTask(id); Dlg.close(); } },
     { title: "Pauls Kündigung", desc: "Paul aus der Nachbarkolonne sucht Rat beim Betriebsrat.", loc: "br", at: "mia", run: async () => { for (const id of ["c7_18", "c7_19", "c7_20", "c7_21", "c7_22", "c7_24"]) await runTask(id); Dlg.close(); } },
-    { title: "Das Gespräch mit Herrn Kruse", desc: "Herr Kruse bittet dich ins Büro.", loc: "buero", at: "kruse", run: async () => {
+    { title: "Das Gespräch mit Herrn Engelshove", desc: "Herr Engelshove bittet dich ins Büro.", loc: "buero", at: "kruse", run: async () => {
       await runTask("c7_23");
       await say("kruse", "Rotermund. Sie haben in den letzten Jahren mehr gelernt als manche in zwanzig. Ich will, dass Sie ab Januar als Vorarbeiter eine eigene Kolonne führen.");
       await say("lukas", "Ehrlich? … Ja. Sehr gern.");
@@ -139,12 +139,12 @@ T("s_jan", { side: true, tp: "S", xp: 20, title: "Nebenmission: Jan setzt alles 
 T("s_tim", { side: true, tp: "A", xp: 20, title: "Nebenmission: Tim kündigt selbst", who: "tim", say: "Ich habe ein Angebot als Polier bei einer anderen Firma. 14 Jahre bin ich hier – muss ich jetzt fünf Monate warten?", info: FRIST_INFO,
   type: "combo", parts: [
     { type: "choice", q: "Welche Frist gilt für Tims eigene Kündigung (keine abweichende Regelung)?", opts: ["Die Grundfrist: 4 Wochen zum 15. oder Monatsende – die verlängerten Fristen gelten nur für Arbeitgeberkündigungen.", "5 Monate zum Monatsende.", "2 Wochen."], a: 0 },
-    { type: "calendar", q: "Seine Kündigung geht Herrn Kruse am <b>Mittwoch, 02.06.2027</b> zu. Wann endet das Arbeitsverhältnis frühestens?", start: "2027-06", a: "2027-06-30", marks: [{ date: "2027-06-02", l: "Zugang" }] }] });
+    { type: "calendar", q: "Seine Kündigung geht Herrn Engelshove am <b>Mittwoch, 02.06.2027</b> zu. Wann endet das Arbeitsverhältnis frühestens?", start: "2027-06", a: "2027-06-30", marks: [{ date: "2027-06-02", l: "Zugang" }] }] });
 T("s_urlaub", { side: true, tp: "B", xp: 20, title: "Nebenmission: Der Urlaubsplan", who: "kruse", say: "Rotermund, sieben Leute wollen im Juli gleichzeitig Urlaub. Wie mache ich das diesmal richtig?",
-  type: "choice", q: "Welche Vorschläge sind sinnvoll und rechtlich sauber?", opts: ["Mit dem Betriebsrat Urlaubsgrundsätze vereinbaren – das ist mitbestimmungspflichtig.", "Kriterien festlegen, z. B. Vorrang für Eltern schulpflichtiger Kinder in den Ferien, im Wechsel mit den anderen im Folgejahr.", "Urlaubswünsche frühzeitig sammeln, z. B. bis Ende Januar.", "Wer zuerst fragt, bekommt alles – die anderen gar keinen Sommerurlaub.", "Kruse entscheidet nach Sympathie."], a: [0, 1, 2] });
+  type: "choice", q: "Welche Vorschläge sind sinnvoll und rechtlich sauber?", opts: ["Mit dem Betriebsrat Urlaubsgrundsätze vereinbaren – das ist mitbestimmungspflichtig.", "Kriterien festlegen, z. B. Vorrang für Eltern schulpflichtiger Kinder in den Ferien, im Wechsel mit den anderen im Folgejahr.", "Urlaubswünsche frühzeitig sammeln, z. B. bis Ende Januar.", "Wer zuerst fragt, bekommt alles – die anderen gar keinen Sommerurlaub.", "Engelshove entscheidet nach Sympathie."], a: [0, 1, 2] });
 
 SIDE.push(
-  { id: "s1", title: "Steht mir Tarif zu?", loc: "pause", at: "mehmet", after: 1, msg: ["mehmet", "Lukas, du kennst dich doch jetzt mit Tarif aus. Hast du kurz Zeit im Pausenraum?"], run: async () => { await runTask("s_tarif"); } },
+  { id: "s1", title: "Steht mir Tarif zu?", loc: "pause", at: "mehmet", after: 1, msg: ["mehmet", "Adem, du kennst dich doch jetzt mit Tarif aus. Hast du kurz Zeit im Pausenraum?"], run: async () => { await runTask("s_tarif"); } },
   { id: "s2", title: "Prüfungsfit im Tarifrecht", loc: "igbau", at: "sanders", after: 1, msg: ["sanders", "Lust auf ein kleines Prüfungstraining? Komm im Büro vorbei."], run: async () => { await runTask("s_pruefT"); } },
   { id: "s3", title: "Darf ich wählen?", loc: "baustelle", at: "ole", after: 2, msg: ["ole", "Darf ich als Azubi eigentlich beim Betriebsrat mitmachen? Bin auf der Baustelle."], run: async () => { await runTask("s_wahl"); } },
   { id: "s4", title: "Der Urlaubsplan", loc: "buero", at: "kruse", after: 3, msg: ["kruse", "Rotermund, kommen Sie mal ins Büro. Es geht um den Urlaubsplan."], run: async () => { await runTask("s_urlaub"); fx({ trust: 3 }); } },

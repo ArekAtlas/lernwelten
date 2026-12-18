@@ -1,4 +1,4 @@
-/* Kruse Bau – Grafik: Stadtkarte, Sprites, Porträts, Innenräume (alles prozedurale Pixel-Art) */
+/* Engelshove Bau – Grafik: Stadtkarte, Sprites, Porträts, Innenräume (alles prozedurale Pixel-Art) */
 "use strict";
 const G = (() => {
   const TS = 16, MW = 64, MH = 44;
@@ -22,16 +22,16 @@ const G = (() => {
 
   // Orte: Gebäude (Kacheln), Tür, Auslöser
   const LOCS = {
-    wohnung:   { name: "Lukas' Wohnung", b: [2, 2, 9, 6], roof: "#8b4a3c", kind: "tile", door: [6, 7], trig: [6, 8], sign: "Lindenstr. 12" },
+    wohnung:   { name: "Adems Wohnung", b: [2, 2, 9, 6], roof: "#8b4a3c", kind: "tile", door: [6, 7], trig: [6, 8], sign: "Lindenstr. 12" },
     bank:      { name: "Bank", b: [18, 3, 8, 5], roof: "#5d6470", kind: "flat", door: [21, 7], trig: [21, 8], sign: "SPARKASSE AM RING" },
     kleidung:  { name: "Bekleidungsgeschäft", b: [28, 3, 8, 5], roof: "#6b5a7a", kind: "flat", door: [31, 7], trig: [31, 8], sign: "MODE BRINKMANN" },
     autohaus:  { name: "Autohaus", b: [42, 2, 8, 5], roof: "#4f6a80", kind: "glass", door: [45, 6], trig: [45, 7], sign: "AUTOHAUS MEYER" },
     finanzamt: { name: "Finanzamt", b: [2, 15, 9, 8], roof: "#6a6e66", kind: "flat", door: [6, 22], trig: [6, 23], sign: "FINANZAMT" },
-    buero:     { name: "Büro von Herrn Kruse", b: null, door: [19, 18], trig: [19, 19], sign: "Büro" },
+    buero:     { name: "Büro von Herrn Engelshove", b: null, door: [19, 18], trig: [19, 19], sign: "Büro" },
     lohn:      { name: "Lohnbuchhaltung", b: null, door: [22, 18], trig: [22, 19], sign: "Lohn" },
     pause:     { name: "Pausenraum", b: null, door: [25, 18], trig: [25, 19], sign: "Pause" },
     br:        { name: "Betriebsratsbüro", b: null, door: [28, 18], trig: [28, 19], sign: "BR" },
-    betriebshof:{ name: "Kruse Bau – Betriebshof", b: null, door: null, trig: [27, 22], sign: "" },
+    betriebshof:{ name: "Engelshove Bau – Betriebshof", b: null, door: null, trig: [27, 22], sign: "" },
     igbau:     { name: "IG-BAU-Büro", b: [42, 15, 5, 6], roof: "#7a3a3a", kind: "flat", door: [44, 20], trig: [44, 21], sign: "IG BAU" },
     agentur:   { name: "Agentur für Arbeit", b: [48, 15, 5, 8], roof: "#3c5a8a", kind: "flat", door: [50, 22], trig: [50, 23], sign: "AGENTUR" },
     gericht:   { name: "Arbeitsgericht", b: [57, 15, 7, 8], roof: "#7a7266", kind: "flat", door: [60, 22], trig: [60, 23], sign: "ARBEITSGERICHT" },
@@ -46,7 +46,7 @@ const G = (() => {
       if (ti(x, y) === RD) continue;
       if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => ti(x + dx, y + dy) === RD)) setT(x, y, SW);
     }
-    // Kruse-Bau-Hof
+    // Engelshove-Bau-Hof
     fill(17, 19, 36, 25, GV);
     fill(17, 14, 36, 18, BL); sol(17, 14, 36, 18);
     sol(17, 19, 17, 25); sol(36, 19, 36, 21); sol(36, 24, 36, 25); sol(17, 25, 25, 25); sol(29, 25, 36, 25);
@@ -159,8 +159,8 @@ const G = (() => {
     R(c, px, py, pw, ph, OL); R(c, px + 1, py + 1, pw - 2, ph - 2, "#7a7f88"); R(c, px + 2, py + 2, pw - 4, 2, "#959aa2");
     for (let i = 0; i < 60; i++) R(c, px + 3 + r() * (pw - 6), py + 3 + r() * (ph - 6), 1, 1, "#6a6f78");
     for (let i = 0; i < 3; i++) { const ax = px + 30 + i * 60; R(c, ax, py + 10, 12, 9, "#9aa0a6"); R(c, ax + 2, py + 12, 8, 5, "#6a7076"); }
-    R(c, px + 8, py + 24, 50, 14, "#c0562f"); R(c, px + 8, py + 24, 50, 2, "#e07a4f"); // Logo-Fläche
-    c.font = "8px Silkscreen, monospace"; c.fillStyle = "#fff"; c.textBaseline = "top"; c.fillText("KRUSE BAU", px + 12, py + 27);
+    R(c, px + 8, py + 24, 84, 14, "#c0562f"); R(c, px + 8, py + 24, 84, 2, "#e07a4f"); // Logo-Fläche
+    c.font = "8px Silkscreen, monospace"; c.fillStyle = "#fff"; c.textBaseline = "top"; c.fillText("ENGELSHOVE BAU", px + 12, py + 27);
     // Lagerhalle
     const lx = 31 * TS, lw = 6 * TS; R(c, lx, py, lw, ph, OL); R(c, lx + 1, py + 1, lw - 2, ph - 2, "#8a6a4a");
     for (let xx = lx + 3; xx < lx + lw - 2; xx += 4) R(c, xx, py + 2, 1, ph - 4, "#735638");
@@ -350,7 +350,7 @@ const G = (() => {
 
   const ROOMS = {
     wohnung: {
-      title: "Lukas' Wohnung", slots: { a: [178, 160] },
+      title: "Adems Wohnung", slots: { a: [178, 160] },
       spots: { bett: [8, 96, 70, 50], handy: [82, 104, 20, 18], tisch: [132, 108, 74, 34], laptop: [232, 92, 56, 30], karton: [240, 140, 34, 20], schrank: [292, 40, 28, 108], tuer: [104, 28, 26, 72], tv: [16, 58, 44, 30] },
       draw(c, st) {
         wall(c, "#d8cbb0"); floor(c, "#9a6a42", "wood");
@@ -382,11 +382,11 @@ const G = (() => {
       }
     },
     betriebshof: {
-      title: "Kruse Bau – Betriebshof", slots: { a: [60, 158], b: [104, 162], c: [148, 160], d: [196, 162], e: [246, 158] },
+      title: "Engelshove Bau – Betriebshof", slots: { a: [60, 158], b: [104, 162], c: [148, 160], d: [196, 162], e: [246, 158] },
       spots: { brett: [16, 64, 36, 30], lkw: [222, 70, 96, 56] },
       draw(c) {
         sky(c, 70); R(c, 0, 34, 200, 70, "#8a8f98"); for (let x = 10; x < 200; x += 34) { box(c, x, 46, 24, 20, "#5a6a7a", 2); R(c, x + 3, 49, 18, 14, "#9ac"); }
-        R(c, 60, 36, 80, 10, "#c0562f"); c.font = "8px Silkscreen, monospace"; c.fillStyle = "#fff"; c.textBaseline = "top"; c.fillText("KRUSE BAU GmbH", 66, 37);
+        R(c, 40, 36, 124, 10, "#c0562f"); c.font = "8px Silkscreen, monospace"; c.fillStyle = "#fff"; c.textBaseline = "top"; c.fillText("ENGELSHOVE BAU GmbH", 45, 37);
         R(c, 0, 100, 320, 80, "#867a66"); for (let i = 0; i < 500; i++) R(c, (i * 71) % 320, 100 + (i * 37) % 80, 1, 1, i % 2 ? "#76694f" : "#9a8e78");
         box(c, 16, 64, 36, 30, "#7a5a3c"); R(c, 19, 67, 30, 24, "#c8b890"); R(c, 22, 70, 10, 8, "#fff"); R(c, 34, 72, 12, 10, "#f4e8a0"); R(c, 24, 82, 14, 6, "#dde");
         // LKW
@@ -414,7 +414,7 @@ const G = (() => {
       }
     },
     buero: {
-      title: "Büro von Herrn Kruse", slots: { a: [160, 132] },
+      title: "Büro von Herrn Engelshove", slots: { a: [160, 132] },
       spots: { akten: [252, 30, 56, 84], kalender: [24, 26, 40, 34], fenster: [90, 18, 60, 52] },
       draw(c) {
         wall(c, "#c8c4b8"); floor(c, "#5a5a62", "carpet");

@@ -1,4 +1,4 @@
-/* Kruse Bau – Kernsystem: Spielstand, HUD, Dialoge, Modals, Smartphone, Akten, Bericht */
+/* Engelshove Bau – Kernsystem: Spielstand, HUD, Dialoge, Modals, Smartphone, Akten, Bericht */
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -195,7 +195,7 @@ const PHONE_APPS = {
     b.append(w); setTimeout(() => b.scrollTop = 1e6, 10); updHUD();
   },
   bank(b) {
-    b.append(h("div", { class: "small dim" }, "Girokonto Lukas Rotermund"), h("div", { class: "bal" }, eur(S.money)));
+    b.append(h("div", { class: "small dim" }, "Girokonto Adem Rotermund"), h("div", { class: "bal" }, eur(S.money)));
     b.append(h("p", { class: "small dim", html: '<span class="tag lw">LERNWERT</span> = Betrag aus den Arbeitsblättern (Muster-Rechnung) · <span class="tag sw">SPIEL</span> = fiktiver Spielbetrag · <span class="tag kf">KAUF</span> = Anschaffung' }));
     const l = h("div", { class: "txl" }); S.tx.forEach((t) => l.append(h("div", {}, h("span", { html: `${t.l} <span class="tag ${t.tag}">${{ lw: "LERNWERT", sw: "SPIEL", kf: "KAUF" }[t.tag]}</span><br><small class="dim">${t.d}</small>` }), h("b", { class: t.a < 0 ? "bad" : "good" }, (t.a > 0 ? "+" : "") + eur(t.a))))); b.append(l);
   },
@@ -221,7 +221,7 @@ const PHONE_APPS = {
   lex(b) { b.append(lexView()); },
   docs(b) { b.append(h("p", { class: "small dim" }, "Tippe ein Dokument an, um es zu lesen.")); S.docs.forEach((id) => b.append(h("details", { class: "lex" }, h("summary", {}, DOCS[id].title), h("div", { class: "doc", style: "font-size:12px;padding:10px;margin:6px 0", html: DOCS[id].html() })))); },
   shop(b, a, render) {
-    b.append(h("p", { class: "small dim" }, "Online-Shop – Lieferung direkt in Lukas' Wohnung. Preise sind fiktive Spielwerte."));
+    b.append(h("p", { class: "small dim" }, "Online-Shop – Lieferung direkt in Adems Wohnung. Preise sind fiktive Spielwerte."));
     SHOP.filter((s) => s.where === "online").forEach((it) => {
       const own = S.owned.includes(it.id), lock = it.req && !S.owned.includes(it.req);
       b.append(h("div", { class: "shop-it" }, h("div", {}, h("b", {}, it.n), h("small", {}, it.d)), own ? h("span", { class: "good small" }, "gekauft") : h("button", { class: "btn sm" + (S.money >= it.p && !lock ? " pri" : ""), disabled: S.money < it.p || lock, onclick: () => { buy(it); render("shop"); } }, lock ? "erst " + SHOP.find((x) => x.id === it.req).n : eur(it.p, 0))));
@@ -324,7 +324,7 @@ function openReport(final = false) {
   openModal({ title: final ? "Abschlussbericht" : "Zwischenstand & Auswertung", size: "", body: (mb, mf, close) => {
     const area = h("div", { id: "printArea" });
     const name = h("input", { placeholder: "Name nur für den Ausdruck (wird nicht gespeichert)", style: "background:#0d0f13;border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:min(380px,100%);margin-bottom:8px" });
-    area.innerHTML = `<h2 style="margin:0;font-family:var(--px);color:var(--or)">Kruse Bau – Know Your Worth</h2><p class="dim small" id="pName" style="margin:2px 0 8px"></p>
+    area.innerHTML = `<h2 style="margin:0;font-family:var(--px);color:var(--or)">Engelshove Bau – Know Your Worth</h2><p class="dim small" id="pName" style="margin:2px 0 8px"></p>
     <div class="rep-grid">
       <div><small>Gesamt-XP</small><b>${fmt(S.xp, 0)}</b></div><div><small>Rang</small><b>${rankOf(S.xp)[0]}</b></div>
       <div><small>Hauptmissionen</small><b>${mainDone} / ${CHAPTERS.length}</b></div><div><small>Nebenmissionen</small><b>${sideDone} / ${SIDE.length}</b></div>
@@ -352,7 +352,7 @@ function openReport(final = false) {
   } });
 }
 function exportReport(area) {
-  const html = `<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>Kruse Bau – Abschlussbericht</title><style>body{font:15px/1.5 system-ui;max-width:800px;margin:20px auto;color:#222}.rep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rep-grid div{border:1px solid #ccc;border-radius:8px;padding:6px 10px}.rep-grid small{display:block;color:#666}.comp{display:grid;grid-template-columns:260px 1fr 160px;gap:10px;align-items:center}.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%}.chip{border:1px solid #999;border-radius:10px;padding:0 6px;font-size:11px}.dim{color:#666}</style>${area.innerHTML}<p class="dim">Erstellt am ${new Date().toLocaleDateString("de-DE")} · Lernspiel „Kruse Bau – Know Your Worth“</p></html>`;
+  const html = `<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>Engelshove Bau – Abschlussbericht</title><style>body{font:15px/1.5 system-ui;max-width:800px;margin:20px auto;color:#222}.rep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rep-grid div{border:1px solid #ccc;border-radius:8px;padding:6px 10px}.rep-grid small{display:block;color:#666}.comp{display:grid;grid-template-columns:260px 1fr 160px;gap:10px;align-items:center}.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%}.chip{border:1px solid #999;border-radius:10px;padding:0 6px;font-size:11px}.dim{color:#666}</style>${area.innerHTML}<p class="dim">Erstellt am ${new Date().toLocaleDateString("de-DE")} · Lernspiel „Engelshove Bau – Know Your Worth“</p></html>`;
   const a = h("a", { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: "kruse-bau-abschlussbericht.html" }); document.body.append(a); a.click(); a.remove();
 }
 function openTraining(tp) {

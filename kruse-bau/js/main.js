@@ -1,4 +1,4 @@
-/* Kruse Bau – Hauptschleife: Stadt, Steuerung, Innenräume, Missionsfluss, Menüs */
+/* Engelshove Bau – Hauptschleife: Stadt, Steuerung, Innenräume, Missionsfluss, Menüs */
 "use strict";
 const TS = G.TS;
 const W = { cv: $("#world"), ctx: null, scale: 3, vw: 400, vh: 225, cam: { x: 0, y: 0 }, p: { x: 6.5 * TS, y: 9.6 * TS, dir: "down", frame: 0, ft: 0, moving: false }, keys: {}, target: null, mode: "title", room: null, busy: false, near: null, cars: [], peds: [], t: 0, saveT: 0 };
@@ -52,7 +52,7 @@ async function chapterEnd() {
   activateStep();
 }
 async function finale() {
-  await infoCard("Geschafft!", `<div class="chap"><div class="no">ENDE</div><h1>Know Your Worth</h1><p>Lukas hat in vier Jahren gelernt, was er wert ist – und welche Rechte er hat. Aus dem unsicheren Gesellen ist der Kollege geworden, den alle fragen.</p><p>Die Stadt bleibt offen: Erledige Nebenmissionen, kaufe dir etwas von deinem Ersparten oder trainiere gezielt einzelne Themen.</p></div>`, "Zum Abschlussbericht");
+  await infoCard("Geschafft!", `<div class="chap"><div class="no">ENDE</div><h1>Know Your Worth</h1><p>Adem hat in vier Jahren gelernt, was er wert ist – und welche Rechte er hat. Aus dem unsicheren Gesellen ist der Kollege geworden, den alle fragen.</p><p>Die Stadt bleibt offen: Erledige Nebenmissionen, kaufe dir etwas von deinem Ersparten oder trainiere gezielt einzelne Themen.</p></div>`, "Zum Abschlussbericht");
   updTracker(); openReport(true);
 }
 
@@ -104,9 +104,9 @@ async function spotDefault(loc, id) {
   const board = async () => { const l = BOARD.filter(([c]) => S.chapter >= c); await say(null, "**Schwarzes Brett:** " + l[l.length - 1][1]); };
   const A = {
     wohnung: { bett: () => say("lukas", "Schlafen kann ich später. (Dein Spielstand wird übrigens automatisch gespeichert.)"), handy: () => new Promise((r) => openPhone(null, r)), tisch: () => S.docs.length ? docWait(S.docs.includes("vertrag") ? "vertrag" : S.docs[0]) : say("lukas", "Nur Krümel."), laptop: laptopMenu, karton: () => say("lukas", "Der Schuhkarton mit den Quittungen. Inzwischen ordentlich sortiert."), schrank: outfitModal, tuer: async () => exitScene(), tv: () => say("lukas", "Später. Erst die Arbeit.") },
-    betriebshof: { brett: board, lkw: () => say(null, "Der Lkw von Kruse Bau. Kran-Aufbau, 18 Tonnen.") },
+    betriebshof: { brett: board, lkw: () => say(null, "Der Lkw von Engelshove Bau. Kran-Aufbau, 18 Tonnen.") },
     baustelle: { mischer: () => say(null, "Der Betonmischer rumpelt vor sich hin."), container: () => say(null, "Im Baucontainer hängen Bauzeitenplan und Sicherheitsunterweisung.") },
-    buero: { akten: () => say(null, "Angebote, Rechnungen, Bauakten. Kruses halbes Leben in Ordnern."), kalender: () => new Promise((r) => openPhone("cal", r)), fenster: () => say(null, "Blick auf den Betriebshof.") },
+    buero: { akten: () => say(null, "Angebote, Rechnungen, Bauakten. Engelshoves halbes Leben in Ordnern."), kalender: () => new Promise((r) => openPhone("cal", r)), fenster: () => say(null, "Blick auf den Betriebshof.") },
     pause: { kaffee: () => say(null, "Kaffee: 50 Cent. Kasse des Vertrauens."), brett: board, spinde: () => say(null, "Die Spinde der Kolonne. Jans klemmt mal wieder.") },
     lohn: { ordner: () => say(null, "Lohnordner 2015 bis heute. Ordentlich beschriftet."), pc: () => say(null, "Das Lohnprogramm. Finger weg, wenn man nicht weiß, was man tut.") },
     igbau: { plakat: () => say(null, "**„Gemeinsam stark“** – Je mehr Mitglieder, desto stärker die Verhandlungsposition der Gewerkschaft."), flyer: () => say(null, "Infoflyer: Mitgliedschaft ist **freiwillig**. Mitglieder erhalten Beratung, Rechtsschutz und im Arbeitskampf Streikgeld."), tisch: () => say(null, "Am Verhandlungstisch werden Tarifrunden vorbereitet.") },
@@ -273,7 +273,7 @@ function openMap() {
     const seen = {};
     Object.entries(G.LOCS).forEach(([id, L]) => {
       const lx = (L.trig[0] + .5) / G.MW * 100, ly = (L.trig[1]) / G.MH * 100; const off = (seen[L.trig[1]] = (seen[L.trig[1]] || 0) + 1);
-      const b = h("button", { class: "pin" + (id === gl ? " goal" : "") + (!locOpen(id) ? " lock" : ""), style: `left:${lx}%;top:${ly + (["buero", "pause"].includes(id) ? -2.5 : ["lohn", "br"].includes(id) ? 2.5 : 0)}%;${sl.includes(id) && id !== gl ? "border-color:var(--blu);color:#9cc4f0" : ""}`, onclick: () => { if (!locOpen(id)) { toast("Noch geschlossen."); return; } W.p.x = (L.trig[0] + .5) * TS; W.p.y = (L.trig[1] + .7) * TS; W.target = null; close(); if (W.mode === "scene") { W.mode = "world"; $("#scene").hidden = true; } setTimeout(() => enterLoc(id), 60); } }, ({ buero: "Büro Kruse", lohn: "Lohnbuchh.", pause: "Pause", br: "Betriebsrat" })[id] || L.name.replace("Kruse Bau – ", ""));
+      const b = h("button", { class: "pin" + (id === gl ? " goal" : "") + (!locOpen(id) ? " lock" : ""), style: `left:${lx}%;top:${ly + (["buero", "pause"].includes(id) ? -2.5 : ["lohn", "br"].includes(id) ? 2.5 : 0)}%;${sl.includes(id) && id !== gl ? "border-color:var(--blu);color:#9cc4f0" : ""}`, onclick: () => { if (!locOpen(id)) { toast("Noch geschlossen."); return; } W.p.x = (L.trig[0] + .5) * TS; W.p.y = (L.trig[1] + .7) * TS; W.target = null; close(); if (W.mode === "scene") { W.mode = "world"; $("#scene").hidden = true; } setTimeout(() => enterLoc(id), 60); } }, ({ buero: "Büro Engelshove", lohn: "Lohnbuchh.", pause: "Pause", br: "Betriebsrat" })[id] || L.name.replace("Engelshove Bau – ", ""));
       wrap.append(b);
     });
     if (W.mode === "world" || W.mode === "scene") wrap.append(h("div", { class: "me", style: `left:${W.p.x / (G.MW * TS) * 100}%;top:${W.p.y / (G.MH * TS) * 100}%` }));
@@ -320,11 +320,12 @@ function openTeacher() {
     ["5 Arbeitsrecht", "Schriftform (§ 623), Probezeit 2 Wochen, Grundfrist, verlängerte Fristen (Tabelle), AN- vs. AG-Kündigung, abweichende Regelungen, KSchG (6 Monate, > 10 AN), 3 Kündigungsgründe, Abmahnung (3 Bausteine, Entwürfe A–C, Gegenwehr), fristlos (§ 626), BR-Anhörung, Klagefrist 3 Wochen und Folgen, Arbeitsuchendmeldung (3 Tage/3 Monate), Zeugnis, Resturlaub, Prüfungs-Check 1–4", "Kap. 6, Kap. 7 Fälle 18–22, 24, Nebenmission s8"],
   ];
   const notes = [
+    "<b>Namen:</b> Im Spiel heißt der Protagonist <b>Adem</b> Rotermund (Arbeitsblätter: Lukas), der Chef <b>Herr Engelshove</b> und der Betrieb <b>Engelshove Bau</b> (Arbeitsblätter: Kruse). Alle Zahlen und Fälle sind unverändert.",
     "<b>Tarifrecht, Prüfungsaufgabe 7 (Urabstimmung):</b> Die Urabstimmung ist keine gesetzliche Voraussetzung eines rechtmäßigen Streiks, sondern in den Gewerkschaftssatzungen geregelt; Warnstreiks finden ohne Urabstimmung statt. Im Spiel wird Antwort C als erwartete Prüfungsantwort gewertet und diese Einschränkung erklärt.",
     "<b>Tarifrecht, Fallannahme:</b> Dass „der Tarifvertrag“ nicht allgemeinverbindlich ist, ist eine Fallannahme. Im Bauhauptgewerbe sind einzelne Tarifverträge (z. B. Sozialkassenverfahren, Rahmentarif) tatsächlich für allgemeinverbindlich erklärt; den Lohntarif behandelt das Spiel wie im Arbeitsblatt als nicht allgemeinverbindlich.",
     "<b>Arten von Tarifverträgen:</b> Das Arbeitsblatt nennt Inhalte, aber keine Arten. Ergänzt wurden Entgelt-, Rahmen- und Manteltarifvertrag sowie Flächen- vs. Haustarifvertrag (Auftrag „Inhalte und Arten“).",
-    "<b>Lohn & Gehalt – Zeitlinie:</b> Laut Lohnsteuerbescheinigung gilt 23 € ab Juli 2026, die Musterabrechnung „mit dem neuen Stundenlohn“ ist aber vom November 2026. Im Spiel wird daher erzählt, dass Lukas im November zum ersten Mal genau hinschaut.",
-    "<b>Vertiefung, Aufgabe 2:</b> „Jans Daten sind dieselben wie bei Lukas (… 25 Jahre)“ – Lukas ist 24, Jan 25. Ohne Auswirkung (beide über 23).",
+    "<b>Lohn & Gehalt – Zeitlinie:</b> Laut Lohnsteuerbescheinigung gilt 23 € ab Juli 2026, die Musterabrechnung „mit dem neuen Stundenlohn“ ist aber vom November 2026. Im Spiel wird daher erzählt, dass Adem im November zum ersten Mal genau hinschaut.",
+    "<b>Vertiefung, Aufgabe 2:</b> „Jans Daten sind dieselben wie bei Adem (… 25 Jahre)“ – Adem ist 24, Jan 25. Ohne Auswirkung (beide über 23).",
     "<b>Lohnsteuer-Musterwerte (340/420/540 €):</b> vereinfachte Vorgaben. Echte Lohnsteuer für 3.680 € in Klasse I liegt etwas höher; die Vertiefung weist selbst darauf hin. Die Sozialversicherungssätze 2026 (KV 14,6 % + Ø-Zusatzbeitrag 2,9 %, RV 18,6 %, AV 2,6 %, PV 3,6 % + 0,6 %) entsprechen dem geltenden Recht.",
     "<b>Einkommensteuer:</b> Die Entfernungspauschale von 0,38 € ab dem 1. km ist seit 2026 geltendes Recht (Steueränderungsgesetz 2025), nicht nur Unterrichtsmodell. Der Grenzsteuersatz von 29 % ist ein vereinfachtes Modell. Der Bescheid-Fehler (0,30 €) entspricht dem bis 2025 gültigen Satz für die ersten 20 km.",
     "<b>Einspruchsfrist:</b> Seit 2025 gilt eine Bekanntgabefiktion von vier Tagen (§ 122 AO). Bescheid vom 18.03.2027 → Bekanntgabe 22.03.2027 → Fristende 22.04.2027.",
